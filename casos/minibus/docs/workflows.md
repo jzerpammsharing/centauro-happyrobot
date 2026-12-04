@@ -61,9 +61,9 @@ informacion_oficina_entregada, valido_antes_de_informar, muletillas, tono_agente
 | Versión | Slug | Estado |
 |---|---|---|
 | v1 | yqq5wmz4g4x8 | — |
-| **Version 2** | v9c38tkjwxae | **publicada** (desde el 24/11/2026 es `production-branch`) |
+| Version 2 | v9c38tkjwxae | estuvo en producción hasta el 04/12/2026 (desde el 24/11/2026, como `production-branch` «legacy»); sustituida por la rama v4 |
 | v3 | jgkjecsoaxp4 | borrador: v2 + flujo de ES v22 con colas italianas (D-015) |
-| v4 | rama `01a24225-c048-7783-8936-a55f95e39b81` | rama «v4 · Version 2 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c04c-…`; **sin desplegar** (D-016) |
+| **v4** | rama `01a24225-c048-7783-8936-a55f95e39b81` | rama «v4 · Version 2 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c04c-…`; **en producción desde el 04/12/2026 a las 21:28** (despliegue `01a242be-c813-7e5d-8562-c11f975e6caf`, 100 %, principal), desplegada desde la rama sin pasar por el PR (D-016) |
 
 ### Portugal (`01a05977-3a33-76da-acb2-a757f3947cf9`)
 | Versión | Slug | Estado |
@@ -71,4 +71,4 @@ informacion_oficina_entregada, valido_antes_de_informar, muletillas, tono_agente
 | **v1** | ql6fasoxl1ql | **publicada** (desde el 24/11/2026 es `production-branch`) |
 | Version 2 | jaiwiyqhjvo0 | borrador |
 | v3 | 2139o3pf25qm | borrador: v1 + flujo de ES v22 con colas portuguesas (D-015) |
-| v4 | rama `01a24225-c406-7e40-9eaa-e082359ad3bb` | rama «v4 · v1 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c40a-…`; **sin desplegar** (D-016) |
+| v4 | rama `01a24225-c406-7e40-9eaa-e082359ad3bb` | rama «v4 · v1 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c40a-…`; **sin desplegar**: el despliegue del 04/12 a las 21:27 se paró en las pruebas (2 de 4; D-016) |

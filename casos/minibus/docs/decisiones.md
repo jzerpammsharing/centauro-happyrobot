@@ -57,8 +57,20 @@ Plantilla:
   `production-branch`. La v27 sigue en producción como «legacy version» hasta que alguien despliegue.
 - **Afecta a:** Minibús ES (rama v29), ITALY (rama v4) y Portugal (rama v4). Las colas no cambian.
 - **Quién:** jzerpa (indicación nueva); Claude (rama y docs).
-- **Estado:** ramas con commit, **sin desplegar**. Para ponerlas en producción, una persona hace en cada workflow
-  el PR de la rama a `production-branch` y «Deploy head» en producción.
+- **Estado (04/12/2026, 21:30):**
+  - Los PR de HappyRobot de las cuatro ramas a `production-branch` (los cuatro con el n.º 1) no se pueden mergear:
+    la regla por defecto pide la aprobación de alguien distinto del autor y nadie los ha aprobado. Por decisión de
+    jzerpa, se despliegan las ramas directamente («publícalo sin aprobación»).
+  - **ITALY: en producción** desde las 21:28 (despliegue `01a242be-c813-7e5d-8562-c11f975e6caf`, 100 %,
+    principal). Su `production-branch` sigue en la Version 2 hasta que se mergee el PR.
+  - **Portugal: no desplegada.** El despliegue (21:27) se para en la «Full test gate»: pasan 2 de 4 pruebas del
+    prompt. Las que fallan (Faro y Lisboa) no tienen que ver con Palma: el juez las suspende porque el bot escribe
+    «minibús» (grafía española) o «shuttle» en una respuesta en portugués. Sigue la v1.
+  - **ES y Atención España: sin desplegar.** Sus PR dieron 82 de 117 y 267 de 320 pruebas, y la validación del
+    workflow encuentra 7 y 13 referencias a variables que faltan; con esas pruebas como requisito, el despliegue se
+    pararía igual. Siguen la v27 y la v7.
+  - Para desplegar estos tres hay que arreglar las pruebas que fallan o decidir (quien gestiona HappyRobot) que no
+    bloqueen el despliegue. Ver `pendientes.md`.
 - **Pendiente:** la rama `multi-country` de Minibús ES la tiene en el código «Datos del punto de encuentro».
   Ver `pendientes.md`.
 
