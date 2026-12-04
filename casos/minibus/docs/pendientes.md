@@ -10,6 +10,13 @@
     «minibús» con grafía española en respuestas en portugués.
   - Mergear los cuatro PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
     `production-branch` coincida con lo desplegado).
+  - ES v29 (04/12/2026): ya están arreglados la prueba y los criterios de Palma. Faltan:
+    - **una persona en el editor** tiene que poner las salidas de ejemplo de 4 nodos, con los JSON de
+      `prompts/minibus-es/v29/salidas-de-ejemplo.md`, y hacer commit de la rama;
+    - las otras 34 pruebas que fallan, que ya fallaban con la v27 (D-016). La «Full test gate» seguirá parando el
+      despliegue mientras no se arreglen o desactiven, o mientras no se cambie la puerta.
+  - Contradicción en el prompt de Punto de encuentro, en Palma: una línea dice que se repita la referencia y se le
+    mande al mostrador; otra, que se transfiera antes a MINIBÚS. Hay que decidir cuál vale (D-016).
   Además:
   - Rama `multi-country` de Minibús ES (`01a20d15-3262-7c07-abd8-a1bb6217cdf3`, en obras desde el 25/11/2026): el
     texto está en el código «Datos del punto de encuentro» (`indicacion` y `referencia` de Palma), aún con «puerta
