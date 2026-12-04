@@ -36,6 +36,9 @@ Plantilla:
 - **Quién:** jzerpa (indicación nueva); Claude (rama y docs).
 - **Estado:** rama con commit, **sin desplegar**; la v7 sigue en producción. Para ponerla en producción, una
   persona hace el PR de la rama a `production-branch` y «Deploy head».
+  - 04/12/2026: el PR de HappyRobot a `production-branch` espera la aprobación de otra persona. No se ha desplegado
+    desde la rama porque sus pruebas (267 de 320 en el PR) y la validación (13 referencias a variables que faltan)
+    pararían el despliegue, como pasó con Minibús Portugal (D-016 de `casos/minibus`).
 
 ## D-022 · 2026-10-27 · El monitor diario de Prolongaciones pasa a medir la línea de Prolongación en el bot único
 - **Qué:** prompt nuevo `rutinas/monitor-prolongacion.md` para la rutina en la nube «Centauro Prolongaciones - informe
