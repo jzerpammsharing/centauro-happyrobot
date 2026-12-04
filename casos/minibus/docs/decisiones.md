@@ -22,6 +22,38 @@ Plantilla:
 
 ---
 
+## D-016 · 2026-12-04 · v29: nueva indicación del punto de encuentro de Palma de Mallorca (sin publicar)
+- **Qué:**
+  - Rama de HappyRobot «v29 · v27 + dirección de Palma» (branch_id
+    `01a24162-ad20-7905-90eb-b91b289974cf`, commit `01a24162-ad27-788a-9f8b-2482a696c3ce`), creada desde
+    `production-branch`, que es la v27 (`e4qv98cib2dm`) importada.
+  - Solo cambia la ficha PALMA DE MALLORCA del prompt «Punto de encuentro»:
+    - antes: «Salga al exterior por la puerta número tres de llegadas. Cruce el paso de peatones y, justo
+      después, a la derecha, espera el minibús.»
+    - ahora: «Salga de la terminal de llegadas por la salida número seis y camine hasta el final de la
+      pasarela. Cruce por el paso de peatones y atraviese el edificio siguiendo las indicaciones de "Punto de
+      encuentro de transporte". Espere nuestro minibús de cortesía de Centauro, que le llevará a la oficina.»
+  - El texto que dio el usuario va de tú; aquí va de usted, como el resto del prompt, y con los números en
+    palabras («salida número seis»). Las indicaciones no cambian.
+  - No cambian la nota interna de Palma (si duda o no lo encuentra, cola de MINIBÚS), «transfiere antes ahí»
+    ni el WhatsApp (solo Madrid, Sevilla y Málaga).
+  - Copia y diff: `prompts/minibus-es/v29/`.
+  - El mismo cambio, en el bot único de Atención España: rama «v8 · v7 + dirección de Palma» (D-023 de
+    `casos/atencion-es`).
+- **Por qué:** el usuario dio el 04/12/2026 la indicación nueva del punto de encuentro del minibús en el
+  aeropuerto de Palma.
+- **Cómo se hizo:** desde el 24/11/2026 el espacio de trabajo de HappyRobot trabaja con **ramas** en vez de
+  versiones (cada workflow tiene `production-branch`, `staging-branch` y `development-branch`, importadas de la
+  versión en producción). El equivalente de «fork de la versión publicada» es crear una rama desde
+  `production-branch`. La v27 sigue en producción como «legacy version» hasta que alguien despliegue.
+- **Afecta a:** Minibús ES (rama v29). Las colas no cambian.
+- **Quién:** jzerpa (indicación nueva); Claude (rama y docs).
+- **Estado:** rama con commit, **sin desplegar**. Para ponerla en producción, una persona hace el PR de la rama
+  a `production-branch` y «Deploy head» en producción.
+- **Pendiente:** Minibús ITALY (Version 2) y Portugal (v1) en producción tienen otra indicación de Palma
+  («puerta número dos … final de la plataforma»), y la rama `multi-country` de Minibús ES la tiene en el código
+  «Datos del punto de encuentro». Ver `pendientes.md`.
+
 ## D-015 · 2026-10-12 · IT v3 y PT v3: flujo de ES v22 con las colas de cada país (borradores)
 - **Qué:**
   - Fork de IT Version 2 → IT v3 (`jgkjecsoaxp4`) y de PT v1 → PT v3 (`2139o3pf25qm`). Se trae el

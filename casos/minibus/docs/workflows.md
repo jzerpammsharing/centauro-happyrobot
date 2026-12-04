@@ -55,17 +55,18 @@ informacion_oficina_entregada, valido_antes_de_informar, muletillas, tono_agente
 | v26 | fw02geuq54cv | v25 + servicio de espera y avisos de retraso a la cola de Minibús | estuvo en producción del 24 al 25/10/2026; sustituida por v27 (D-012) |
 | **v27** | e4qv98cib2dm | v26 + WhatsApp como cierre normal y para el cliente que ya espera | **publicada** (en producción el 25/10/2026) (D-013) |
 | v28 | arjyj8ufclwz | v27 + dirección de las oficinas desde Punto de encuentro | sin publicar y no se sigue: la línea pasa al bot único, que ya lo hace (D-014) |
+| v29 | rama `01a24162-ad20-7905-90eb-b91b289974cf` | v27 + dirección de Palma | rama de HappyRobot (no versión: el espacio de trabajo usa ramas desde el 24/11/2026) creada desde `production-branch` el 04/12/2026; commit `01a24162-ad27-788a-9f8b-2482a696c3ce`; **sin desplegar**; la v27 sigue en producción (D-016) |
 
 ### Italia (`01a03a65-3700-74c1-9c7b-e9c708833c4b`)
 | Versión | Slug | Estado |
 |---|---|---|
 | v1 | yqq5wmz4g4x8 | — |
-| **Version 2** | v9c38tkjwxae | **publicada** |
+| **Version 2** | v9c38tkjwxae | **publicada**; Palma con la indicación antigua «puerta número dos» (ver pendientes, 04/12/2026) |
 | v3 | jgkjecsoaxp4 | borrador: v2 + flujo de ES v22 con colas italianas (D-015) |
 
 ### Portugal (`01a05977-3a33-76da-acb2-a757f3947cf9`)
 | Versión | Slug | Estado |
 |---|---|---|
-| **v1** | ql6fasoxl1ql | **publicada** |
+| **v1** | ql6fasoxl1ql | **publicada**; Palma con la indicación antigua «puerta número dos» (ver pendientes, 04/12/2026) |
 | Version 2 | jaiwiyqhjvo0 | borrador |
 | v3 | 2139o3pf25qm | borrador: v1 + flujo de ES v22 con colas portuguesas (D-015) |

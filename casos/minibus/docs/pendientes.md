@@ -1,6 +1,15 @@
 # Pendientes
 
 ## Incidencias abiertas
+- [ ] **Palma de Mallorca con indicaciones antiguas fuera de ES v29 y Atención España v8** (visto el 04/12/2026, D-016).
+      La indicación nueva («salida número seis … "Punto de encuentro de transporte"») solo está en esas dos ramas.
+  - Minibús ITALY (Version 2, `v9c38tkjwxae`, y su `production-branch`) y Portugal (v1, `ql6fasoxl1ql`), prompt
+    «Punto de encuentro»: «Diríjase a la puerta de salida, salga por la puerta número dos y camine hasta el final de
+    la plataforma. Al final, en el lado derecho, espera el minibús.»
+  - Rama `multi-country` de Minibús ES (`01a20d15-3262-7c07-abd8-a1bb6217cdf3`, en obras desde el 25/11/2026): el
+    texto está en el código «Datos del punto de encuentro» (`indicacion` y `referencia` de Palma), aún con «puerta
+    número tres». Quien lleva esa rama tiene que cambiarlo allí.
+  - Los borradores IT v3 y PT v3 (D-015) también tienen la de «puerta número tres».
 - [ ] **Sus líneas de Minibús ES pasarán al bot único en la fase 2** (`casos/atencion-es/docs/procedimiento-lineas.md`,
       apartado 4; control: v25). Está por decidir qué líneas quedan en este workflow (Reembolsos usa una).
 - [ ] **Averías enviadas a menús** (2114, 2115 y 2119): ver C-001. Afecta a ES v17, v18 y v19 y a

@@ -16,6 +16,27 @@ Plantilla:
 
 ---
 
+## D-023 · 2026-12-04 · v8: nueva indicación del punto de encuentro de Palma de Mallorca (sin publicar)
+- **Qué:**
+  - Rama de HappyRobot «v8 · v7 + dirección de Palma» (branch_id `01a24162-d17d-7d30-9bcc-cd1f3961273b`,
+    commit `01a24162-d182-751d-98eb-d1e9998c8ba2`), creada desde `production-branch`, que es la v7
+    (`3it0j96ugsqw`) importada.
+  - Solo cambia la ficha PALMA DE MALLORCA del módulo «Punto de encuentro», igual que en Minibús ES v29
+    (D-016 de `casos/minibus`): de «puerta número tres de llegadas» a «salida número seis, final de la
+    pasarela, paso de peatones, atravesar el edificio siguiendo "Punto de encuentro de transporte"». De usted,
+    como el resto del prompt.
+  - No cambian la nota interna de Palma (si duda, cola `minibus`), «transfiere antes ahí», el WhatsApp ni la
+    dirección de la oficina de Palma en «Información de oficina».
+  - Copia y diff: `prompts/atencion-es/v8/`.
+- **Por qué:** el usuario dio el 04/12/2026 la indicación nueva del punto de encuentro del minibús en el
+  aeropuerto de Palma.
+- **Cómo se hizo:** el espacio de trabajo de HappyRobot trabaja con ramas desde el 24/11/2026; crear una rama
+  desde `production-branch` es el equivalente del fork de la versión publicada (D-016 de `casos/minibus`).
+- **Afecta a:** Atención España (rama v8). Las colas no cambian.
+- **Quién:** jzerpa (indicación nueva); Claude (rama y docs).
+- **Estado:** rama con commit, **sin desplegar**; la v7 sigue en producción. Para ponerla en producción, una
+  persona hace el PR de la rama a `production-branch` y «Deploy head».
+
 ## D-022 · 2026-10-27 · El monitor diario de Prolongaciones pasa a medir la línea de Prolongación en el bot único
 - **Qué:** prompt nuevo `rutinas/monitor-prolongacion.md` para la rutina en la nube «Centauro Prolongaciones - informe
   diario» (`trig_01BTNdfZukdFBe6PpMrEAj5T`). Mide las llamadas con `opcion_menu` = `prolongacion` de «Centauro Atención
