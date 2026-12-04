@@ -85,7 +85,13 @@ Plantilla:
     - **Criterios del juez (northstars) de «Punto de encuentro»**, «Accurate Spanish Airport Routing» y «Use Only
       Verified Directions»: citaban la ficha antigua de Palma, que ya no está en el prompt. El juez suspendía la
       indicación nueva («atravesar el edificio» no verificado; falta la frecuencia). Se añade a su descripción la
-      ficha nueva y que Palma no da frecuencia. Solo cambian en la rama.
+      ficha nueva y que Palma no da frecuencia. Solo cambian en la rama. Con el cambio, los dos **pasan** en las dos
+      ejecuciones de «Palma perdido» del commit nuevo (`c30727bc` y `2c65430f`).
+    - «Palma perdido» sigue suspendiendo por otros tres criterios:
+      - la transferencia, por la contradicción de abajo;
+      - «Natural, Non-Robotic Delivery», porque repite fórmulas;
+      - «Close With Accurate Shuttle Reassurance», que pide decir que el minibús es amarillo y que pasa con
+        frecuencia. La ficha de Palma no lo dice, ni la antigua ni la nueva.
   - **Las 7 referencias a variables que faltan siguen.**
     - Son falsos positivos: los nodos de origen no tienen una salida de ejemplo con esos campos.
     - El MCP no deja poner una salida de ejemplo en una rama: no hay `set_custom_output`, y el input preset da
