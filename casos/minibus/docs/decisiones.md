@@ -71,6 +71,41 @@ Plantilla:
     pararía igual. Siguen la v27 y la v7.
   - Para desplegar estos tres hay que arreglar las pruebas que fallan o decidir (quien gestiona HappyRobot) que no
     bloqueen el despliegue. Ver `pendientes.md`.
+- **Pruebas de ES v29 (04/12/2026, 21:45):** jzerpa pide arreglar solo lo de Palma y las variables.
+  - **Análisis de las 35 pruebas que fallan** (24 de prompt y 11 adversariales): solo una falla por la v29. Las demás
+    ya fallaban con la v27 de producción:
+    - 10 están desactualizadas: las DIR de la v28 y seis del triaje;
+    - 8 fallan por el bot o por un criterio discutible, entre ellas «EN avería» sin `extension_destino`;
+    - 5 son variabilidad del modelo o del juez;
+    - 10 adversariales suspenden por estilo o porque en el entorno de pruebas la transferencia siempre falla.
+  - Cambios en la rama, commit `01a24163-465e-7449-996a-bc85e798a3aa`:
+    - **Prueba de prompt** `01a10e9e-5eb4-715e-9709-d6f2aff40f1b`: antes «v18 · Palma → puerta número tres»,
+      ahora «v29 · Palma → salida número seis y pasarela», con el resultado esperado de la ficha nueva. **Pasa**
+      (run `05bea20f`; antes pedía la puerta tres y la v29 la suspendía).
+    - **Criterios del juez (northstars) de «Punto de encuentro»**, «Accurate Spanish Airport Routing» y «Use Only
+      Verified Directions»: citaban la ficha antigua de Palma, que ya no está en el prompt. El juez suspendía la
+      indicación nueva («atravesar el edificio» no verificado; falta la frecuencia). Se añade a su descripción la
+      ficha nueva y que Palma no da frecuencia. Solo cambian en la rama. Con el cambio, los dos **pasan** en las dos
+      ejecuciones de «Palma perdido» del commit nuevo (`c30727bc` y `2c65430f`).
+    - «Palma perdido» sigue suspendiendo por otros tres criterios:
+      - la transferencia, por la contradicción de abajo;
+      - «Natural, Non-Robotic Delivery», porque repite fórmulas;
+      - «Close With Accurate Shuttle Reassurance», que pide decir que el minibús es amarillo y que pasa con
+        frecuencia. La ficha de Palma no lo dice, ni la antigua ni la nueva.
+  - **Las 7 referencias a variables que faltan siguen.**
+    - Son falsos positivos: los nodos de origen no tienen una salida de ejemplo con esos campos.
+    - El MCP no deja poner una salida de ejemplo en una rama: no hay `set_custom_output`, y el input preset da
+      «Input schema not found».
+    - Lo tiene que hacer una persona en el editor (`{ }` Custom Output). Los JSON están en
+      `prompts/minibus-es/v29/salidas-de-ejemplo.md`.
+    - Restos de los intentos con el MCP:
+      - el `test_node` de «Preparar WhatsApp minibús» volvió a guardar su ejemplo corto, igual que el que había;
+      - queda guardado, sin seleccionar, un input preset «Ejemplo MAD-T1 (datos de prueba)» que el MCP no deja
+        borrar.
+  - **Lo que no se toca**, por estar fuera de «Palma y variables»: la contradicción del prompt de Punto de
+    encuentro, que ya estaba en la v27. Una línea dice que en Palma se repita la referencia y se mande al mostrador;
+    otra, que en Palma se transfiera antes a MINIBÚS. Por ella el adversarial «Palma perdido» sigue suspendiendo el
+    criterio de la transferencia.
 - **Pendiente:** la rama `multi-country` de Minibús ES la tiene en el código «Datos del punto de encuentro».
   Ver `pendientes.md`.
 

@@ -55,7 +55,7 @@ informacion_oficina_entregada, valido_antes_de_informar, muletillas, tono_agente
 | v26 | fw02geuq54cv | v25 + servicio de espera y avisos de retraso a la cola de Minibús | estuvo en producción del 24 al 25/10/2026; sustituida por v27 (D-012) |
 | **v27** | e4qv98cib2dm | v26 + WhatsApp como cierre normal y para el cliente que ya espera | **publicada** (en producción el 25/10/2026) (D-013) |
 | v28 | arjyj8ufclwz | v27 + dirección de las oficinas desde Punto de encuentro | sin publicar y no se sigue: la línea pasa al bot único, que ya lo hace (D-014) |
-| v29 | rama `01a24162-ad20-7905-90eb-b91b289974cf` | v27 + dirección de Palma | rama de HappyRobot (no versión: el espacio de trabajo usa ramas desde el 24/11/2026) creada desde `production-branch` el 04/12/2026; commit `01a24162-ad27-788a-9f8b-2482a696c3ce`; **sin desplegar**; la v27 sigue en producción (D-016) |
+| v29 | rama `01a24162-ad20-7905-90eb-b91b289974cf` | v27 + dirección de Palma | rama de HappyRobot (no versión: el espacio de trabajo usa ramas desde el 24/11/2026) creada desde `production-branch` el 04/12/2026; commit `01a24162-ad27-788a-9f8b-2482a696c3ce`, y `01a24163-465e-7449-996a-bc85e798a3aa` con la prueba y los criterios de Palma actualizados; **sin desplegar**; la v27 sigue en producción (D-016) |
 
 ### Italia (`01a03a65-3700-74c1-9c7b-e9c708833c4b`)
 | Versión | Slug | Estado |
