@@ -22,6 +22,46 @@ Plantilla:
 
 ---
 
+## D-016 · 2026-12-04 · ES v29, IT v4 y PT v4: nueva indicación del punto de encuentro de Palma de Mallorca (sin publicar)
+- **Qué:**
+  - Rama de HappyRobot «v29 · v27 + dirección de Palma» (branch_id
+    `01a24162-ad20-7905-90eb-b91b289974cf`, commit `01a24162-ad27-788a-9f8b-2482a696c3ce`), creada desde
+    `production-branch`, que es la v27 (`e4qv98cib2dm`) importada.
+  - Solo cambia la ficha PALMA DE MALLORCA del prompt «Punto de encuentro»:
+    - antes: «Salga al exterior por la puerta número tres de llegadas. Cruce el paso de peatones y, justo
+      después, a la derecha, espera el minibús.»
+    - ahora: «Salga de la terminal de llegadas por la salida número seis y camine hasta el final de la
+      pasarela. Cruce por el paso de peatones y atraviese el edificio siguiendo las indicaciones de "Punto de
+      encuentro de transporte". Espere nuestro minibús de cortesía de Centauro, que le llevará a la oficina.»
+  - El texto que dio el usuario va de tú; aquí va de usted, como el resto del prompt, y con los números en
+    palabras («salida número seis»). Las indicaciones no cambian.
+  - No cambian la nota interna de Palma (si duda o no lo encuentra, cola de MINIBÚS), «transfiere antes ahí»
+    ni el WhatsApp (solo Madrid, Sevilla y Málaga).
+  - Copia y diff: `prompts/minibus-es/v29/`.
+  - El mismo cambio, en el bot único de Atención España: rama «v8 · v7 + dirección de Palma» (D-023 de
+    `casos/atencion-es`).
+  - Y en Italia y Portugal, a petición del usuario el mismo día. Allí la indicación en producción era otra, más
+    antigua («Diríjase a la puerta de salida, salga por la puerta número dos y camine hasta el final de la
+    plataforma. Al final, en el lado derecho, espera el minibús.»); se cambia por la nueva y se deja el paréntesis
+    «transfiere antes»:
+    - ITALY: rama «v4 · Version 2 + dirección de Palma» (`01a24225-c048-7783-8936-a55f95e39b81`, commit
+      `01a24225-c04c-7bf1-8ec6-ed580530ea92`), desde `production-branch` (Version 2 `v9c38tkjwxae`).
+    - Portugal: rama «v4 · v1 + dirección de Palma» (`01a24225-c406-7e40-9eaa-e082359ad3bb`, commit
+      `01a24225-c40a-7b34-a7f4-814adc54b4ba`), desde `production-branch` (v1 `ql6fasoxl1ql`).
+    - Copias de la ficha (antes y ahora) en `prompts/minibus-it/v4/` y `prompts/minibus-pt/v4/`.
+- **Por qué:** el usuario dio el 04/12/2026 la indicación nueva del punto de encuentro del minibús en el
+  aeropuerto de Palma.
+- **Cómo se hizo:** desde el 24/11/2026 el espacio de trabajo de HappyRobot trabaja con **ramas** en vez de
+  versiones (cada workflow tiene `production-branch`, `staging-branch` y `development-branch`, importadas de la
+  versión en producción). El equivalente de «fork de la versión publicada» es crear una rama desde
+  `production-branch`. La v27 sigue en producción como «legacy version» hasta que alguien despliegue.
+- **Afecta a:** Minibús ES (rama v29), ITALY (rama v4) y Portugal (rama v4). Las colas no cambian.
+- **Quién:** jzerpa (indicación nueva); Claude (rama y docs).
+- **Estado:** ramas con commit, **sin desplegar**. Para ponerlas en producción, una persona hace en cada workflow
+  el PR de la rama a `production-branch` y «Deploy head» en producción.
+- **Pendiente:** la rama `multi-country` de Minibús ES la tiene en el código «Datos del punto de encuentro».
+  Ver `pendientes.md`.
+
 ## D-015 · 2026-10-12 · IT v3 y PT v3: flujo de ES v22 con las colas de cada país (borradores)
 - **Qué:**
   - Fork de IT Version 2 → IT v3 (`jgkjecsoaxp4`) y de PT v1 → PT v3 (`2139o3pf25qm`). Se trae el

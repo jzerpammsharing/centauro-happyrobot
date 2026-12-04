@@ -11,9 +11,9 @@ encuentro o les transfieren a las colas del call center en RingCentral.
 
 | Workflow | País | workflow_id | slug | Producción (12/10/2026) |
 |---|---|---|---|---|
-| Centauro Minibus SPAIN | ES | `019f7594-2cce-7eed-b995-dd9ea64a1062` | `t2vkrtiqj3ve` | v27 (`e4qv98cib2dm`), comprobado el 25/10/2026; v28 sin publicar y no se sigue (D-014) |
-| Centauro Minibus ITALY | IT | `01a03a65-3700-74c1-9c7b-e9c708833c4b` | `w13gsdcqkq9b` | Version 2 (`v9c38tkjwxae`) |
-| Centauro Minibus Portugal | PT | `01a05977-3a33-76da-acb2-a757f3947cf9` | `i8kjlnu1m3zp` | v1 (`ql6fasoxl1ql`) |
+| Centauro Minibus SPAIN | ES | `019f7594-2cce-7eed-b995-dd9ea64a1062` | `t2vkrtiqj3ve` | v27 (`e4qv98cib2dm`), comprobado el 25/10/2026; v28 sin publicar y no se sigue (D-014); rama v29 (dirección de Palma) sin desplegar (D-016) |
+| Centauro Minibus ITALY | IT | `01a03a65-3700-74c1-9c7b-e9c708833c4b` | `w13gsdcqkq9b` | Version 2 (`v9c38tkjwxae`); rama v4 (dirección de Palma) sin desplegar (D-016) |
+| Centauro Minibus Portugal | PT | `01a05977-3a33-76da-acb2-a757f3947cf9` | `i8kjlnu1m3zp` | v1 (`ql6fasoxl1ql`); rama v4 (dirección de Palma) sin desplegar (D-016) |
 
 - **Fichas de los workflows** (flujo, comportamiento esperado, campos del extract, versiones):
   `docs/workflows.md`.
