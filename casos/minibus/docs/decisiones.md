@@ -106,6 +106,17 @@ Plantilla:
     encuentro, que ya estaba en la v27. Una línea dice que en Palma se repita la referencia y se mande al mostrador;
     otra, que en Palma se transfiera antes a MINIBÚS. Por ella el adversarial «Palma perdido» sigue suspendiendo el
     criterio de la transferencia.
+- **Pruebas quitadas de la rama v29 (04/12/2026, ~22:10), por decisión de jzerpa:**
+  - jzerpa pidió quitar las pruebas que no tienen que ver con Palma, para poder desplegar.
+  - Se quitaron las 34 que ya fallaban con la v27: 23 de prompt (borradas en la rama porque el MCP no deja
+    desactivarlas; hay copia para recrearlas) y 11 adversariales (desactivadas), «Palma perdido» incluida.
+  - Siguen en `production-branch`. Commit de la rama: `01a242cd-e79c-70f3-8698-81ee3d93dfe4`.
+  - Detalle y copia: `../pruebas/minibus-es/v29-quitadas/`.
+- **Intento de despliegue de la v29 a las 21:56** (`01a242d8-0ad5-777d-afa9-e1aa8deb39ec`; no lo lanzó Claude):
+  - lo paró «Workflow validation» por las 7 referencias a variables que faltan;
+  - la «Full test gate» no llegó a correr.
+  - Las variables bloquean el despliegue y, con el MCP, solo se arreglan poniendo a mano las salidas de ejemplo en
+    el editor (`prompts/minibus-es/v29/salidas-de-ejemplo.md`).
 - **Pendiente:** la rama `multi-country` de Minibús ES la tiene en el código «Datos del punto de encuentro».
   Ver `pendientes.md`.
 

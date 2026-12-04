@@ -13,8 +13,10 @@
   - ES v29 (04/12/2026): ya están arreglados la prueba y los criterios de Palma. Faltan:
     - **una persona en el editor** tiene que poner las salidas de ejemplo de 4 nodos, con los JSON de
       `prompts/minibus-es/v29/salidas-de-ejemplo.md`, y hacer commit de la rama;
-    - las otras 34 pruebas que fallan, que ya fallaban con la v27 (D-016). La «Full test gate» seguirá parando el
-      despliegue mientras no se arreglen o desactiven, o mientras no se cambie la puerta.
+    - las otras 34 pruebas que fallan, que ya fallaban con la v27 (D-016), **ya se han quitado de la rama v29**
+      (copia en `../pruebas/minibus-es/v29-quitadas/`). Hay que revisarlas y volver a ponerlas; ojo con «EN ·
+      avería», que puede ser un fallo real. Falta ver si la «Full test gate» pasa con las que quedan: no se sabrá
+      hasta que se arreglen las variables.
   - Contradicción en el prompt de Punto de encuentro, en Palma: una línea dice que se repita la referencia y se le
     mande al mostrador; otra, que se transfiera antes a MINIBÚS. Hay que decidir cuál vale (D-016).
   Además:

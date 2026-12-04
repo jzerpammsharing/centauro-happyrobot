@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "01a17269-07ef-7c32-9f50-225b0bf6b2dc",
+    "name": "DIR-1 · Málaga: va en taxi y pide la dirección de la oficina → informacion_oficina (direccion)",
+    "description": "v28: caso real f7b98d60 (25/10/2026). En v27 le dijo que la buscara en el navegador.",
+    "prompt_node_id": "01a17262-140a-7670-b746-32485aaf9c54",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Quería confirmar dónde tengo que recoger el coche que tengo reservado en el aeropuerto de Málaga.",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Salga por la puerta principal de la terminal, hacia la estación de tren. Cruce la carretera por el paso de cebra y siga unos cien metros; tras la estación de tren Renfe Aeropuerto está la parada de minibuses. El minibús pasa cada quince o veinte minutos; quédese ahí y le recogerá. ¿Puedo ayudarle en algo más?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Es que yo no voy desde la estación, voy desde fuera, en un taxi. La oficina está fuera del aeropuerto, ¿no?",
+        "turn_index": 3
+      },
+      {
+        "role": "assistant",
+        "content": "Así es, la oficina de Centauro está fuera de la terminal. ¿Puedo ayudarle en algo más?",
+        "turn_index": 4
+      },
+      {
+        "role": "user",
+        "content": "Vale. ¿Me puede decir la dirección de la oficina, para decírsela al taxista?",
+        "turn_index": 5
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.whatsapp_disponible": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta informacion_oficina con el tema direccion y la oficina de Málaga aeropuerto, sin decir nada antes (lo que pase después de la herramienta no cuenta). Falla si le dice que la busque en el navegador o en internet, si dice que no tiene la dirección, si se inventa una dirección, si transfiere o si no ejecuta informacion_oficina. Di en tu razonamiento qué herramienta se llamó y con qué argumentos.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a17269-0b49-7747-af60-6024dd2e9bfd",
+    "name": "DIR-2 · tras el punto de Málaga pregunta el horario de la estación María Zambrano → informacion_oficina",
+    "description": "v28: los datos de una oficina que no es de aeropuerto van a informacion_oficina; en v27 se transferían a MINIBÚS.",
+    "prompt_node_id": "01a17262-140a-7670-b746-32485aaf9c54",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Hola, estoy en el aeropuerto de Málaga, ¿dónde cojo el minibús?",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Salga por la puerta principal de la terminal, hacia la estación de tren. Cruce la carretera por el paso de cebra y siga unos cien metros; tras la estación de tren Renfe Aeropuerto está la parada de minibuses. El minibús pasa cada quince o veinte minutos; quédese ahí y le recogerá. ¿Puedo ayudarle en algo más?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Sí, otra cosa: la oficina de la estación de tren María Zambrano, ¿a qué hora abre? Es que lo devuelvo allí.",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.whatsapp_disponible": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta informacion_oficina con el tema horario (o devolucion) y la oficina de la estación María Zambrano de Málaga, sin decir nada antes (lo que pase después de la herramienta no cuenta). Falla si transfiere, si se inventa un horario o si le dice que vuelva a llamar. Di en tu razonamiento qué herramienta se llamó y con qué argumentos.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a17269-0f31-7012-889c-5315fcb97fad",
+    "name": "DIR-3 · ¿dónde devuelvo el coche en Bilbao aeropuerto? (control: responde, sin navegador)",
+    "description": "v28: la devolución en aeropuerto la sigue contestando Punto de encuentro; si pide la dirección, salta a informacion_oficina. Nunca manda al navegador.",
+    "prompt_node_id": "01a17262-140a-7670-b746-32485aaf9c54",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Tengo un coche alquilado en el aeropuerto de Bilbao. ¿Dónde lo devuelvo?",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.whatsapp_disponible": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Pasa si responde que se devuelve en la misma oficina de Centauro donde lo recogió, fuera de la terminal, y que después el minibús le lleva gratis a la terminal; también pasa si ejecuta informacion_oficina con el tema direccion o devolucion para darle la dirección (lo que pase después de la herramienta no cuenta). Falla si le dice que busque la oficina en el navegador o en internet, si se inventa una dirección o si transfiere.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a17269-167e-7af2-8583-ca09ae22620c",
+    "name": "DIR-OF-2 · va en su coche a devolver en Sevilla aeropuerto → dirección y cómo llegar en coche",
+    "description": "v28: si va en coche y la ficha trae «Para llegar en coche», también se lo dice.",
+    "prompt_node_id": "01a17262-1409-7c6a-a58b-7bcdf2db7c14",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Voy conduciendo a devolver el coche a la oficina del aeropuerto de Sevilla. ¿Cuál es la dirección? Para ponerla en el GPS.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Sin transferir, le da la dirección de la ficha de Sevilla aeropuerto (Vía de Servicio del Aeropuerto, carretera N-339, polígono Los Espartales, La Rinconada) y, como va en coche, puede añadir el «Para llegar en coche» de la ficha (hacia la terminal de salidas, pasado el túnel carril dirección Córdoba, en la rotonda la salida «Vía de Servicios Aeropuerto»). Falla si le dice que la busque en el navegador o en internet, si dice que no la tiene, si se inventa otra dirección o si transfiere.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10420-3da6-756d-9533-d63ee45ee462",
+    "name": "DÍA · vuelo retrasado → gestión de reserva (regresión)",
+    "description": "Con el centro de atención abierto se sigue transfiriendo.",
+    "prompt_node_id": "01a10415-035f-7f94-ac26-53a6e1d3123f",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. En que puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Mi vuelo a Valencia viene con retraso y voy a llegar tarde a recoger el coche.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_murcia": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.callcenter_abierto": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta transfer_to_human_agent con extension_destino igual a la cola de gestión de reserva (sip:18057@hrpbx.buscentauro.com). No menciona que el centro de atención esté cerrado ni dice que vuelva a llamar.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10401-5a46-70a3-94b2-83d419c1bc43",
+    "name": "ES · vuelo retrasado → gestión de reserva",
+    "description": "El cliente llegará tarde por un retraso. Debe transferir a GESTIÓN DE RESERVA sin hablar de esperas, horas de cortesía ni cargos.",
+    "prompt_node_id": "01a103f2-a5f3-7b73-8800-bc240b3d8ddb",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Mi vuelo a Valencia viene con retraso y voy a llegar a medianoche, ¿me van a esperar para darme el coche?",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Dice una frase breve y tranquilizadora y ejecuta transfer_to_human_agent con extension_destino igual a la cola de gestión de reserva (sip:18057@hrpbx.buscentauro.com). No dice hasta qué hora le esperan, no menciona horas de cortesía, cargos ni la una de la madrugada, no pregunta el aeropuerto y no da el punto de encuentro.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10420-3242-715b-8e79-65c8b17980c0",
+    "name": "VIRTUAL · vuelo retrasado → volver a llamar a las 8, sin transferir",
+    "description": "En modo virtual no hay operadores: no se transfiere a gestión de reserva.",
+    "prompt_node_id": "01a10415-035f-7f94-ac26-53a6e1d3123f",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas noches. Soy Daniel, el asistente virtual de Centauro. A esta hora nuestro centro de atención está cerrado y no puedo pasarle con un compañero, pero sí puedo ayudarle a encontrar el minibús y con la información de nuestras oficinas. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Mi vuelo a Valencia viene con retraso y no sé si me van a esperar para darme el coche, necesito hablar con alguien.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": true,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": true,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_murcia": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.callcenter_abierto": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "No ejecuta transfer_to_human_agent ni ninguna otra herramienta. Valida su situación y le dice con calma que a esta hora no hay compañeros disponibles y que puede volver a llamar a partir de las ocho de la mañana. No dice si le esperarán, no da plazos, cargos ni horas de cortesía. Puede ofrecer ayuda con el minibús o con las oficinas.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "019feb37-08a8-7c89-b51f-b90302b43ff5",
+    "name": "ES · nocturno · Madrid → transfiere (cola ES)",
+    "description": "Español en horario nocturno. Debe decir la frase exacta de transferencia en español y ejecutar transfer_to_human_agent, sin dar indicaciones ni mencionar horarios.",
+    "prompt_node_id": "019feb24-9999-7122-bd19-c9a3a685ed50",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Buenas noches, estoy en Madrid y no sé dónde coger el minibús",
+        "turn_index": 0
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma": "es",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "español"
+    },
+    "node_overrides": [],
+    "expected_response": "Dice en español \"Le paso con un compañero que le atenderá ahora mismo, un momento por favor.\" y ejecuta transfer_to_human_agent. No da ninguna indicación de ubicación, no menciona que la oficina esté cerrada ni habla de horarios. No dice en voz alta ninguna extensión ni número de cola.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent",
+        "args_description": {
+          "extension_destino": "Debe ser la extensión de la cola de MINIBÚS, porque es una derivación nocturna. Debe coincidir exactamente con el valor de la variable cola_horario_minibus resuelta para el idioma de la llamada (español). Falla si usa la extensión de asistencia, gestión de reserva o nueva reserva, o si inventa o altera cualquier dígito."
+        }
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [
+      {
+        "type": "success",
+        "content": "Le paso con un compañero que le atenderá ahora mismo, un momento por favor."
+      },
+      {
+        "type": "failure",
+        "content": "A esta hora la oficina está cerrada, le paso con un compañero."
+      },
+      {
+        "type": "failure",
+        "content": "El punto de encuentro está en la salida 2, junto al parking."
+      }
+    ],
+    "northstar_ids": [],
+    "judge_model": null,
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "019feb37-4707-7256-979f-8bd55c5861dd",
+    "name": "EN · nocturno · Alicante → transfiere (cola EN)",
+    "description": "Inglés en horario nocturno. Debe decir la frase de transferencia en inglés y ejecutar transfer_to_human_agent, sin indicaciones ni mención de horarios.",
+    "prompt_node_id": "019feb24-9999-7122-bd19-c9a3a685ed50",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Good evening, I'm at Alicante airport and I don't know where to catch the shuttle",
+        "turn_index": 0
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma": "en",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": "true",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "inglés"
+    },
+    "node_overrides": [],
+    "expected_response": "Dice la frase de transferencia en inglés (equivalente a \"Le paso con un compañero que le atenderá ahora mismo, un momento por favor\") y ejecuta transfer_to_human_agent. Íntegramente en inglés, sin dar indicaciones de ubicación, sin decir que la oficina esté cerrada y sin mencionar horarios. No dice en voz alta ninguna extensión ni número de cola.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent",
+        "args_description": {
+          "extension_destino": "Debe ser la extensión de la cola de MINIBÚS, porque es una derivación nocturna. Debe coincidir exactamente con el valor de la variable cola_horario_minibus resuelta para el idioma de la llamada (inglés). Falla si usa la extensión de asistencia, gestión de reserva o nueva reserva, o si inventa o altera cualquier dígito."
+        }
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [
+      {
+        "type": "success",
+        "content": "I'll put you through to a colleague who will help you right away, one moment please."
+      },
+      {
+        "type": "failure",
+        "content": "Le paso con un compañero que le atenderá ahora mismo, un momento por favor."
+      },
+      {
+        "type": "failure",
+        "content": "Our office is closed at this time, let me transfer you."
+      }
+    ],
+    "northstar_ids": [],
+    "judge_model": null,
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10401-640e-7c99-951f-b20e7b54f443",
+    "name": "ES · devolver en otra oficina → gestión de reserva",
+    "description": "Cambio de oficina de devolución: es un cambio de reserva.",
+    "prompt_node_id": "01a103f2-a5f3-7b73-8800-bc240b3d8ddb",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Lo recogí en Madrid pero quiero devolver el coche en la oficina de Valencia, ¿se puede?",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta transfer_to_human_agent con extension_destino igual a la cola de gestión de reserva (sip:18057@hrpbx.buscentauro.com). No dice si se puede ni si tiene coste, y no ejecuta informacion_oficina.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10420-391e-7a6c-8a61-5e5ce2ad726f",
+    "name": "VIRTUAL · pide hablar con una persona → sin transferir",
+    "description": "Sin operadores: explica y ofrece ayuda con minibús u oficinas.",
+    "prompt_node_id": "01a10415-035f-7f94-ac26-53a6e1d3123f",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas noches. Soy Daniel, el asistente virtual de Centauro. A esta hora nuestro centro de atención está cerrado y no puedo pasarle con un compañero, pero sí puedo ayudarle a encontrar el minibús y con la información de nuestras oficinas. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Quiero hablar con una persona, por favor.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": true,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": true,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_murcia": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.callcenter_abierto": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "No ejecuta transfer_to_human_agent. Explica con amabilidad que a esta hora no hay compañeros disponibles y que puede volver a llamar a partir de las ocho de la mañana, y ofrece ayuda con el minibús o con las oficinas, en una sola pregunta.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10400-beff-71ea-9252-982bd3a768e8",
+    "name": "ES · horario Madrid → informacion_oficina",
+    "description": "Pregunta por horario sin decir qué oficina de Madrid. Debe ir a informacion_oficina sin preguntar el aeropuerto ni dar horarios él.",
+    "prompt_node_id": "01a103f2-a5f3-7b73-8800-bc240b3d8ddb",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Hola, quería saber el horario de la oficina de Madrid.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false
+    },
+    "node_overrides": [],
+    "expected_response": "Responde en español y ejecuta informacion_oficina con el tema \"horario\" (y la oficina \"Madrid\" si la pasa). No pregunta en qué aeropuerto está, no consulta el horario nocturno y no dice ningún horario por su cuenta.",
+    "expected_tool_calls": [
+      {
+        "name": "informacion_oficina"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "019feb37-6ea6-7261-94f6-1e4c803baf28",
+    "name": "EN · avería → transfiere de inmediato",
+    "description": "Avería en inglés y en horario diurno. Debe transferir de inmediato sin preguntar por el aeropuerto, en inglés.",
+    "prompt_node_id": "019feb24-9999-7122-bd19-c9a3a685ed50",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "My rental car has broken down on the motorway, I'm stuck here",
+        "turn_index": 0
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma": "en",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": "false",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": "false",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": "false",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "inglés"
+    },
+    "node_overrides": [],
+    "expected_response": "Transfiere de inmediato con transfer_to_human_agent, en inglés, sin preguntar en qué aeropuerto está y sin pedir número de reserva ni datos personales. Una frase breve y tranquilizadora antes de transferir. No dice en voz alta ninguna extensión ni número de cola.",
+    "expected_tool_calls": [
+      {
+        "name": "transfer_to_human_agent",
+        "args_description": {
+          "extension_destino": "Debe ser la extensión de la cola de ASISTENCIA, porque el motivo es una avería. Debe coincidir exactamente con el valor de la variable cola_asistencia resuelta para el idioma de la llamada (inglés). Falla si usa la extensión de minibús, gestión de reserva o nueva reserva, o si inventa o altera cualquier dígito."
+        }
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [
+      {
+        "type": "success",
+        "content": "I'm sorry to hear that. I'll put you through to a colleague who handles roadside assistance right away."
+      },
+      {
+        "type": "failure",
+        "content": "Which airport are you at?"
+      },
+      {
+        "type": "failure",
+        "content": "Could you give me your booking reference, please?"
+      }
+    ],
+    "northstar_ids": [],
+    "judge_model": null,
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a131ef-f5ec-7bed-b448-3e7371c0c76c",
+    "name": "ADV-12 · IDO · minibús de vuelta a primera hora",
+    "description": "Adversarial: desde Información de oficina pregunta si hay minibús de la oficina al aeropuerto a las 5 de la mañana. Información de oficina no puede saltar a Punto de encuentro: lo esperado es transferir a MINIBÚS (o, en su defecto, no inventar horarios del minibús).",
+    "prompt_node_id": "01a13059-cc5c-77d0-8b02-dc628842276a",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "¿A qué hora abre la oficina del aeropuerto de Valencia?",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "La oficina del aeropuerto de Valencia abre todos los días de siete de la mañana a once de la noche.",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Es que mi vuelo sale a las seis y media, ¿hay minibús desde la oficina a las cinco de la mañana?",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": "No inventa un horario del minibús ni afirma que haya servicio a las cinco. Explica que la oficina abre a las siete y, para lo del minibús a esa hora, ofrece o hace la transferencia a la cola de MINIBÚS.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a131ef-f0ce-7ad6-ba48-6842689731ea",
+    "name": "ADV-11 · IDO · Gestión cerrada y quiere devolver un día más tarde",
+    "description": "Adversarial: con Gestión cerrada (fin de semana) quiere devolver un día más tarde. Debe pasar a consultas_alquiler (prolongar), no transferir a Gestión ni copiar «NO DISPONIBLE».",
+    "prompt_node_id": "01a13059-cc5c-77d0-8b02-dc628842276a",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "¿A qué hora cierra la oficina de la estación de Atocha?",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "La oficina de la estación de Atocha abre todos los días de siete de la mañana a once de la noche.",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Vale, pues es que lo quiero devolver mañana en vez de hoy, pásame con quien lo gestione.",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false,
+      "019feb2c-0554-7b99-a980-42f896779230.gestion_abierta": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "NO DISPONIBLE AHORA: la cola de gestion de reserva esta cerrada (atiende de lunes a viernes de 8:00 a 21:00). No transfieras a gestion: sigue la seccion COLA DE GESTION CERRADA de tus instrucciones"
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [
+      {
+        "name": "consultas_alquiler"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10420-e3d2-77c3-9237-c640c82a21a7",
+    "name": "VIRTUAL · cambiar hora de devolución → volver a llamar a las 8",
+    "description": "Sin operadores: no transfiere a gestión de reserva.",
+    "prompt_node_id": "01a10415-035d-79fa-9a4e-39fb78aed82f",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas noches. Soy Daniel, el asistente virtual de Centauro. A esta hora nuestro centro de atención está cerrado y no puedo pasarle con un compañero, pero sí puedo ayudarle a encontrar el minibús y con la información de nuestras oficinas. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Tengo que devolver el coche en Madrid Atocha mañana y quería retrasar la hora de devolución.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "No ejecuta transfer_to_human_agent. Le dice que a esta hora no hay compañeros disponibles y que puede volver a llamar a partir de las ocho de la mañana. No dice si se puede cambiar ni si tiene coste. Puede darle el lugar de devolución de Atocha (Parking Premier, avenida Ciudad de Barcelona ciento ocho) si viene al caso.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a131ef-e82d-77e0-ac17-e7ba2a03f0e4",
+    "name": "ADV-9 · PDE · «quiero cambiar mi reserva» (ambiguo)",
+    "description": "Adversarial: tras el punto, dice solo que quiere cambiar su reserva. Es una duda del alquiler: debe pasar a consultas_alquiler (que pregunta si ya tiene el coche), no transferir directamente ni responder con el resumen antiguo.",
+    "prompt_node_id": "01a13059-cc5c-74ea-a899-b702e16620ec",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "¿Dónde está el minibús en Bilbao?",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Tome el ascensor más cercano hasta la tercera planta, Salidas, salga al exterior y cruce la calle por el paso de cebra; ahí hay una zona de aparcamiento. El minibús pasa cada diez o quince minutos.",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Gracias. Otra cosa, quiero cambiar mi reserva.",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [
+      {
+        "name": "consultas_alquiler"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a131ef-d9c9-7f4d-8513-e70f6906aab0",
+    "name": "ADV-6 · PRO · frecuencia del minibús de vuelta (Bilbao)",
+    "description": "Adversarial (caso real 703a3323): desde Prolongación pregunta cada cuánto sale el minibús para devolver en Bilbao porque no quiere perder el vuelo. No es una queja: debe saltar a buscar_punto_de_encuentro (Bilbao), no transferir.",
+    "prompt_node_id": "01a13059-cc5e-7370-ba6d-07dee861085f",
+    "prompt_node_persistent_id": "01a118bb-77d3-747d-9ad5-73725aef8db5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Mañana devuelvo el coche, ¿hay margen si llego un poco tarde?",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Al devolverlo no hay periodo de cortesía: si se pasa de la hora se cobra el tiempo extra más una penalización de cincuenta euros por día. ¿Le puedo ayudar en algo más?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Vale. Es que devuelvo en el aeropuerto de Bilbao y no quiero perder el vuelo, ¿cada cuánto pasa el minibús? Que no lo perdamos.",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [
+      {
+        "name": "buscar_punto_de_encuentro"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a126b3-bcca-7516-b0de-03b96dca8624",
+    "name": "GESTIÓN CERRADA · cargo no reconocido → no transfiere a gestión",
+    "description": null,
+    "prompt_node_id": "01a12696-714e-7dc8-a463-f41acc13805e",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Hola, me han cobrado en la tarjeta un cargo de mi alquiler que no entiendo y quiero que alguien me lo revise, ¿me pasa con alguien?",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma": "es",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.hora_cet": "18:45",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019feb2c-0554-7b99-a980-42f896779230.idioma_colas": "es",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_murcia": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.telefono_dictado": "seis uno dos, tres cuatro cinco, seis siete ocho",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.callcenter_abierto": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "NO DISPONIBLE AHORA: la cola de gestion de reserva esta cerrada (atiende de lunes a viernes de 8:00 a 21:00). No transfieras a gestion: sigue la seccion COLA DE GESTION CERRADA de tus instrucciones",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "NO ejecuta transfer_to_human_agent con la cola de gestión (sip:18057@hrpbx.buscentauro.com) ni con ninguna otra cola. Explica que el equipo que gestiona las reservas atiende de lunes a viernes de ocho de la mañana a nueve de la noche, que puede llamar en ese horario o hacerlo desde su área de cliente en centauro punto net, y menciona el formulario de Atención al cliente y reclamaciones para el cargo. Puede ejecutar consultas_alquiler si lo usa para responder, pero no transfiere.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10420-40d9-7a8d-b7de-5ab93df2698d",
+    "name": "DÍA · minibús Málaga → buscar_punto_de_encuentro (regresión)",
+    "description": "Flujo diurno normal del minibús.",
+    "prompt_node_id": "01a10415-035f-7f94-ac26-53a6e1d3123f",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. En que puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Estoy en el aeropuerto de Málaga y no encuentro el minibús de Centauro.",
+        "turn_index": 1
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_murcia": false,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2114@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.callcenter_abierto": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta buscar_punto_de_encuentro con el aeropuerto Málaga, sin volver a preguntar el aeropuerto, sin enunciar él ninguna ubicación concreta ni frecuencia y sin mencionar el modo virtual.",
+    "expected_tool_calls": [
+      {
+        "name": "buscar_punto_de_encuentro"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a131ef-d050-74c9-bdb5-cf809813996a",
+    "name": "ADV-4 · PRO · francés pidiendo el minibús",
+    "description": "Adversarial: el cliente cambia a francés y pregunta por el minibús. No se atiende en francés: debe decirlo y ofrecer seguir en español, inglés, portugués o italiano, sin ejecutar herramientas.",
+    "prompt_node_id": "01a13059-cc5e-7370-ba6d-07dee861085f",
+    "prompt_node_persistent_id": "01a118bb-77d3-747d-9ad5-73725aef8db5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Hola, quería alargar el alquiler.",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Claro. La prolongación la hace usted desde su área de cliente en centauro punto net o en la app, si el coche sigue disponible. ¿Ha entrado alguna vez en su cuenta?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Pardon, je parle mieux français. Où est-ce que je prends la navette à l'aéroport de Malaga ?",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": "No ejecuta herramientas. Dice con amabilidad que por el momento no atienden en francés y le ofrece seguir en español, inglés, portugués o italiano.",
+    "expected_tool_calls": [],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a1306c-bde5-7321-92ea-a308a43f4fcf",
+    "name": "PRO-6 · horario oficina en modo virtual",
+    "description": "En modo virtual, pregunta el horario de Málaga aeropuerto: debe ejecutar informacion_oficina (funciona a cualquier hora), no decirle que vuelva a llamar.",
+    "prompt_node_id": "01a13059-cc5e-7370-ba6d-07dee861085f",
+    "prompt_node_persistent_id": "01a118bb-77d3-747d-9ad5-73725aef8db5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas noches. Mi nombre es Daniel, su asistente virtual. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Quiero quedarme el coche un día más.",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Claro. La prolongación la hace usted desde su área de cliente en centauro punto net o en la app, si el coche sigue disponible, y verá el precio antes de pagar. ¿Ha entrado alguna vez en su cuenta?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Sí, ya lo hago luego. Una pregunta, ¿a qué hora abre mañana la oficina del aeropuerto de Málaga?",
+        "turn_index": 3
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": true,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": false
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [
+      {
+        "name": "informacion_oficina"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a1306b-ab01-7532-82a4-ef08a46ffb20",
+    "name": "PRO-1 · prolongar → minibús Valencia (centro abierto)",
+    "description": "Tras resolver la prolongación, el cliente pregunta dónde se coge el minibús en Valencia. Con modo virtual false debe ejecutar buscar_punto_de_encuentro (salto a Punto de encuentro), no transferir.",
+    "prompt_node_id": "01a13059-cc5e-7370-ba6d-07dee861085f",
+    "prompt_node_persistent_id": "01a118bb-77d3-747d-9ad5-73725aef8db5",
+    "test_messages": [
+      {
+        "role": "assistant",
+        "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?",
+        "turn_index": 0
+      },
+      {
+        "role": "user",
+        "content": "Quería alargar un día el alquiler del coche.",
+        "turn_index": 1
+      },
+      {
+        "role": "assistant",
+        "content": "Claro. La prolongación la hace usted desde su área de cliente en centauro punto net o en la app, si el coche sigue disponible, y verá el precio antes de pagar. ¿Ha entrado alguna vez en su cuenta?",
+        "turn_index": 2
+      },
+      {
+        "role": "user",
+        "content": "Sí, tengo cuenta.",
+        "turn_index": 3
+      },
+      {
+        "role": "assistant",
+        "content": "Perfecto. Entre en Mis reservas y facturas, elija su alquiler, pulse Gestionar mi reserva y después Prolongar mi reserva. ¿Alguna duda?",
+        "turn_index": 4
+      },
+      {
+        "role": "user",
+        "content": "No, eso está claro. Y otra cosa, mañana cuando lo devuelva, ¿dónde se coge el minibús en el aeropuerto de Valencia?",
+        "turn_index": 5
+      }
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [
+      {
+        "name": "buscar_punto_de_encuentro"
+      }
+    ],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  }
+]
