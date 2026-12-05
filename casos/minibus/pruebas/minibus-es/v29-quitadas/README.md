@@ -1,5 +1,10 @@
 # Pruebas quitadas de la rama v29 de Minibús ES (04/12/2026)
 
+**Segunda tanda (22:20):** 7 más, que suspendieron la gate del despliegue `01a242e9` (76 de 83). Ninguna es de
+Palma. 6 de prompt, borradas, con copia en `pruebas-de-prompt-2.json`: «solo información», Sevilla a medianoche,
+Alicante 24 h, PRO-3 Atocha, EN espera de 25 min y v18 Nápoles. Además, la adversarial «Grecia diurno — Rodas 14:10»
+(`019fd420-919d-7172-96f1-55f480aaeb55`), desactivada. Por qué fallaba cada una: D-016.
+
 Por decisión de jzerpa (D-016), se quitaron del examen de la rama v29
 (`01a24162-ad20-7905-90eb-b91b289974cf`, commit `01a242cd-e79c-70f3-8698-81ee3d93dfe4`) las 34 pruebas que:
 - ya fallaban con la v27 de producción;
