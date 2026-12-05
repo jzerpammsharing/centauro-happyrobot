@@ -71,4 +71,4 @@ informacion_oficina_entregada, valido_antes_de_informar, muletillas, tono_agente
 | **v1** | ql6fasoxl1ql | **publicada** (desde el 24/11/2026 es `production-branch`) |
 | Version 2 | jaiwiyqhjvo0 | borrador |
 | v3 | 2139o3pf25qm | borrador: v1 + flujo de ES v22 con colas portuguesas (D-015) |
-| v4 | rama `01a24225-c406-7e40-9eaa-e082359ad3bb` | rama «v4 · v1 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c40a-…`; **sin desplegar**: el despliegue del 04/12 a las 21:27 se paró en las pruebas (2 de 4; D-016) |
+| v4 | rama `01a24225-c406-7e40-9eaa-e082359ad3bb` | rama «v4 · v1 + dirección de Palma» desde `production-branch` el 04/12/2026; commit `01a24225-c40a-…`; el despliegue del 04/12 a las 21:27 se paró en las pruebas (2 de 4); con el examen en «Warn only», **en producción desde el 05/12/2026, ~08:50** (D-016) |

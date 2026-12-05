@@ -1,14 +1,12 @@
 # Pendientes
 
 ## Incidencias abiertas
-- [ ] **Palma de Mallorca con indicaciones antiguas** (visto el 04/12/2026, D-016). La indicación nueva («salida
-      número seis … «Punto de encuentro de transporte»») está en las ramas ES v29, IT v4, PT v4 y Atención
-      España v8. En producción: ITALY (04/12/2026, 21:28), ES (05/12/2026, 07:45) y Atención España (05/12/2026, 08:36,
-      D-023 de `casos/atencion-es`). Solo Portugal sigue con la antigua porque sus pruebas de HappyRobot paran el
-      despliegue (D-016). Falta:
-  - Arreglar o desactivar las pruebas que fallan, o que no bloqueen el despliegue (lo decide quien gestiona
-    HappyRobot), y desplegar PT v4, ES v29 y Atención España v8. En Portugal, las dos que fallan suspenden por
-    «minibús» con grafía española en respuestas en portugués.
+- [ ] **Palma de Mallorca: lo que queda tras publicar la indicación nueva** (D-016). La indicación nueva («salida
+      número seis … «Punto de encuentro de transporte»») está en producción en los cuatro bots: ITALY v4 (04/12/2026,
+      21:28), ES v29 (05/12/2026, 07:45), Atención España v8 (05/12/2026, 08:36, D-023 de `casos/atencion-es`) y
+      Portugal v4 (05/12/2026, ~08:50). En ES, Atención España y Portugal se publicó con las comprobaciones de
+      despliegue en «Warn only»; falta decidir si vuelven a «Passing required». Queda:
+  - En Portugal, las dos pruebas que fallan suspenden por «minibús» con grafía española en respuestas en portugués.
   - Mergear los cuatro PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
     `production-branch` coincida con lo desplegado).
   - ES v29: **en producción desde el 05/12/2026** con el examen en «Warn only» (D-016). Queda:
