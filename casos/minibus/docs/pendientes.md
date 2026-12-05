@@ -14,7 +14,9 @@
     - decidir si el examen vuelve a «Passing required»;
     - revisar las 44 pruebas quitadas de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y volver a
       ponerlas; ojo con «EN · avería», que puede ser un fallo real;
-    - mergear la rama v29 a `production-branch`.
+    - mergear la rama v29 a `production-branch`: es el PR n.º 1 de HappyRobot (`01a24228-457d-7c94-bd5c-197d162ae793`),
+      sin conflictos. Lo tiene que aprobar alguien que no sea jzerpa, que lo abrió. Al mergearlo, `production-branch`
+      también pierde las 44 pruebas quitadas: hay que avisar a quien lo apruebe.
     Volver a poner en Default el input preset de «Preparar WhatsApp minibús».
   - Contradicción en el prompt de Punto de encuentro, en Palma: una línea dice que se repita la referencia y se le
     mande al mostrador; otra, que se transfiera antes a MINIBÚS. Hay que decidir cuál vale (D-016).
