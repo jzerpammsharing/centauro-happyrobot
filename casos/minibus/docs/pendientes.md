@@ -3,19 +3,18 @@
 ## Incidencias abiertas
 - [ ] **Palma de Mallorca con indicaciones antiguas** (visto el 04/12/2026, D-016). La indicación nueva («salida
       número seis … «Punto de encuentro de transporte»») está en las ramas ES v29, IT v4, PT v4 y Atención
-      España v8. Solo ITALY está en producción (04/12/2026, 21:28). Portugal, ES y Atención España siguen con la
-      antigua porque sus pruebas de HappyRobot paran el despliegue (D-016). Falta:
+      España v8. En producción: ITALY (04/12/2026, 21:28) y ES (05/12/2026, 07:45). Portugal y Atención España siguen
+      con la antigua porque sus pruebas de HappyRobot paran el despliegue (D-016). Falta:
   - Arreglar o desactivar las pruebas que fallan, o que no bloqueen el despliegue (lo decide quien gestiona
     HappyRobot), y desplegar PT v4, ES v29 y Atención España v8. En Portugal, las dos que fallan suspenden por
     «minibús» con grafía española en respuestas en portugués.
   - Mergear los cuatro PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
     `production-branch` coincida con lo desplegado).
-  - ES v29 (05/12/2026): la prueba y los criterios de Palma aprueban y las variables están arregladas. Lo que
-    bloquea es el examen: exige el 100 % y algunas pruebas dan un resultado distinto cada vez. Se han quitado 44
-    de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y en cada intento fallan otras (D-016). Falta que
-    quien gestiona HappyRobot deje el examen solo como aviso y relance las comprobaciones del despliegue
-    `01a244e3`. Las
-    quitadas hay que revisarlas y volver a ponerlas; ojo con «EN · avería», que puede ser un fallo real.
+  - ES v29: **en producción desde el 05/12/2026** con el examen en «Warn only» (D-016). Queda:
+    - decidir si el examen vuelve a «Passing required»;
+    - revisar las 44 pruebas quitadas de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y volver a
+      ponerlas; ojo con «EN · avería», que puede ser un fallo real;
+    - mergear la rama v29 a `production-branch`.
     Volver a poner en Default el input preset de «Preparar WhatsApp minibús».
   - Contradicción en el prompt de Punto de encuentro, en Palma: una línea dice que se repita la referencia y se le
     mande al mostrador; otra, que se transfiera antes a MINIBÚS. Hay que decidir cuál vale (D-016).
