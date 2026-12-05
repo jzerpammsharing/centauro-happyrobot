@@ -13,7 +13,7 @@ encuentro o les transfieren a las colas del call center en RingCentral.
 |---|---|---|---|---|
 | Centauro Minibus SPAIN | ES | `019f7594-2cce-7eed-b995-dd9ea64a1062` | `t2vkrtiqj3ve` | rama v29 (dirección de Palma), en producción desde el 05/12/2026 (D-016); antes v27 (`e4qv98cib2dm`); v28 sin publicar y no se sigue (D-014) |
 | Centauro Minibus ITALY | IT | `01a03a65-3700-74c1-9c7b-e9c708833c4b` | `w13gsdcqkq9b` | rama v4 (dirección de Palma), en producción desde el 04/12/2026 (D-016); antes Version 2 (`v9c38tkjwxae`) |
-| Centauro Minibus Portugal | PT | `01a05977-3a33-76da-acb2-a757f3947cf9` | `i8kjlnu1m3zp` | v1 (`ql6fasoxl1ql`); rama v4 (dirección de Palma) sin desplegar: la paran las pruebas (D-016) |
+| Centauro Minibus Portugal | PT | `01a05977-3a33-76da-acb2-a757f3947cf9` | `i8kjlnu1m3zp` | rama v4 (dirección de Palma), en producción desde el 05/12/2026 (D-016); antes v1 (`ql6fasoxl1ql`) |
 
 - **Fichas de los workflows** (flujo, comportamiento esperado, campos del extract, versiones):
   `docs/workflows.md`.

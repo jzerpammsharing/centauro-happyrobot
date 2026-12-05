@@ -166,6 +166,13 @@ Plantilla:
   - El examen sigue en «Warn only» para los próximos despliegues de Minibús ES. Falta decidir si se vuelve a
     «Passing required» y cuándo.
   - `production-branch` sigue en la v27: lo desplegado es la rama v29. Hay que mergearla a `production-branch`.
+- **Atención España v8, publicada (05/12/2026, 08:36):** con las dos comprobaciones en «Warn only» (D-023 de
+  `casos/atencion-es`).
+- **Portugal v4, publicada (05/12/2026, ~08:50):** jzerpa puso en «Warn only» la «Full test gate» de los despliegues
+  a Producción de Minibús Portugal. Con `rerun_checks` del despliegue `01a242bd-9c8f-79bc-b1c8-c56942e9f9d7`
+  (commit `01a24225-c40a-7b34-a7f4-814adc54b4ba`), parado desde el 04/12, quedó publicada, principal y con el 100 %
+  del tráfico. **Los cuatro bots dan ya la indicación nueva de Palma.** `production-branch` de Portugal sigue en la
+  v1.
 - **Visto en la gate, para revisar:** en pruebas que aprobaron (Bilbao 25 min de espera, Málaga 40 min, PDE-5,
   ADV-7), el bot transfiere con `extension_destino` vacío («<no-value>»). Se parece a lo de «EN · avería».
   Probablemente también pasa con la v27.
