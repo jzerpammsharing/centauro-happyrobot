@@ -158,6 +158,14 @@ Plantilla:
     España sigue con la v27. **Propuesta:** que quien administra HappyRobot deje la «Full test gate» como aviso
     (`warn_on_failure`) o permita publicar con un porcentaje mínimo; después, `rerun_checks` del despliegue
     `01a244e3`.
+- **Publicada (05/12/2026, 07:45):** jzerpa cambió en el editor la «Full test gate» de los despliegues a Producción
+  de Minibús ES a «Warn only» (Deployments → Production → Pipeline → Deployment CI jobs). Con `rerun_checks` del
+  despliegue `01a244e3-33e6-7d23-aecd-de652dc53a72` el examen dio 71 de 73 como aviso y la v29 (commit
+  `01a244d8-e263-717c-92d6-3cca83a6323c`) quedó publicada, principal y con el 100 % del tráfico. España ya da la
+  indicación nueva de Palma.
+  - El examen sigue en «Warn only» para los próximos despliegues de Minibús ES. Falta decidir si se vuelve a
+    «Passing required» y cuándo.
+  - `production-branch` sigue en la v27: lo desplegado es la rama v29. Hay que mergearla a `production-branch`.
 - **Visto en la gate, para revisar:** en pruebas que aprobaron (Bilbao 25 min de espera, Málaga 40 min, PDE-5,
   ADV-7), el bot transfiere con `extension_destino` vacío («<no-value>»). Se parece a lo de «EN · avería».
   Probablemente también pasa con la v27.
