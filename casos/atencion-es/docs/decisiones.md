@@ -16,7 +16,7 @@ Plantilla:
 
 ---
 
-## D-023 · 2026-12-04 · v8: nueva indicación del punto de encuentro de Palma de Mallorca (sin publicar)
+## D-023 · 2026-12-04 · v8: nueva indicación del punto de encuentro de Palma de Mallorca (en producción el 05/12)
 - **Qué:**
   - Rama de HappyRobot «v8 · v7 + dirección de Palma» (branch_id `01a24162-d17d-7d30-9bcc-cd1f3961273b`,
     commit `01a24162-d182-751d-98eb-d1e9998c8ba2`), creada desde `production-branch`, que es la v7
@@ -39,6 +39,14 @@ Plantilla:
   - 04/12/2026: el PR de HappyRobot a `production-branch` espera la aprobación de otra persona. No se ha desplegado
     desde la rama porque sus pruebas (267 de 320 en el PR) y la validación (13 referencias a variables que faltan)
     pararían el despliegue, como pasó con Minibús Portugal (D-016 de `casos/minibus`).
+  - **05/12/2026, 08:36: en producción.** jzerpa puso en «Warn only» las dos comprobaciones de los despliegues a
+    Producción de este workflow, «Workflow validation» y «Full test gate» (Deployments → Production → Pipeline →
+    Deployment CI jobs). Se desplegó la rama (despliegue `01a24522-01bc-7a01-b218-f1ff8a8e657a`): la validación avisó
+    de 13 referencias a variables que faltan (las salidas de ejemplo de los 5 «Initiate customer connection» y de
+    «Preparar WhatsApp», que ya faltaban en la v7) y el examen de 261 de 320 pruebas. Queda principal con el 100 %
+    del tráfico.
+  - Queda: decidir si las comprobaciones vuelven a «Passing required»; mergear la rama a `production-branch` (PR n.º 1
+    de HappyRobot, `01a24228-4e23-7350-a49d-c11c47ce8344`, espera la aprobación de alguien que no sea jzerpa).
 
 ## D-022 · 2026-10-27 · El monitor diario de Prolongaciones pasa a medir la línea de Prolongación en el bot único
 - **Qué:** prompt nuevo `rutinas/monitor-prolongacion.md` para la rutina en la nube «Centauro Prolongaciones - informe
