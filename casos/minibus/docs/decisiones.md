@@ -171,8 +171,11 @@ Plantilla:
 - **Portugal v4, publicada (05/12/2026, ~08:50):** jzerpa puso en «Warn only» la «Full test gate» de los despliegues
   a Producción de Minibús Portugal. Con `rerun_checks` del despliegue `01a242bd-9c8f-79bc-b1c8-c56942e9f9d7`
   (commit `01a24225-c40a-7b34-a7f4-814adc54b4ba`), parado desde el 04/12, quedó publicada, principal y con el 100 %
-  del tráfico. **Los cuatro bots dan ya la indicación nueva de Palma.** `production-branch` de Portugal sigue en la
-  v1.
+  del tráfico. **Los cuatro bots dan ya la indicación nueva de Palma.**
+  - 05/12/2026, 09:03: jzerpa activó «Allow self-approval» en la regla de `production-branch` de Portugal (Deployments
+    → Production → Rules → Changes to branch). Con su permiso, Claude aprobó en su nombre el PR n.º 1 de HappyRobot
+    (v4 → `production-branch`) y lo mergeó (commit `01a2453a-cfa0-77d0-b5e4-b9af5a53fb77`). Su contenido es idéntico
+    al desplegado (`compare_commits` sin cambios), así que `production-branch` de Portugal ya coincide con producción.
 - **Visto en la gate, para revisar:** en pruebas que aprobaron (Bilbao 25 min de espera, Málaga 40 min, PDE-5,
   ADV-7), el bot transfiere con `extension_destino` vacío («<no-value>»). Se parece a lo de «EN · avería».
   Probablemente también pasa con la v27.

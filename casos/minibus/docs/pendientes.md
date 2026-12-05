@@ -7,8 +7,9 @@
       Portugal v4 (05/12/2026, ~08:50). En ES, Atención España y Portugal se publicó con las comprobaciones de
       despliegue en «Warn only»; falta decidir si vuelven a «Passing required». Queda:
   - En Portugal, las dos pruebas que fallan suspenden por «minibús» con grafía española en respuestas en portugués.
-  - Mergear los cuatro PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
-    `production-branch` coincida con lo desplegado).
+  - Mergear los PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
+    `production-branch` coincida con lo desplegado). **Portugal ya está mergeado** (05/12/2026, con «Allow
+    self-approval» activado en su regla); faltan ITALY, ES y Atención España.
   - ES v29: **en producción desde el 05/12/2026** con el examen en «Warn only» (D-016). Queda:
     - decidir si el examen vuelve a «Passing required»;
     - revisar las 44 pruebas quitadas de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y volver a
