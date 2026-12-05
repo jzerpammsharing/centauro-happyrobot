@@ -11,9 +11,10 @@
   - Mergear los cuatro PR de HappyRobot a `production-branch` cuando alguien los apruebe (ITALY incluido, para que
     `production-branch` coincida con lo desplegado).
   - ES v29 (05/12/2026): la prueba y los criterios de Palma aprueban y las variables están arregladas. Lo que
-    bloquea es el examen: exige el 100 % y algunas pruebas dan un resultado distinto cada vez. Se han quitado 41
-    de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y en el tercer intento aún fallan 3 intermitentes
-    (D-016). Falta decidir si se quitan más o si quien gestiona HappyRobot deja el examen solo como aviso. Las
+    bloquea es el examen: exige el 100 % y algunas pruebas dan un resultado distinto cada vez. Se han quitado 44
+    de la rama (copia en `../pruebas/minibus-es/v29-quitadas/`) y en cada intento fallan otras (D-016). Falta que
+    quien gestiona HappyRobot deje el examen solo como aviso y relance las comprobaciones del despliegue
+    `01a244e3`. Las
     quitadas hay que revisarlas y volver a ponerlas; ojo con «EN · avería», que puede ser un fallo real.
     Volver a poner en Default el input preset de «Preparar WhatsApp minibús».
   - Contradicción en el prompt de Punto de encuentro, en Palma: una línea dice que se repita la referencia y se le

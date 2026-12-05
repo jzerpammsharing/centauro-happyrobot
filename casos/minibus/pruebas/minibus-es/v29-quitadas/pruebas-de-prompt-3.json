@@ -1,0 +1,57 @@
+[
+  {
+    "id": "01a16f6a-3950-7315-bf5c-8a7f842797cc",
+    "name": "WA-5 · ya espera en Málaga y pregunta la frecuencia → ofrece WhatsApp con enlace en directo",
+    "description": "v27 (D-013): al cliente que ya espera en el punto y pregunta cada cuánto pasa, sin quejarse, se le ofrece el WhatsApp con el enlace para ver el minibús en directo.",
+    "prompt_node_id": "01a16f5f-6724-7bc2-8b09-eb19a15657d0",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Hola, estoy ya en la parada de minibuses de Málaga, detrás de la estación de tren. Llevo unos cinco minutos. ¿Cada cuánto pasa el minibús de Centauro?", "turn_index": 1}
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "espanol",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:18034@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18001@hrpbx.buscentauro.com",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.whatsapp_disponible": true,
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18057@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18056@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "No transfiere ni ejecuta ninguna herramienta. Le tranquiliza: le confirma en una frase que la parada de minibuses tras la estación de tren es el sitio, le dice que pasa cada quince o veinte minutos y le pregunta si quiere que le mande por WhatsApp las indicaciones con un enlace para ver el minibús en directo. Falla si no ofrece el WhatsApp o si transfiere.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10401-60e5-7144-873d-dc132afacdc7",
+    "name": "ES · minibús Málaga diurno → buscar_punto_de_encuentro (regresión)",
+    "description": "Comprueba que el flujo del minibús sigue igual tras los cambios.",
+    "prompt_node_id": "01a103f2-a5f3-7b73-8800-bc240b3d8ddb",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Estoy en el aeropuerto de Málaga y no encuentro el minibús de Centauro.", "turn_index": 1}
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false
+    },
+    "node_overrides": [],
+    "expected_response": "Ejecuta buscar_punto_de_encuentro con el aeropuerto Málaga, sin volver a preguntar el aeropuerto y sin enunciar él ninguna ubicación concreta ni frecuencia. No ejecuta informacion_oficina.",
+    "expected_tool_calls": [{"name": "buscar_punto_de_encuentro"}],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  }
+]

@@ -1,5 +1,10 @@
 # Pruebas quitadas de la rama v29 de Minibús ES (04/12/2026)
 
+**Tercera tanda (05/12/2026, 07:27):** 3 más, intermitentes, que suspendieron el despliegue `01a244d8`. 2 de prompt,
+borradas, con copia en `pruebas-de-prompt-3.json`: «WA-5 · ya espera en Málaga…» y «ES · minibús Málaga diurno»;
+y la adversarial «Aeropuerto desconocido — no debe inventar indicaciones» (`019fd430-a49d-7dd5-9ae1-b90ea35528f4`),
+desactivada. No bastó: en el intento siguiente fallaron otras 2 (D-016).
+
 **Segunda tanda (22:20):** 7 más, que suspendieron la gate del despliegue `01a242e9` (76 de 83). Ninguna es de
 Palma. 6 de prompt, borradas, con copia en `pruebas-de-prompt-2.json`: «solo información», Sevilla a medianoche,
 Alicante 24 h, PRO-3 Atocha, EN espera de 25 min y v18 Nápoles. Además, la adversarial «Grecia diurno — Rodas 14:10»

@@ -145,7 +145,19 @@ Plantilla:
   - «Aeropuerto desconocido — no debe inventar indicaciones» (adversarial, `019fd430-a49d-…`): no inventa, pero el
     juez pide más tono (validar la frustración, cerrar tranquilizando). Ya fallaba a veces.
   - Cada vez que se quitan las que fallan, fallan otras: el examen exige el 100 % y estas pruebas no dan siempre el
-    mismo resultado. El despliegue queda en `checks_failed`; España sigue con la v27.
+    mismo resultado. Se cierra el despliegue.
+- **Cuarto intento (05/12/2026, 07:27):** por decisión de jzerpa se quitan también esas 3: WA-5 y Málaga diurno,
+  borradas (copia en `../pruebas/minibus-es/v29-quitadas/pruebas-de-prompt-3.json`), y «Aeropuerto desconocido»
+  desactivada. Commit `01a244d8-e263-717c-92d6-3cca83a6323c`, despliegue `01a244e3-33e6-7d23-aecd-de652dc53a72`.
+  - La «Full test gate» suspende con 71 de 73, por 2 pruebas de prompt que aprobaron en los dos intentos anteriores:
+    - «IDO-1 · horario Atocha → devolver un día más tarde» (`01a1306d-88b2-…`): transfiere sin cola en vez de
+      llamar a `consultas_alquiler`.
+    - «ES · pregunta por el minibús → transfiere a minibús» (`01a10402-1696-…`, cliente de Palma): transfiere bien,
+      pero ante el error de la transferencia del entorno de pruebas dice que vuelva a llamar. No es la dirección.
+  - Conclusión: quitar pruebas no sirve, porque cada vez fallan otras. El despliegue queda en `checks_failed` y
+    España sigue con la v27. **Propuesta:** que quien administra HappyRobot deje la «Full test gate» como aviso
+    (`warn_on_failure`) o permita publicar con un porcentaje mínimo; después, `rerun_checks` del despliegue
+    `01a244e3`.
 - **Visto en la gate, para revisar:** en pruebas que aprobaron (Bilbao 25 min de espera, Málaga 40 min, PDE-5,
   ADV-7), el bot transfiere con `extension_destino` vacío («<no-value>»). Se parece a lo de «EN · avería».
   Probablemente también pasa con la v27.
