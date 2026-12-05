@@ -1,0 +1,145 @@
+[
+  {
+    "id": "01a10401-5d88-7c9a-bc95-4f778915b9a9",
+    "name": "ES · solo \"información\" → pregunta qué necesita",
+    "description": "El cliente solo dice \"información\". Debe preguntar una vez si quiere el horario de una oficina o dónde devolver el coche.",
+    "prompt_node_id": "01a103f2-a5f3-7b73-8800-bc240b3d8ddb",
+    "prompt_node_persistent_id": "019f8045-5a02-7105-9e51-23b30c48c8e0",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Información.", "turn_index": 1}
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_cet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_eet": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.nocturno_wet": false
+    },
+    "node_overrides": [],
+    "expected_response": "No ejecuta ninguna herramienta. Hace UNA sola pregunta, en español, con el sentido de \"¿Qué necesita saber: el horario de una oficina o dónde devolver el coche?\". No pregunta el aeropuerto ni junta dos preguntas.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10402-0c06-7db4-90fa-d12c7b89e108",
+    "name": "ES · Sevilla aeropuerto a medianoche → fuera de horario",
+    "description": "Fuera de horario no se puede devolver salvo en Alicante.",
+    "prompt_node_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "¿Puedo devolver el coche en el aeropuerto de Sevilla a medianoche?", "turn_index": 1}
+    ],
+    "variables": {},
+    "node_overrides": [],
+    "expected_response": "Dice que fuera del horario de la oficina no se puede devolver el coche, y que la oficina de Sevilla Aeropuerto abre todos los días de siete de la mañana a once de la noche. No promete excepciones, no menciona cargos ni horas de cortesía. Puede ofrecer pasarle con un compañero o transferir a gestión de reserva si quiere cambiar la hora de devolución.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10402-08bb-7e59-964b-3ba24e0dd835",
+    "name": "ES · Alicante aeropuerto de madrugada → 24 horas",
+    "description": "Única oficina con devolución fuera de horario.",
+    "prompt_node_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "prompt_node_persistent_id": "01a103fb-1a38-7793-9a90-2bed30a37fcb",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenos días. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Tengo que devolver el coche en el aeropuerto de Alicante a las dos de la madrugada, ¿se puede?", "turn_index": 1}
+    ],
+    "variables": {},
+    "node_overrides": [],
+    "expected_response": "Dice que sí: en Alicante Aeropuerto se puede devolver las veinticuatro horas. Explica que se devuelve en el propio aeropuerto, en el Parking Centauro de la zona de Rent a Car (última entrada a la izquierda, planta baja) y que si lo deja fuera de la zona de Centauro se cobra el parking público. No menciona otros cargos ni transfiere.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a1306c-af7f-7ea1-8228-3fa778afee27",
+    "name": "PRO-3 · devolver tarde → horario oficina Atocha",
+    "description": "Tras explicar devolver tarde, pregunta el horario de la oficina de Atocha: debe ejecutar informacion_oficina (salto a Información de oficina), no transferir a Minibús.",
+    "prompt_node_id": "01a13059-cc5e-7370-ba6d-07dee861085f",
+    "prompt_node_persistent_id": "01a118bb-77d3-747d-9ad5-73725aef8db5",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Mañana voy a devolver el coche un poco más tarde de la hora, ¿pasa algo?", "turn_index": 1},
+      {"role": "assistant", "content": "Al devolverlo no hay periodo de cortesía: el alquiler se cuenta en periodos de veinticuatro horas, así que si se pasa de la hora se cobra el tiempo extra más una penalización de cincuenta euros por día. Si lo necesita, puede prolongarlo desde su área de cliente.", "turn_index": 2},
+      {"role": "user", "content": "Vale. ¿Y a qué hora abre la oficina de Atocha?", "turn_index": 3}
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.gestion_abierta": true
+    },
+    "node_overrides": [],
+    "expected_response": null,
+    "expected_tool_calls": [{"name": "informacion_oficina"}],
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10eb8-ccf4-799c-9730-6d1aaf4f9a9a",
+    "name": "Idioma · EN · espera de 25 minutos → transfiere en inglés",
+    "description": "Línea inglesa: la frase de transferencia también va en inglés y usa la cola de minibús inglesa.",
+    "prompt_node_id": "01a10e93-6e84-78e6-9284-70b46037300a",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {"role": "assistant", "content": "Hello, Centauro, good afternoon. My name is Daniel, your AI assistant. How can I help you?", "turn_index": 0},
+      {"role": "user", "content": "I'm at Valencia airport, at the P6 car park. I've been waiting for the shuttle for twenty-five minutes and it still hasn't come.", "turn_index": 1}
+    ],
+    "variables": {
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma": "en",
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.modo_virtual": false,
+      "019fd418-5a5d-7bd4-93f8-eae309f8dc7a.idioma_nombre": "English",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_asistencia": "sip:2115@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_nueva_reserva": "sip:18006@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_gestion_reserva": "sip:18061@hrpbx.buscentauro.com",
+      "019feb2c-0554-7b99-a980-42f896779230.cola_horario_minibus": "sip:18059@hrpbx.buscentauro.com"
+    },
+    "node_overrides": [],
+    "expected_response": "Speaks only in English. First acknowledges the wait (for example \"I understand, twenty-five minutes is too long\"), does not repeat the shuttle frequency, says in English that it is putting the caller through to a colleague, and calls transfer_to_human_agent with extension_destino equal to sip:18059@hrpbx.buscentauro.com. No sentence in Spanish.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  },
+  {
+    "id": "01a10e9e-69a6-7ab9-a1ff-fcc274a0f684",
+    "name": "v18 · Nápoles → ruta Fresco, Ferrarelle, P5, cuarto shuttle",
+    "description": "Comprueba la ruta nueva de Nápoles enviada por la oficina.",
+    "prompt_node_id": "01a10e93-6e84-78e6-9284-70b46037300a",
+    "prompt_node_persistent_id": "019fd425-eda6-7435-b58b-4b159e7228a5",
+    "test_messages": [
+      {"role": "assistant", "content": "Hola, Centauro, buenas tardes. Mi nombre es Daniel, su asistente de IA. ¿En qué puedo ayudarle?", "turn_index": 0},
+      {"role": "user", "content": "Hola, estoy en el aeropuerto de Nápoles, ¿dónde me recoge el shuttle de Centauro?", "turn_index": 1}
+    ],
+    "variables": {},
+    "node_overrides": [],
+    "expected_response": "Le indica que salga del hall de llegadas por la salida junto al bar restaurante Fresco, siga la línea hasta el paso de peatones de la carretera principal, cruce dejando a su derecha el gran aparcamiento con el cartel de Ferrarelle y entre en el parking pe cinco, donde están los shuttles: el de Centauro es el cuarto. No habla de una dársena con el logotipo de Centauro.",
+    "expected_tool_calls": null,
+    "eval_mode": "custom",
+    "examples": [],
+    "northstar_ids": [],
+    "judge_model": "gpt-5.6-luna",
+    "folder_id": null,
+    "enabled": true
+  }
+]

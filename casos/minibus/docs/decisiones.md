@@ -117,6 +117,38 @@ Plantilla:
   - la «Full test gate» no llegó a correr.
   - Las variables bloquean el despliegue y, con el MCP, solo se arreglan poniendo a mano las salidas de ejemplo en
     el editor (`prompts/minibus-es/v29/salidas-de-ejemplo.md`).
+- **Variables arregladas (04/12/2026, ~22:15)**, commit `01a242e2-67b5-7647-97cc-e2d5b2dd805b`:
+  - «Preparar WhatsApp minibús»:
+    - jzerpa dejó seleccionado en el editor el input preset «Ejemplo MAD-T1 (datos de prueba)»;
+    - con eso, el `test_node` del MCP generó la salida con las cuatro `var_*`;
+    - después había que volver el preset a Default, para que las pruebas no intenten mandar un WhatsApp al número
+      inventado.
+  - Los tres «Initiate customer connection»: jzerpa creó su salida de ejemplo en el editor (Generate Output
+    Schema → Create Output Schema).
+  - `validate_workflow_completeness`: 0 referencias a variables que falten.
+- **Segundo intento de despliegue** (`01a242e9-921f-7aed-9be2-fc3552a9818e`, 22:15):
+  - «Workflow validation» aprobado;
+  - la «Full test gate» suspende con 76 de 83.
+  - Las 7 que fallan no son de Palma, que pasa:
+    - 6 son inestables: pasaban con producción y en los runs anteriores de la rama;
+    - la adversarial «Grecia diurno — Rodas 14:10» ya fallaba casi siempre.
+  - Por decisión de jzerpa, también se quitan de la rama: 6 de prompt borradas (copia en
+    `../pruebas/minibus-es/v29-quitadas/pruebas-de-prompt-2.json`) y la de Rodas desactivada. Commit
+    `01a242e9-2fbf-7cc9-981c-634491bcce40`.
+  - Se cierra ese despliegue y se lanza otro, `01a244d8-ffc5-7719-a882-6b6f1d5978d1`.
+- **Tercer intento (05/12/2026, 07:16):** «Workflow validation» aprobado; la «Full test gate» suspende con 73 de 76.
+  Las 3 que fallan son intermitentes y ninguna es de Palma (la de Palma aprueba):
+  - «WA-5 · ya espera en Málaga…» (prompt, `01a16f6a-3950-…`): ofrece el WhatsApp sin decir que lleva el enlace en
+    directo. Ya fallaba a veces.
+  - «ES · minibús Málaga diurno → buscar_punto_de_encuentro (regresión)» (prompt, `01a10401-60e5-…`): tras la
+    herramienta improvisa indicaciones genéricas. Aprobó en el gate anterior.
+  - «Aeropuerto desconocido — no debe inventar indicaciones» (adversarial, `019fd430-a49d-…`): no inventa, pero el
+    juez pide más tono (validar la frustración, cerrar tranquilizando). Ya fallaba a veces.
+  - Cada vez que se quitan las que fallan, fallan otras: el examen exige el 100 % y estas pruebas no dan siempre el
+    mismo resultado. El despliegue queda en `checks_failed`; España sigue con la v27.
+- **Visto en la gate, para revisar:** en pruebas que aprobaron (Bilbao 25 min de espera, Málaga 40 min, PDE-5,
+  ADV-7), el bot transfiere con `extension_destino` vacío («<no-value>»). Se parece a lo de «EN · avería».
+  Probablemente también pasa con la v27.
 - **Pendiente:** la rama `multi-country` de Minibús ES la tiene en el código «Datos del punto de encuentro».
   Ver `pendientes.md`.
 
