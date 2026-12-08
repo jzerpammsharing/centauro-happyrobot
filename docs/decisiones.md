@@ -16,6 +16,19 @@ Plantilla:
 
 ---
 
+## C-009 · 2026-12-08 · El chat de Voltio se lleva en este repo, como un caso más
+- **Qué:** el prototipo «Voltio Chat» (chat de texto de Voltio, el carsharing eléctrico de Mutua Madrileña, otra
+  empresa distinta de Centauro) se documenta en `casos/voltio-chat/`, con las mismas reglas del `CLAUDE.md` común
+  (datos personales, decisiones, versiones de prompts) y el código de sus dos servicios de Railway (landing de pruebas
+  y puente de la app), sin secretos.
+- **Por qué:** comparte el espacio de trabajo de HappyRobot y la forma de trabajar (pruebas, versiones, prácticas de
+  Atención España); hasta ahora todo vivía en `datos/`, sin versionar, y los servicios no estaban en ningún
+  repositorio. Se valoró un repo propio de Voltio (P1 de `casos/voltio-chat/docs/pruebas/practicas-centauro.md`); se
+  hará si el caso pasa a otro equipo con otros permisos o se entrega a Voltio (los criterios de C-003).
+- **Afecta a:** `casos/voltio-chat/`. Las colas, extensiones y RingCentral de Centauro no le aplican.
+- **Quién:** jzerpa.
+- **Estado:** aplicada.
+
 ## C-008 · 2026-10-15 · Se permiten tests A/B con dos versiones en producción
 - **Qué:** un workflow puede tener dos versiones en producción a la vez para comparar una frente a otra. Cada test lleva una entrada en el `decisiones.md` del caso con: versiones, reparto del tráfico, métricas, umbrales de decisión y fecha de revisión. Al terminar se deja una sola versión.
 - **Por qué:** poder medir el efecto de un cambio (primer uso: Minibús ES, v22 frente a v24) en lugar de publicarlo a ciegas.
