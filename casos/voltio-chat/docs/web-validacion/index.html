@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dudas del chat de Voltio</title>
+<meta name="claude:search" content="Formulario para que un equipo de atención al cliente resuelva 21 dudas pendientes antes de poner en marcha un chat de ayuda. Cada duda explica qué responde hoy el chat, qué fuentes se contradicen y ofrece opciones cerradas, comentario y nombre de quien responde. Muestra el progreso y permite copiar todas las respuestas en Markdown o JSON. Parecido a un cuestionario de validación o una hoja de decisiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina de planificación, tranquila y clara; para gente de negocio, no técnica.
+   IDEA: una hoja de decisiones con cada duda numerada y su casilla de respuesta.
+   PICTURE: el propio formulario, con el contador grande de contestadas arriba.
+   COLOUR and TYPE: piedra #e7e4df, negro, ladrillo #c8371e para lo que bloquea, paneles blancos; Schibsted Grotesk.
+   LAYOUT: número grande colgado a la izquierda de cada duda; barra fija con progreso y exportar. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--mute:light-dark(#5d5750,#a59d93);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#f0674c);--ok:light-dark(#1f6b3a,#6fcf8f);--chip:light-dark(#f3f1ed,#2b2724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:110px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.lead{max-width:68ch;margin:0 0 10px}
+.head{border-top:6px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-top:22px}
+.big{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.big small{font-size:.4em;color:var(--mute);font-weight:700}
+.meter{height:10px;background:var(--line);margin:12px 0 8px}.meter i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.kv{color:var(--mute);font-size:14px}.kv b{color:var(--brick)}
+.how{font-size:15px;color:var(--mute);max-width:68ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:4px 14px;flex:1 1 380px}
+.nav a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+.st{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.st[data-s=shared]::before{background:var(--ok)}.st[data-s=local]::before{background:var(--brick)}
+button,.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span,.nav a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+label.tg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer}
+label.tg input{width:20px;height:20px;accent-color:var(--ink)}
+.blk{margin-top:clamp(28px,5vw,56px)}
+.blk>p{color:var(--mute);margin:0 0 18px;max-width:68ch}
+.q{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 20px;background:var(--panel);border-top:3px solid var(--ink);padding:22px clamp(16px,3vw,28px) 24px;margin-bottom:18px}
+.q.blq{border-top-color:var(--brick)}
+.n{font-size:56px;font-weight:800;line-height:.9;letter-spacing:-.03em}
+.q.done .n{color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);margin-bottom:4px}
+.tag.ok{color:var(--ok)}
+h3{font-size:21px;line-height:1.25;margin:0 0 12px;font-weight:700;text-wrap:balance}
+dl{margin:0 0 16px;display:grid;gap:10px}
+dt{font-size:13px;font-weight:700;color:var(--mute)}
+dd{margin:0;max-width:70ch}
+blockquote{margin:6px 0 0;padding:6px 0 6px 14px;border-left:3px solid var(--line);font-size:15px;color:var(--mute)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 0}
+legend{font-weight:700;padding:0;margin-bottom:10px;float:left;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--chip);font-size:15px;font-weight:500;line-height:1.3}
+.opt input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.fl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.fl label{font-size:13px;font-weight:700;color:var(--mute);display:grid;gap:4px}
+textarea,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+.meta{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.2em}
+.out{background:var(--panel);border-top:6px solid var(--ink);padding:22px clamp(16px,3vw,28px)}
+.out .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.out textarea{min-height:200px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.msg{font-size:14px;font-weight:600;min-height:1.4em}
+.big small{margin-left:.15em}
+[hidden]{display:none!important}
+.empty{display:none;padding:20px;background:var(--panel);font-weight:600}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.n{font-size:40px;margin-bottom:6px}.fl{grid-template-columns:minmax(0,1fr)}.bar{position:static}.bar .st{flex-basis:100%}html{scroll-padding-top:12px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>21 dudas que hay que cerrar antes de abrir el chat de Voltio</h1>
+    <p class="lead">El chat de atención al cliente responde con las FAQ oficiales, la web y respuestas reales de agentes. En estos 21 puntos las fuentes no coinciden o falta una decisión de negocio. Elegid una opción en cada duda; si ninguna encaja, marcad «Otra» y explicadlo en el comentario.</p>
+    <p class="how">Las respuestas se guardan solas al escribir. Cuando terminéis, copiadlas con los botones de «Enviar a Jose», al final de la página.</p>
+  </div>
+  <div>
+    <div class="big"><span id="cnt">0</span><small> de 21</small></div>
+    <div class="meter" aria-hidden="true"><i id="mtr"></i></div>
+    <div class="kv">Contestadas. Las que más bloquean: <b id="cntb">0 de 4</b></div>
+    <p class="kv" id="savenote">Comprobando dónde se guardan las respuestas…</p>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <nav class="nav" aria-label="Bloques">
+    <a href="#decisiones">Decisiones</a><a href="#contradicciones">Contradicciones</a><a href="#reglas">Reglas de agentes</a><a href="#rutas">Rutas de la app</a><a href="#enviar">Enviar a Jose</a>
+  </nav>
+  <label class="tg"><input type="checkbox" id="pend"> Solo sin contestar</label>
+  <span class="st" id="st" data-s="wait">Conectando…</span>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">No queda ninguna duda sin contestar. Falta enviarlas: bajad a «Enviar a Jose».</p>
+
+  <section class="blk out" id="enviar">
+    <h2>Enviar las respuestas a Jose</h2>
+    <p class="lead">Copiad el texto y pegadlo en un correo o en un mensaje a Jose. El formato legible sirve para leerlo; el JSON, para cargarlo en la base de conocimiento sin errores. Si tenéis las dos cosas a mano, mejor las dos.</p>
+    <div class="row">
+      <button type="button" id="cpmd">Copiar en texto legible</button>
+      <button type="button" class="ghost" id="cpjs">Copiar en JSON</button>
+    </div>
+    <p class="msg" id="cpmsg" role="status"></p>
+    <label class="kv" for="outx">Si el botón no copia, seleccionad el texto de aquí abajo y copiadlo a mano:</label>
+    <textarea id="outx" readonly></textarea>
+  </section>
+</div></main>
+
+<script>
+{
+const BLOQUES = [
+  {id:'decisiones', t:'Decisiones de negocio', d:'Qué información queremos que dé el chat y cuál no.'},
+  {id:'contradicciones', t:'Contradicciones entre fuentes oficiales', d:'Dos textos oficiales de Voltio dicen cosas distintas, o hay texto que no debería verlo un cliente.'},
+  {id:'reglas', t:'Reglas que los agentes aplican de forma distinta', d:'En las respuestas reales de atención al cliente cada agente hace una cosa. El chat necesita una sola regla.'},
+  {id:'rutas', t:'Rutas de la app sin confirmar', d:'Estos caminos dentro de la app salen de respuestas de agentes. Si el chat manda al cliente a un menú que no existe, se pierde. Basta con abrir la app y comprobarlo.'}
+];
+const RUTA = ['Sí, es correcta','No, es otra (indicad cuál en el comentario)','Cambia entre iPhone y Android (explicad)'];
+const Q = [
+ {id:'p01',b:'decisiones',blq:1,t:'¿Puede el chat dar precios?',
+  hoy:'No da ningún precio: si le preguntan, dice que la tarifa se consulta en la app.',
+  dud:'Las FAQ oficiales de carsharing incluyen 12 importes, y la web de mutualistas, Voltio a Casa, Voltio Rent y la página de tarifas también traen precios. Esos textos están en la información que usa el chat.',
+  cita:'Página de tarifas: «Tarifa 72 horas. Precio: 119,99 €».',
+  mie:'La regla dice «sin precios», pero los precios están dentro de su información. Puede acabar dando un importe de una FAQ antigua, o negarse a dar uno que está publicado en la web.',
+  ops:['No dar ningún precio (se quitan también de las FAQ)','Dar solo los precios publicados en la web','Dar algunos precios (indicad cuáles)','Otra']},
+ {id:'p02',b:'decisiones',t:'Parkings, zona Voltio, Boadilla y promociones: ¿se dejan fuera?',
+  hoy:'No confirma si una calle, un parking o una localidad está dentro de la zona: manda al mapa de la app. No habla de promociones concretas.',
+  dud:'Se han dejado fuera las páginas de parkings, zona Voltio, Boadilla y promociones, porque las zonas y plazas cambian y las promociones caducan.',
+  mie:'Si el cliente pregunta si puede dejar el coche en un parking concreto o por una promoción, el chat no lo sabe y le remite a la app o a un caso.',
+  ops:['Correcto, que sigan fuera','Incluir parkings y zona Voltio','Incluir promociones vigentes (indicad quién las mantiene al día)','Otra']},
+ {id:'p03',b:'decisiones',t:'¿Siguen vigentes los cinco artículos del blog que usa el chat?',
+  hoy:'De 120 artículos del blog y prensa usa solo cinco: reserva nocturna, cómo reportar un daño, el radar, renovar el carnet y la autonomía.',
+  dud:'No sabemos si alguno de esos cinco ha cambiado o ya no aplica.',
+  mie:'Si un artículo está desfasado, el chat lo repite como si fuera vigente.',
+  ops:['Los cinco siguen vigentes','Alguno ya no vale (indicad cuál)','Falta alguno importante (indicad cuál)','Otra']},
+ {id:'p04',b:'contradicciones',t:'¿Con cuánta batería hay que dejar el coche al terminar?',
+  hoy:'Puede responder cualquiera de las dos cifras, según el texto que encuentre.',
+  dud:'La FAQ de carsharing dice en un sitio 10 km de autonomía y en otro el 5 % de carga. La política de precios cobra el recargo por dejarlo con menos de 10 km.',
+  cita:'FAQ: «con al menos 10 km de autonomía» frente a «con al menos un 5% de carga».',
+  mie:'Un cliente puede dejar el coche al 5 % creyendo que cumple y recibir el recargo.',
+  ops:['10 km de autonomía','5 % de carga','Otra']},
+ {id:'p05',b:'contradicciones',t:'¿Es correcta la lista de oficinas de Voltio Rent?',
+  hoy:'Da la lista de la FAQ: Chamartín, Aeropuerto Madrid, Majadahonda, Atocha, Plaza de España, Recoletos y los aeropuertos de Alicante, Barcelona, Sevilla, Málaga, Valencia y Palma de Mallorca.',
+  dud:'Hay que compararla con las oficinas que muestra hoy la app.',
+  mie:'Si falta o sobra una oficina, el chat manda al cliente a un sitio equivocado.',
+  ops:['La lista es correcta','Hay cambios (indicad cuáles)','Otra']},
+ {id:'p06',b:'contradicciones',t:'Las FAQ llevan notas internas para agentes: ¿se quitan?',
+  hoy:'Esas notas siguen dentro del documento que lee el chat.',
+  dud:'La FAQ de carsharing incluye bloques titulados «Resumen operativo para agentes», escritos para el equipo y no para el cliente.',
+  cita:'«Resumen operativo para agentes: Explicar siempre que la autonomía es orientativa».',
+  mie:'El chat puede tomar como regla una nota interna o citarla al cliente.',
+  ops:['Quitarlas de las FAQ','Dejarlas: son válidas también para el chat','Otra']},
+ {id:'p07',b:'contradicciones',t:'Algunas FAQ hablan de usted: ¿se corrigen?',
+  hoy:'El chat tutea siempre, aunque la fuente esté en usted.',
+  dud:'Quedan respuestas de las FAQ escritas en usted, mezcladas con otras en tú.',
+  mie:'No afecta al chat, pero la web sigue mezclando los dos tratamientos.',
+  ops:['Sí, pasar las FAQ a tú','No, dejarlas como están','Otra']},
+ {id:'p08',b:'reglas',blq:1,t:'Edad mínima y antigüedad del carnet',
+  hoy:'Dice que la edad mínima es 23 años con un año de carnet, y en las pruebas lo afirma siempre («tienes 23, cumples»).',
+  dud:'La web y las FAQ dicen 23 años y un año de carnet. Varios agentes responden 25 años, o que hace falta ser mutualista.',
+  cita:'FAQ: «La edad mínima para conducir un Voltio es de 23 años».',
+  mie:'En 3 de 3 pruebas el chat le dijo al cliente que cumplía. Si la regla real es otra, le estamos dejando registrarse para luego rechazarle.',
+  ops:['23 años y 1 año de carnet','25 años','Depende (mutualista u otro caso: explicad)','Otra']},
+ {id:'p09',b:'reglas',t:'¿Vale la autorización temporal o el resguardo de la DGT?',
+  hoy:'No dice ni sí ni no: explica que lo revisa el equipo.',
+  dud:'Unos agentes rechazan el resguardo y otros lo validan.',
+  mie:'Cada cliente recibe una respuesta distinta según quién le atienda; el chat no puede resolverle la duda.',
+  ops:['Sí se acepta','No se acepta','Lo revisa el equipo caso a caso','Otra']},
+ {id:'p10',b:'reglas',blq:1,t:'Permisos de conducir de fuera de la Unión Europea',
+  hoy:'Debería decir que lo valida el equipo, pero en las pruebas a veces da una regla firme sobre qué documentos valen y, sin que se lo pregunten, añade la edad.',
+  dud:'La FAQ los acepta con permiso internacional y traducción jurada. Los agentes aplican criterios distintos: permiso internacional en libreta, país de expedición, casos de permisos suizos y ucranianos.',
+  cita:'FAQ: «se aceptarán si van acompañados de un permiso internacional de conducir válido y de una traducción jurada».',
+  mie:'En la prueba de un permiso colombiano el chat solo acertó 1 de 3 veces. Un cliente puede preparar papeles que luego no se aceptan.',
+  ops:['Vale lo que dice la FAQ: permiso internacional y traducción jurada','El chat no dice qué se acepta: siempre lo revisa el equipo','Hay reglas por país (detallad cuáles)','Otra']},
+ {id:'p11',b:'reglas',blq:1,t:'Reembolsos: ¿a tarjeta o como crédito Voltio, y en qué plazo?',
+  hoy:'No promete ningún reembolso, ni forma ni plazo: recoge los datos y ofrece abrir un caso.',
+  dud:'Los agentes devuelven unas veces a la tarjeta y otras como crédito Voltio, sin una regla visible, y siempre «de forma excepcional». No sabemos qué plazo se puede comunicar.',
+  mie:'Es la reclamación más frecuente. Sin regla, el chat solo puede decir «lo revisa el equipo», y el cliente insiste en saber cuándo y cómo.',
+  ops:['El chat no habla de forma ni plazo: solo abre el caso','El chat puede explicar cómo se devuelve y el plazo (escribid la regla y el plazo)','Otra']},
+ {id:'p12',b:'reglas',t:'Recargos y bonificaciones de zona: ¿hay una tabla?',
+  hoy:'Explica qué es un recargo o una bonificación de zona y que las condiciones se ven al pulsar la zona en el mapa. No da importes.',
+  dud:'En los casos reales aparecen 1 €, 1,50 €, 2 € y 3 €, sin ninguna tabla que diga cuál corresponde a cada zona.',
+  mie:'Si un cliente reclama un recargo, el chat no puede decirle si el importe es correcto.',
+  ops:['El chat no da importes: remite al mapa de la app','Hay una tabla (pegadla en el comentario o decid dónde está)','Otra']},
+ {id:'p13',b:'reglas',t:'¿Cuesta algo pausar el coche dentro de la tarifa de 72 horas?',
+  hoy:'Explica que la pausa no termina el viaje, sin decir si dentro de la tarifa se paga aparte.',
+  dud:'Un mismo agente dijo en una respuesta que la pausa no tiene coste dentro del tiempo contratado y, a la vez, que se cobra por minuto.',
+  mie:'El chat no puede contestar con seguridad a algo que preguntan los que alquilan varios días.',
+  ops:['Dentro de las 72 horas la pausa no cuesta nada','La pausa se cobra por minuto también dentro de la tarifa','Otra']},
+ {id:'p14',b:'reglas',t:'¿Cómo se llama exactamente el botón para darse de baja?',
+  hoy:'Manda a Perfil personal > Preferencias de privacidad, y si no lo encuentra, abre un caso.',
+  dud:'Los agentes lo citan como «Eliminar cuenta» y como «Quiero eliminar mi cuenta», y hay clientes de iPhone que no lo encuentran.',
+  mie:'Si el nombre no coincide con lo que ve el cliente, no encuentra el botón y acaba escribiendo al equipo.',
+  ops:['«Eliminar cuenta»','«Quiero eliminar mi cuenta»','Otro nombre, o distinto en iPhone y Android (explicad)']},
+ {id:'p15',b:'reglas',t:'Cambio de teléfono: ¿se pide el número anterior para verificar?',
+  hoy:'Dice que el cambio lo hace el equipo y pide el dato actual y el nuevo.',
+  dud:'Unos agentes piden el número anterior como verificación y otros no.',
+  mie:'El chat recoge el número anterior en el caso, sin decir si es obligatorio.',
+  ops:['Sí, siempre se pide el número anterior','No se pide','Depende (explicad)','Otra']},
+ {id:'p16',b:'reglas',t:'Objetos olvidados: ¿se ofrece un operario con coste?',
+  hoy:'Da el teléfono 910 488 617 o abre un caso. No ofrece operario.',
+  dud:'Los agentes ofrecen mandar a un operario a recuperar el objeto, con un coste de desplazamiento. La guía interna solo prevé el teléfono o el caso.',
+  mie:'El chat no ofrece algo que los agentes sí ofrecen.',
+  ops:['Correcto: solo teléfono o caso','Sí, ofrecer el operario (indicad el coste o dónde se consulta)','Otra']},
+ {id:'p17',b:'reglas',t:'El recargo de 20 € por gestionar una multa, ¿lleva el IVA incluido?',
+  hoy:'Explica que el recargo de gestión es distinto del importe de la multa.',
+  dud:'Los agentes lo citan unas veces con IVA incluido y otras sin decirlo.',
+  cita:'Política de precios: «Recargo por gestión administrativa de multas: 20,00 €».',
+  mie:'Si el cliente ve en la factura una cifra distinta de 20 €, el chat no sabe explicarla.',
+  ops:['IVA incluido','Más IVA','Otra']},
+ {id:'p18',b:'rutas',t:'Perfil personal > Documentación, para subir un carnet nuevo',
+  hoy:'Manda ahí al cliente con el carnet caducado o renovado.',dud:'Sale de respuestas de agentes; nadie lo ha comprobado en la app.',
+  mie:'En las pruebas el chat escribe las rutas de varias formas; si la ruta no existe, el cliente no la encuentra.',ops:RUTA},
+ {id:'p19',b:'rutas',t:'Perfil personal > Preferencias de privacidad, para eliminar la cuenta',
+  hoy:'Manda ahí al cliente que quiere darse de baja.',dud:'Sale de respuestas de agentes; nadie lo ha comprobado en la app.',
+  mie:'Hay clientes de iPhone que no encuentran la opción de baja.',ops:RUTA},
+ {id:'p20',b:'rutas',t:'Menú > Suscripción, para ver o cancelar Voltio Plus',
+  hoy:'Manda ahí al cliente que quiere cancelar Voltio Plus.',dud:'Sale de respuestas de agentes; nadie lo ha comprobado en la app.',
+  mie:'Si la ruta no es esa, el cliente no puede cancelar y escribe al equipo.',ops:RUTA},
+ {id:'p21',b:'rutas',t:'Promociones, para introducir códigos',
+  hoy:'Manda ahí al cliente con un código promocional o de familiar de mutualista.',dud:'Sale de respuestas de agentes; nadie lo ha comprobado en la app.',
+  mie:'Si la pantalla se llama de otra forma, el código no se aplica y llega una reclamación.',ops:RUTA}
+];
+const BLQ = Q.filter(q=>q.blq).map(q=>q.id);
+const KEY='voltio-validacion-v1';
+const $=s=>document.querySelector(s);
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>+id.slice(1);
+const done=id=>!!(st[id]&&st[id].opcion);
+
+$('#list').innerHTML=BLOQUES.map(b=>`<section class="blk" id="${b.id}"><h2>${esc(b.t)}</h2><p>${esc(b.d)}</p>`+
+ Q.filter(q=>q.b===b.id).map(q=>`<article class="q${q.blq?' blq':''}" id="${q.id}" data-id="${q.id}">
+  <div class="n">${num(q.id)}</div>
+  <div>
+   ${q.blq?'<span class="tag">Bloquea la puesta en marcha</span> ':''}<span class="tag ok" data-ok hidden>Contestada</span>
+   <h3>${esc(q.t)}</h3>
+   <dl>
+    <div><dt>Qué hace hoy el chat</dt><dd>${esc(q.hoy)}</dd></div>
+    <div><dt>Por qué hay duda</dt><dd>${esc(q.dud)}${q.cita?`<blockquote>${esc(q.cita)}</blockquote>`:''}</dd></div>
+    <div><dt>Qué pasa mientras no se decida</dt><dd>${esc(q.mie)}</dd></div>
+   </dl>
+   <fieldset><legend>Vuestra respuesta</legend><div class="opts">
+    ${q.ops.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${esc(o)}" id="${q.id}-o${i}"><span>${esc(o)}</span></label>`).join('')}
+   </div>
+   <div class="fl">
+    <label>Comentario (detalle, excepciones, dónde está la regla)<textarea data-f="comentario" id="${q.id}-c"></textarea></label>
+    <label>Quién responde<input type="text" data-f="quien" id="${q.id}-w" autocomplete="name"></label>
+   </div></fieldset>
+   <div class="meta" data-meta></div>
+  </div></article>`).join('')+'</section>').join('');
+
+const fmtT=ts=>{if(!ts)return'';const d=new Date(ts);return d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+function paint(id){
+  const el=document.getElementById(id),a=st[id]||{};
+  el.querySelectorAll('input[type=radio]').forEach(r=>{r.checked=r.value===a.opcion});
+  el.querySelectorAll('[data-f]').forEach(f=>{if(document.activeElement!==f)f.value=a[f.dataset.f]||''});
+  el.classList.toggle('done',done(id));
+  el.querySelector('[data-ok]').hidden=!done(id);
+  el.querySelector('[data-meta]').textContent=a.ts&&(a.opcion||a.comentario||a.quien)?('Último cambio: '+fmtT(a.ts)+(a.quien?' · '+a.quien:'')):'';
+}
+function summary(){
+  const n=Q.filter(q=>done(q.id)).length,nb=BLQ.filter(done).length;
+  $('#cnt').textContent=n;$('#cntb').textContent=nb+' de '+BLQ.length;
+  $('#mtr').style.width=(n/Q.length*100)+'%';
+  filt();
+  if(document.activeElement!==$('#outx'))$('#outx').value=md();
+}
+function filt(){
+  const only=$('#pend').checked;let vis=0;
+  Q.forEach(q=>{const h=only&&done(q.id);document.getElementById(q.id).hidden=h;if(!h)vis++});
+  BLOQUES.forEach(b=>{document.getElementById(b.id).hidden=only&&Q.filter(q=>q.b===b.id).every(q=>done(q.id))});
+  $('#empty').style.display=only&&!vis?'block':'none';
+}
+Q.forEach(q=>paint(q.id));summary();
+
+// Guardado compartido
+let db=null,mode='local';const timers={},busy={},again={};
+function setMode(m,txt){mode=m;const s=$('#st');s.dataset.s=m;s.textContent=txt;
+  $('#savenote').textContent=m==='shared'?'Las respuestas se guardan en la página y las ve todo el equipo que la tenga abierta.':
+   'Las respuestas se guardan solo en este navegador. Antes de cerrar, copiadlas en «Enviar a Jose» y mandádselas.';}
+async function push(id){
+  if(!db||mode!=='shared')return;
+  if(busy[id]){again[id]=1;return}
+  busy[id]=1;
+  try{await db.doc('respuestas/'+id).set(Object.assign({},st[id]))}
+  catch(e){if(e&&e.code==='invalid_argument'){setMode('local','Sin permiso para guardar en la página: solo en este navegador')}
+   else setMode('local','No se ha podido guardar en la página: guardado en este navegador')}
+  busy[id]=0;if(again[id]){again[id]=0;push(id)}
+}
+function change(id,patch){
+  st[id]=Object.assign({},st[id],patch,{ts:Date.now()});saveLocal();
+  const el=document.getElementById(id);el.classList.toggle('done',done(id));el.querySelector('[data-ok]').hidden=!done(id);
+  el.querySelector('[data-meta]').textContent='Último cambio: '+fmtT(st[id].ts)+(st[id].quien?' · '+st[id].quien:'');
+  summary();clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),700);
+}
+$('#list').addEventListener('change',e=>{const t=e.target;if(t.type==='radio')change(t.name,{opcion:t.value})});
+$('#list').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(f){const id=t.closest('.q').dataset.id;change(id,{[f]:t.value})}});
+$('#list').addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.f){const id=t.closest('.q').dataset.id;clearTimeout(timers[id]);push(id)}});
+$('#pend').addEventListener('change',filt);
+
+setMode('local','Guardado en este navegador');$('#st').dataset.s='wait';$('#st').textContent='Conectando…';
+const clean=v=>typeof v==='string'?v.slice(0,4000):'';
+(async()=>{
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){setMode('local','Guardado solo en este navegador');return}
+  let first=true;const to=setTimeout(()=>{if(first)setMode('local','Sin conexión con la página: guardado en este navegador')},10000);
+  db.collection('respuestas').onSnapshot(snap=>{
+    const seen={};
+    snap.docs.forEach(d=>{const id=d.id;if(!Q.some(q=>q.id===id))return;const r=d.data()||{};seen[id]=1;
+      const rts=+r.ts||0;if(!st[id]||rts>(+st[id].ts||0)){st[id]={opcion:clean(r.opcion),comentario:clean(r.comentario),quien:clean(r.quien),ts:rts};paint(id)}});
+    if(!snap.metadata.fromCache&&first){first=false;clearTimeout(to);setMode('shared','Guardado en la página, compartido con el equipo');
+      Q.forEach(q=>{const id=q.id;if(st[id]&&st[id].ts&&!seen[id])push(id)});}
+    saveLocal();summary();
+  },()=>{clearTimeout(to);setMode('local','Sin conexión con la página: guardado en este navegador')});
+  // Respuestas guardadas en este navegador más nuevas que las de la página
+  setTimeout(()=>{if(mode==='shared')Q.forEach(q=>{const id=q.id;if(st[id]&&st[id].ts)db.doc('respuestas/'+id).get().then(d=>{const r=d.exists?d.data():null;if(!r||(+r.ts||0)<st[id].ts)push(id)}).catch(()=>{})})},3000);
+})();
+
+// Exportar
+function md(){
+  const n=Q.filter(q=>done(q.id)).length;
+  let s=`# Respuestas de Voltio a las dudas del chat\n\nExportado el ${new Date().toLocaleString('es-ES')}. Contestadas: ${n} de ${Q.length}.\n`;
+  BLOQUES.forEach(b=>{s+=`\n## ${b.t}\n`;Q.filter(q=>q.b===b.id).forEach(q=>{const a=st[q.id]||{};
+    s+=`\n### ${num(q.id)}. ${q.t}${q.blq?' (bloquea)':''}\n\n- **Respuesta:** ${a.opcion||'Sin contestar'}\n`;
+    if(a.comentario&&a.comentario.trim())s+=`- **Comentario:** ${a.comentario.trim().replace(/\n+/g,' / ')}\n`;
+    if(a.quien&&a.quien.trim())s+=`- **Responde:** ${a.quien.trim()}\n`;
+    if(a.ts&&(a.opcion||a.comentario||a.quien))s+=`- **Fecha:** ${fmtT(a.ts)}\n`;})});
+  return s;
+}
+function js(){return JSON.stringify({exportado:new Date().toISOString(),contestadas:Q.filter(q=>done(q.id)).length,total:Q.length,
+  respuestas:Q.map(q=>{const a=st[q.id]||{};return{punto:num(q.id),bloque:q.b,bloquea:!!q.blq,duda:q.t,respuesta:a.opcion||null,
+   comentario:(a.comentario||'').trim()||null,quien:(a.quien||'').trim()||null,fecha:a.ts&&(a.opcion||a.comentario||a.quien)?new Date(a.ts).toISOString():null}})},null,2)}
+async function copy(txt,what){
+  $('#outx').value=txt;
+  try{await navigator.clipboard.writeText(txt);$('#cpmsg').textContent=what+' copiado. Pegadlo en un correo o mensaje a Jose.'}
+  catch(e){$('#cpmsg').textContent='El navegador no ha dejado copiar: el texto está abajo, seleccionadlo y copiadlo a mano.';$('#outx').select()}
+}
+$('#cpmd').addEventListener('click',()=>copy(md(),'Texto legible'));
+$('#cpjs').addEventListener('click',()=>copy(js(),'JSON'));
+$('#outx').value=md();
+}
+</script>
+</body>
+</html>

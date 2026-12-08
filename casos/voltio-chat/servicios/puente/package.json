@@ -1,0 +1,12 @@
+{
+  "name": "voltio-support-chat-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Puente provisional que emite tokens de chat de HappyRobot para la app de Voltio",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "mock": "MOCK_HAPPYROBOT=1 node server.js"
+  }
+}

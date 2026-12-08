@@ -1,0 +1,884 @@
+{
+ "fuente": "Casos de Salesforce con origen Phone creados en los 30 días anteriores al 07/12/2026, agrupados por motivo. Solo recuentos.",
+ "total": 2971,
+ "motivos": [
+  {
+   "m": "No cierra / no finaliza el viaje",
+   "n": 584,
+   "refs": [],
+   "det": [
+    [
+     "Fallo de conexión",
+     442
+    ],
+    [
+     "Puertas no cierran",
+     83
+    ],
+    [
+     "Fuera de zona",
+     46
+    ],
+    [
+     "No se apaga el motor",
+     10
+    ]
+   ],
+   "nota": "Regla del manual: es una incidencia con el viaje en marcha, así que da el 910 488 617 y no intenta resolverlo por chat.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "No inicia / no abre",
+   "n": 278,
+   "refs": [],
+   "det": [
+    [
+     "Puertas no abren",
+     100
+    ],
+    [
+     "Fallo de conexión",
+     68
+    ],
+    [
+     "No arranca",
+     67
+    ],
+    [
+     "Batería auxiliar",
+     39
+    ]
+   ],
+   "nota": "Regla del manual: es una incidencia con el viaje en marcha, así que da el 910 488 617 y no intenta resolverlo por chat.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Reclamación · tarifa aplicada",
+   "n": 239,
+   "refs": [
+    "C02",
+    "C10",
+    "C15",
+    "C24",
+    "C25"
+   ],
+   "det": [],
+   "nota": "Explica cómo funcionan las tarifas y los cobros, pero revisar un importe concreto lo hace el equipo.",
+   "mix": {
+    "D": 0.5152,
+    "O": 0.2121,
+    "R": 0.2727
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "No encuentra el vehículo",
+   "n": 233,
+   "refs": [],
+   "det": [
+    [
+     "Error en ubicación",
+     163
+    ],
+    [
+     "Parking autorizado",
+     26
+    ],
+    [
+     "Parking no autorizado",
+     25
+    ],
+    [
+     "Matrícula errónea del cliente",
+     19
+    ]
+   ],
+   "nota": "Con la reserva activa es urgente: da el 910 488 617.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Olvida finalizar (comunicación)",
+   "n": 188,
+   "refs": [],
+   "det": [],
+   "nota": "Por el nombre del motivo parece una llamada que hace Voltio al cliente, no una consulta. Es una deducción: hay que confirmarlo con Voltio.",
+   "mix": {
+    "V": 1.0
+   },
+   "base": "regla",
+   "dom": "V"
+  },
+  {
+   "m": "Uso de la app",
+   "n": 177,
+   "refs": [
+    "C08",
+    "C40",
+    "C41",
+    "C42",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C63"
+   ],
+   "det": [
+    [
+     "Consulta de uso",
+     139
+    ],
+    [
+     "Incidencia de la app",
+     33
+    ]
+   ],
+   "nota": "Las consultas de uso son lo que mejor resuelve; las incidencias de la app acaban en Atención al Cliente.",
+   "mix": {
+    "R": 0.5714,
+    "O": 0.2857,
+    "D": 0.1429
+   },
+   "base": "correo",
+   "dom": "R"
+  },
+  {
+   "m": "Impago · recobro",
+   "n": 133,
+   "refs": [],
+   "det": [],
+   "nota": "Por el nombre del motivo parece una llamada que hace Voltio al cliente, no una consulta. Es una deducción: hay que confirmarlo con Voltio. Si es el cliente quien pregunta cómo pagar un cobro fallido, el asistente sí lo resuelve.",
+   "mix": {
+    "V": 1.0
+   },
+   "base": "regla",
+   "dom": "V"
+  },
+  {
+   "m": "Objetos perdidos",
+   "n": 122,
+   "refs": [
+    "C09"
+   ],
+   "det": [],
+   "nota": "Da siempre la misma respuesta fija: teléfono o correo, con los datos que conviene indicar.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Neumáticos",
+   "n": 85,
+   "refs": [],
+   "det": [],
+   "nota": "Regla del manual: es una incidencia con el viaje en marcha, así que da el 910 488 617 y no intenta resolverlo por chat.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Carnet · edad o antigüedad",
+   "n": 81,
+   "refs": [
+    "C17",
+    "C62"
+   ],
+   "det": [
+    [
+     "Menor de 23",
+     58
+    ],
+    [
+     "Antigüedad insuficiente",
+     23
+    ]
+   ],
+   "nota": "Es uno de los temas en los que no se pronuncia hasta que Voltio confirme la regla: dice que lo revisa el equipo.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Daños en el coche",
+   "n": 78,
+   "refs": [],
+   "det": [
+    [
+     "Exterior",
+     31
+    ],
+    [
+     "Interior",
+     27
+    ],
+    [
+     "Espejos",
+     13
+    ],
+    [
+     "Lunas",
+     5
+    ],
+    [
+     "Maletero",
+     2
+    ]
+   ],
+   "nota": "La información del asistente explica cómo reportar un daño desde la app. No se ha probado con una pregunta real.",
+   "mix": {
+    "O": 1.0
+   },
+   "base": "regla",
+   "dom": "O"
+  },
+  {
+   "m": "Reclamación · cargo extra",
+   "n": 72,
+   "refs": [
+    "C01",
+    "C49",
+    "C59",
+    "C60",
+    "C61"
+   ],
+   "det": [],
+   "nota": "Explica qué es cada cargo (multas, recargos) y remite al equipo para revisarlo.",
+   "mix": {
+    "O": 0.9375,
+    "R": 0.0312,
+    "D": 0.0312
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "No reanuda tras la pausa",
+   "n": 58,
+   "refs": [],
+   "det": [
+    [
+     "Fallo de conexión",
+     35
+    ],
+    [
+     "Batería auxiliar",
+     10
+    ],
+    [
+     "No arranca",
+     7
+    ],
+    [
+     "Puertas no abren",
+     6
+    ]
+   ],
+   "nota": "Regla del manual: es una incidencia con el viaje en marcha, así que da el 910 488 617 y no intenta resolverlo por chat.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Zonas Voltio",
+   "n": 51,
+   "refs": [
+    "C45",
+    "C54"
+   ],
+   "det": [],
+   "nota": "Explica qué son las zonas, pero nunca confirma si una dirección está dentro: remite al mapa.",
+   "mix": {
+    "O": 0.6,
+    "D": 0.4
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "Accidente",
+   "n": 48,
+   "refs": [],
+   "det": [
+    [
+     "Sin asistencia de grúa",
+     41
+    ],
+    [
+     "Con asistencia de grúa",
+     7
+    ]
+   ],
+   "nota": "Teléfono 910 488 617 de inmediato.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Carga del vehículo",
+   "n": 46,
+   "refs": [],
+   "det": [],
+   "nota": "La información incluye carga y recarga. Si ocurre durante el viaje, remite al teléfono. No se ha probado con una pregunta real.",
+   "mix": {
+    "O": 1.0
+   },
+   "base": "regla",
+   "dom": "O"
+  },
+  {
+   "m": "Testigos de avería",
+   "n": 37,
+   "refs": [],
+   "det": [
+    [
+     "Sonoros",
+     21
+    ],
+    [
+     "Solo luminosos",
+     16
+    ]
+   ],
+   "nota": "Ante un aviso en el cuadro lo trata como avería y da el teléfono.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Foto ilegible",
+   "n": 36,
+   "refs": [
+    "C08",
+    "C12"
+   ],
+   "det": [],
+   "nota": "Da los pasos para repetir la foto del carnet.",
+   "mix": {
+    "O": 0.4286,
+    "R": 0.5714
+   },
+   "base": "correo",
+   "dom": "R"
+  },
+  {
+   "m": "Mecánica, frenos, aire acondicionado y puerto de carga",
+   "n": 35,
+   "refs": [],
+   "det": [
+    [
+     "Mecánica",
+     22
+    ],
+    [
+     "Frenos",
+     7
+    ],
+    [
+     "A/C",
+     5
+    ],
+    [
+     "Puerto de carga",
+     1
+    ]
+   ],
+   "nota": "Regla del manual: es una incidencia con el viaje en marcha, así que da el 910 488 617 y no intenta resolverlo por chat.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Cuenta bloqueada o uso indebido",
+   "n": 34,
+   "refs": [
+    "C31"
+   ],
+   "det": [
+    [
+     "Uso indebido",
+     23
+    ],
+    [
+     "Usuario bloqueado",
+     11
+    ]
+   ],
+   "nota": "No supone el motivo del bloqueo: remite al equipo.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Promociones",
+   "n": 33,
+   "refs": [
+    "C28",
+    "C29"
+   ],
+   "det": [
+    [
+     "Consulta de uso",
+     13
+    ],
+    [
+     "No aplicada",
+     10
+    ],
+    [
+     "Otros",
+     6
+    ]
+   ],
+   "nota": "Explica dónde se introducen los códigos y sus condiciones; si no se aplicó, lo revisa el equipo.",
+   "mix": {
+    "O": 1.0
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "Intento de finalizar fuera de zona",
+   "n": 29,
+   "refs": [],
+   "det": [],
+   "nota": "Remite al mapa de la app y, si el viaje no se puede finalizar, al teléfono.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Suscripción (Voltio Plus)",
+   "n": 29,
+   "refs": [
+    "C07",
+    "C13",
+    "C30",
+    "C43",
+    "C64"
+   ],
+   "det": [],
+   "nota": "Explica cómo funciona y cómo se cancela; las devoluciones de cuota las decide el equipo.",
+   "mix": {
+    "O": 0.5217,
+    "R": 0.2174,
+    "D": 0.2609
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "Renovación del carnet",
+   "n": 29,
+   "refs": [
+    "C03",
+    "C06"
+   ],
+   "det": [],
+   "nota": "Explica dónde subir el carnet nuevo y que vale el de MiDGT.",
+   "mix": {
+    "O": 0.5217,
+    "R": 0.4783
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "Limpieza",
+   "n": 26,
+   "refs": [],
+   "det": [
+    [
+     "Otros",
+     15
+    ],
+    [
+     "Tabaco",
+     9
+    ]
+   ],
+   "nota": "No tiene instrucciones propias para avisar de un coche sucio: remitiría a Atención al Cliente. No se ha probado.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "regla",
+   "dom": "D"
+  },
+  {
+   "m": "Parkings autorizados",
+   "n": 25,
+   "refs": [
+    "C54"
+   ],
+   "det": [],
+   "nota": "No confirma parkings ni plazas: remite al mapa de la app.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Objetos encontrados",
+   "n": 24,
+   "refs": [],
+   "det": [],
+   "nota": "Remite al teléfono o al correo, con el vehículo y la descripción del objeto.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "regla",
+   "dom": "D"
+  },
+  {
+   "m": "Carnet · error en el documento",
+   "n": 21,
+   "refs": [
+    "C12",
+    "C18"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "D": 0.4545,
+    "O": 0.5455
+   },
+   "base": "correo",
+   "dom": "O"
+  },
+  {
+   "m": "Reclamación · duración del viaje",
+   "n": 15,
+   "refs": [
+    "C04",
+    "C14",
+    "C24"
+   ],
+   "det": [],
+   "nota": "No puede comprobar a qué hora se dejó el coche: remite al equipo.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Voltio Rent · condiciones generales",
+   "n": 15,
+   "refs": [],
+   "det": [],
+   "nota": "Están en las preguntas frecuentes de Voltio Rent. No se ha probado con una pregunta real.",
+   "mix": {
+    "R": 1.0
+   },
+   "base": "regla",
+   "dom": "R"
+  },
+  {
+   "m": "Voltio Rent · llave y desbloqueo",
+   "n": 15,
+   "refs": [],
+   "det": [
+    [
+     "Smart key",
+     13
+    ],
+    [
+     "Fast key",
+     1
+    ],
+    [
+     "Desbloqueo de reserva de combustible",
+     1
+    ]
+   ],
+   "nota": "Si el coche no abre o no cierra, teléfono; vale también para Voltio Rent.",
+   "mix": {
+    "U": 1.0
+   },
+   "base": "regla",
+   "dom": "U"
+  },
+  {
+   "m": "Cambio de datos o de método de pago",
+   "n": 13,
+   "refs": [
+    "C22",
+    "C21",
+    "C37",
+    "C41"
+   ],
+   "det": [
+    [
+     "Teléfono",
+     4
+    ],
+    [
+     "Otros datos",
+     4
+    ],
+    [
+     "Método de pago",
+     4
+    ],
+    [
+     "Correo",
+     1
+    ]
+   ],
+   "nota": "Los datos personales los cambia el equipo; el método de pago, el cliente en la app.",
+   "mix": {
+    "D": 0.5,
+    "O": 0.1875,
+    "R": 0.3125
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Sin motivo",
+   "n": 12,
+   "refs": [],
+   "det": [],
+   "nota": "Casos de teléfono sin motivo registrado.",
+   "mix": {
+    "V": 1.0
+   },
+   "base": "regla",
+   "dom": "V"
+  },
+  {
+   "m": "Carnet · permiso internacional",
+   "n": 11,
+   "refs": [
+    "C05"
+   ],
+   "det": [],
+   "nota": "Tema sin regla confirmada: remite al equipo.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "No hay vehículos",
+   "n": 10,
+   "refs": [
+    "C20"
+   ],
+   "det": [
+    [
+     "Dentro de zona",
+     9
+    ]
+   ],
+   "nota": "No confirma ni niega la disponibilidad en una zona: remite al mapa.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Voltio Rent · reservas",
+   "n": 8,
+   "refs": [
+    "C48",
+    "C56"
+   ],
+   "det": [
+    [
+     "Extensión de reserva",
+     4
+    ],
+    [
+     "Alquiler no usado",
+     4
+    ]
+   ],
+   "nota": "",
+   "mix": {
+    "O": 0.4,
+    "D": 0.6
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Voltio Rent · combustible, fianza y cargos",
+   "n": 8,
+   "refs": [
+    "C23",
+    "C34",
+    "C46"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "D": 0.5833,
+    "O": 0.4167
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Bluetooth",
+   "n": 6,
+   "refs": [],
+   "det": [],
+   "nota": "No tiene información sobre el Bluetooth del coche. No se ha probado.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "regla",
+   "dom": "D"
+  },
+  {
+   "m": "Información del primer viaje y condiciones",
+   "n": 6,
+   "refs": [],
+   "det": [],
+   "nota": "Son preguntas que están en las preguntas frecuentes oficiales. No se ha probado con una pregunta real.",
+   "mix": {
+    "R": 1.0
+   },
+   "base": "regla",
+   "dom": "R"
+  },
+  {
+   "m": "Carnet · otros",
+   "n": 5,
+   "refs": [
+    "C05",
+    "C06",
+    "C17",
+    "C18",
+    "C27"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "D": 0.6944,
+    "R": 0.3056
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Autonomía",
+   "n": 4,
+   "refs": [],
+   "det": [],
+   "nota": "La información del asistente incluye autonomía, carga y recarga. No se ha probado con una pregunta real.",
+   "mix": {
+    "R": 1.0
+   },
+   "base": "regla",
+   "dom": "R"
+  },
+  {
+   "m": "Reclamación · otros",
+   "n": 4,
+   "refs": [
+    "C04",
+    "C11",
+    "C16",
+    "C26",
+    "C36"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "D": 0.6,
+    "R": 0.4
+   },
+   "base": "correo",
+   "dom": "D"
+  },
+  {
+   "m": "Batería baja (comunicación)",
+   "n": 3,
+   "refs": [],
+   "det": [],
+   "nota": "Por el nombre del motivo parece una llamada que hace Voltio al cliente, no una consulta. Es una deducción: hay que confirmarlo con Voltio.",
+   "mix": {
+    "V": 1.0
+   },
+   "base": "regla",
+   "dom": "V"
+  },
+  {
+   "m": "No reconoce un cargo",
+   "n": 3,
+   "refs": [],
+   "det": [],
+   "nota": "Revisar un cargo lo hace el equipo. No se ha probado.",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "regla",
+   "dom": "D"
+  },
+  {
+   "m": "Solicitud de baja",
+   "n": 1,
+   "refs": [
+    "C32",
+    "C52"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "R": 0.6667,
+    "D": 0.3333
+   },
+   "base": "correo",
+   "dom": "R"
+  },
+  {
+   "m": "Voltio Rent · oficinas",
+   "n": 1,
+   "refs": [
+    "C47"
+   ],
+   "det": [],
+   "nota": "",
+   "mix": {
+    "D": 1.0
+   },
+   "base": "correo",
+   "dom": "D"
+  }
+ ]
+}

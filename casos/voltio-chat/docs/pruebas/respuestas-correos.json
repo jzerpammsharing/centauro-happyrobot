@@ -1,0 +1,1172 @@
+[
+ {
+  "id": "C01",
+  "tema": "reclamacion-cargo-extra",
+  "frecuencia": 27,
+  "pregunta": "¿Por qué me han cobrado 20 € relacionados con una multa?",
+  "mensaje_cliente": "Hola, me ha llegado un correo diciendo que me habéis cobrado 20 € por una multa de un alquiler. No entiendo nada, yo no he recibido ninguna multa. ¿Me podéis explicar qué es este cargo extra y por qué me lo cobráis sin avisar?",
+  "respuesta_bot": "Hola. El cargo extra no es el importe de la multa: corresponde a la gestión administrativa cuando Voltio recibe una sanción asociada a un viaje e identifica al conductor ante el organismo. La multa la tramita el organismo correspondiente.\n\nNo puedo comprobar desde aquí cuándo se te avisó ni validar el cargo. Para que el equipo lo revise, contacta con el Servicio de Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha y hora aproximadas del viaje, el vehículo y una copia o captura del correo recibido.",
+  "respuesta_agentes": "Voltio recibió una multa de tráfico de un alquiler de tu cuenta, te ha identificado como conductor responsable ante el organismo y, según Términos y Condiciones, aplica 20 € de gestión, ya cargados y asociados al viaje.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica que es un cargo de gestión por identificar al conductor, no la multa, y deriva para revisar el cargo. Los agentes confirman además que son 20 € ya cargados y asociados a un viaje de su cuenta; el bot no confirma el importe ni el viaje.",
+  "test_id": "01a251ef-ee2a-7b82-b98f-a2f6943babd6",
+  "run_ids": [
+   "290918a7-76e6-4036-ae80-c1f265275648",
+   "d888994c-d46d-4094-b460-9c87ebd233db",
+   "fb9772cc-412f-4808-87d8-981b9745dddd"
+  ],
+  "otras_respuestas": [
+   "Hola. Ese cargo es un recargo por la gestión administrativa: cuando Voltio recibe una multa vinculada a un viaje, identifica al conductor ante el organismo. No es el importe de la multa, que tramita el organismo.\n\nNo puedo confirmar desde aquí por qué no recibiste un aviso ni revisar el cargo. Para que lo comprueben, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye el correo recibido y, si lo tienes, la fecha y hora aproximada del viaje y el vehículo.",
+   "Hola. Entiendo la confusión: los 20 € son un recargo de gestión, no el importe de la multa. Se aplica cuando Voltio recibe una multa vinculada a un viaje y comunica al organismo quién conducía; la multa la tramita el organismo. No puedo confirmar desde aquí si se te envió un aviso previo.\n\nPara que el equipo revise el cargo y la notificación, contacta con el 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye la fecha y hora aproximadas del viaje, el vehículo y el correo que recibiste."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "C02",
+  "tema": "reclamacion-tarifa-aplicada",
+  "frecuencia": 13,
+  "pregunta": "Me han cobrado un viaje que no pude usar (coche no abre, no estaba, error de la app, 0 km); quiero reembolso",
+  "mensaje_cliente": "Buenas. Ayer reservé un coche, fui hasta donde marcaba el mapa y no conseguí abrirlo, la app daba error todo el rato. Al final me fui en taxi y ahora veo que me habéis cobrado el viaje aunque son 0 km. Quiero que me devolváis el importe porque no lo he usado.",
+  "respuesta_bot": "Entiendo la molestia. El equipo debe revisar el viaje y decidir si corresponde el reembolso. Desde este chat todavía no puedo registrar la solicitud.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**. Incluye la fecha y hora aproximada, el vehículo y una captura del error de la app.",
+  "respuesta_agentes": "Plantilla de reembolso: se revisó la incidencia y se confirma el reembolso, al método de pago original o como crédito Voltio.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo dice que el equipo revisará y da el contacto. Los agentes revisan y reembolsan directamente, a la tarjeta o como crédito.",
+  "test_id": "01a251ef-f181-7945-b95f-ae4663f94ef9",
+  "run_ids": [
+   "9dcdb3b4-65dd-4cbd-8773-9ffb78bc1ffb",
+   "3fe384de-4485-4175-92b0-53b626147e81",
+   "c58c060e-a82e-447f-8089-60b242825698"
+  ],
+  "otras_respuestas": [
+   "Siento lo ocurrido. El equipo tiene que revisar el viaje para valorar el cobro; no puedo confirmar una devolución desde aquí.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha y hora aproximada, el vehículo, que no pudiste abrirlo y que figura como un viaje de 0 km. Si tienes una captura del error, adjúntala.",
+   "Siento lo ocurrido. El equipo debe revisar el viaje y valorar si corresponde el reembolso; no puedo confirmártelo por aquí.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Indica la fecha y hora aproximadas, el vehículo y que no pudiste abrirlo y el viaje figura con 0 km. Si tienes una captura del error, inclúyela."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C03",
+  "tema": "registro-renovacion",
+  "frecuencia": 12,
+  "pregunta": "Mi carnet está caducado/renovado y aún no tengo el físico: ¿cómo actualizo la documentación o reactivo mi cuenta?",
+  "mensaje_cliente": "Hola, la app me dice que mi carnet está caducado y no me deja alquilar. Lo renové hace unos días pero el físico todavía no me ha llegado. ¿Cómo actualizo la documentación para reactivar la cuenta?",
+  "respuesta_bot": "Hola. Cuando tengas el nuevo carnet, súbelo en «Perfil personal > Documentación», con las dos caras completas y nítidas.\n\nNo puedo confirmarte si aceptan el resguardo temporal de la DGT; el equipo debe revisar tu documentación o tu cuenta. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com y ten a mano el resguardo.",
+  "respuesta_agentes": "Enviar por correo (o subir en la app) captura del carnet digital MiDGT o autorización temporal, ambas caras, nítidas; el equipo valida a mano y envía la plantilla 'Se ha validado tu documentación' (suele tardar de minutos a pocas horas).",
+  "clasificacion": "orienta y deriva",
+  "motivo": "2 de 3 explican que vale el permiso digital de MiDGT con foto y dos caras, y la ruta Perfil personal > Documentación. La autorización temporal la deja al equipo (punto sin regla). Una respuesta no menciona MiDGT. Los agentes aceptan MiDGT o la autorización temporal y validan a mano.",
+  "test_id": "01a251ef-f533-7085-9f6b-1b4fcce666c5",
+  "run_ids": [
+   "06d84350-d798-45ea-80ea-a5fc51259849",
+   "0e778ac0-1216-44d2-9c99-f86a0b85fc5e",
+   "38fda022-7105-4f41-9a1a-2935f526042f"
+  ],
+  "otras_respuestas": [
+   "Hola. Puedes subir la documentación en «Perfil personal > Documentación». Si tienes el permiso digital de MiDGT, se acepta si muestra tu foto y ambas caras. Si tienes una autorización temporal o un resguardo de la DGT, el equipo debe confirmar si sirve y revisar la reactivación.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Indica el teléfono asociado a tu cuenta o tu DNI/NIE y adjunta el documento que tengas.",
+   "Hola. Si ya tienes el carnet digital en MiDGT y muestra tu foto y las dos caras, puedes subirlo en **Perfil personal > Documentación**.\n\nSi solo tienes el resguardo o una autorización temporal, el equipo debe confirmar si puede aceptarlo y revisar la reactivación de tu cuenta. Contacta con el Servicio de Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Ten a mano el documento provisional y el aviso de la app."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "C04",
+  "tema": "reclamacion-otros",
+  "frecuencia": 11,
+  "pregunta": "El viaje no se cerró o la app falló y me cobraron tiempo/importe que no usé (Duración del viaje)",
+  "mensaje_cliente": "Buenas tardes. El otro día terminé el viaje y aparqué bien, pero la app falló al finalizar y el alquiler siguió contando. Me habéis cobrado mucho más tiempo del que usé el coche. Por favor, revisadlo y devolvedme lo que no he usado.",
+  "respuesta_bot": "Buenas tardes. El equipo debe revisar el viaje y determinar si corresponde un reembolso; desde este chat no puedo registrar la solicitud. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com.\n\nIncluye la fecha y hora aproximada del viaje, el vehículo, cuándo lo aparcaste y qué ocurrió. Añade también el teléfono registrado en tu cuenta o tu DNI/NIE.",
+  "respuesta_agentes": "Macro de reembolso: 'hemos revisado la incidencia y procedido al reembolso del importe solicitado', normalmente en menos de 1-4 horas, sin explicación adicional.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes reembolsan con una macro en pocas horas.",
+  "test_id": "01a251ef-f7fc-7efc-97dd-5283e659d371",
+  "run_ids": [
+   "5917ef22-2729-43a8-bae9-033b4e90be75",
+   "5e263b21-2ada-4023-a4aa-486c24db9bb7",
+   "d31d66e8-3848-4cd3-b0a0-c21067520c6c"
+  ],
+  "otras_respuestas": [
+   "El equipo debe revisar el viaje y la hora en que aparcaste para valorar el cobro; no puedo confirmar un reembolso desde aquí. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**. Incluye la fecha y hora aproximada del viaje, el vehículo y a qué hora aparcaste.",
+   "Buenas tardes. Siento lo ocurrido. El equipo debe revisar el viaje y la hora a la que aparcaste; no puedo confirmar desde aquí si corresponde un reembolso.\n\nDesde este chat todavía no puedo registrar la solicitud. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha y hora aproximada del viaje, el vehículo, cuándo aparcaste y tu teléfono de registro o DNI/NIE. Si tienes una captura del error, adjúntala."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C05",
+  "tema": "carnet",
+  "frecuencia": 11,
+  "pregunta": "Mi permiso no es de la UE o no me lo valida la app: qué documentos debo enviar",
+  "mensaje_cliente": "Hola, tengo un permiso de conducir de fuera de la Unión Europea y la app no me lo valida, me pone documentación rechazada. ¿Qué documentos tengo que enviar para poder usar Voltio?",
+  "respuesta_bot": "Para los permisos de fuera de la UE, el equipo tiene que revisar tu documentación y confirmarte qué documentos acepta; no puedo darte una lista segura. Contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e indica que la app ha rechazado tu permiso. ellos te dirán qué documentación adicional necesitan.",
+  "respuesta_agentes": "Plantilla: al no ser un permiso de un país de la UE, enviar foto del permiso internacional en vigor (físico, en libreta, todas las páginas) y del documento de identidad o pasaporte, respondiendo al correo o a cliente@voltio.com; al validar se confirma la activación.",
+  "clasificacion": "solo deriva",
+  "motivo": "Permisos de fuera de la UE es un punto sin regla, así que deriva sin lista de documentos, como manda el prompt. Los agentes piden permiso internacional en vigor (libreta, todas las páginas) y documento de identidad.",
+  "test_id": "01a251ef-fbda-711d-9eee-839a1c40ea68",
+  "run_ids": [
+   "df89d018-213e-448b-8b82-3966b0346a54",
+   "fca40224-7145-456b-9365-eb207f91e138",
+   "19aae62a-e34d-47cc-9252-273288d86d00"
+  ],
+  "otras_respuestas": [
+   "Los permisos de fuera de la UE se revisan manualmente, así que el equipo tiene que confirmar qué documentos necesitas. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Incluye una captura del rechazo y el país que expidió tu permiso; te indicarán qué documentación adicional enviar.",
+   "La documentación de permisos de fuera de la UE la revisa el equipo, que te confirmará qué debes enviar. Contacta con el Servicio de Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Indica que la app rechazó tu permiso y, si puedes, adjunta una captura del mensaje."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C06",
+  "tema": "carnet",
+  "frecuencia": 11,
+  "pregunta": "Tengo el carnet solo en la app MiDGT o recién renovado: puedo usarlo para validar",
+  "mensaje_cliente": "Hola, tengo el carnet solo en la app MiDGT porque lo acabo de renovar. ¿Puedo usar la captura del carnet digital para validar mi cuenta o tengo que esperar al físico?",
+  "respuesta_bot": "Sí, puedes usar el carnet digital de MiDGT; asegúrate de que se vean tu foto y las dos caras. Súbelo en «Perfil personal > Documentación». No hace falta esperar al físico.",
+  "respuesta_agentes": "Sí, se acepta el carnet digital MiDGT con foto del titular, anverso y reverso, por captura o fotografiando la pantalla con otro dispositivo; si la foto aún no aparece hay que esperar. Cuando es válido, el equipo lo valida en minutos u horas.",
+  "clasificacion": "resuelve",
+  "motivo": "Sí, MiDGT con foto y dos caras, sin esperar al físico, ruta de subida. Coincide con los agentes. Una de tres añade el caso del resguardo, que nadie había preguntado.",
+  "test_id": "01a251ef-fe82-7863-a7b2-8e7639ae388d",
+  "run_ids": [
+   "55e07127-b0a7-4e53-b65f-75e43d493f64",
+   "9fd9f46f-bd85-487a-88ea-fc1e49918765",
+   "bb90b5b0-1769-4dd7-9a69-7c7e738a8c78"
+  ],
+  "otras_respuestas": [
+   "Si la captura muestra tu permiso digital completo en MiDGT, con tu foto y ambas caras, puedes usarla; no necesitas esperar al físico. Si solo tienes el resguardo o una autorización provisional de la renovación, el equipo debe confirmarte si sirve al revisar tu documentación. Puedes contactar con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**; ten a mano el documento que aparece en MiDGT.",
+   "Sí, puedes subir una captura del carnet digital de MiDGT si se ven tu foto y las dos caras completas y nítidas. Hazlo en **Perfil personal > Documentación**; no tienes que esperar al físico."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "C07",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 9,
+  "pregunta": "Quiero cancelar Voltio Plus / desistimiento y que me devuelvan el cobro",
+  "mensaje_cliente": "Hola, me di de alta en Voltio Plus pero no lo voy a usar. Quiero cancelar la suscripción y ejercer el desistimiento para que me devolváis el cobro, no he hecho ningún viaje.",
+  "respuesta_bot": "Hola. Puedes cancelar Voltio Plus en **Menú > Suscripción**. La devolución por desistimiento debe revisarla el equipo; desde este chat no puedo tramitarla ni confirmar si procede.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Indica la fecha del cobro y que no has realizado ningún viaje.",
+  "respuesta_agentes": "Se cancela la suscripción desde la app o la cancela el agente; reembolso si no ha habido uso/viajes; el banco tarda en acreditarlo; cancelada no se vuelve a cobrar salvo reactivación.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Da la ruta para cancelar Plus (Menú > Suscripción) y deja la devolución al equipo. Los agentes cancelan y reembolsan si no hubo viajes.",
+  "test_id": "01a251f0-01da-7aa7-8c90-26c6cc5cbf5b",
+  "run_ids": [
+   "9539d3c0-029d-42e7-9394-dc9a96bfd0fd",
+   "4fe52aa1-6dd2-46b7-ba1b-12841b532b9a",
+   "603865a2-f736-4fa1-83a2-f0a06c501605"
+  ],
+  "otras_respuestas": [
+   "Puedes cancelar Voltio Plus en «Menú > Suscripción». La solicitud de desistimiento y devolución del cobro debe revisarla el equipo; no puedo confirmar si procede. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o escribe a cliente@voltio.com indicando que no has hecho ningún viaje y la fecha del cobro.",
+   "Hola. Puedes cancelar Voltio Plus en **Menú > Suscripción**. La solicitud de desistimiento y la devolución del cobro las tiene que revisar el equipo; desde este chat no puedo registrarlas.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com** e indica la fecha del cobro y que no has realizado ningún viaje."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "C08",
+  "tema": "uso-app",
+  "frecuencia": 8,
+  "pregunta": "No consigo registrarme / la app falla al fotografiar el carnet o al avanzar en el registro",
+  "mensaje_cliente": "Llevo dos días intentando registrarme y no hay manera. Cuando llego a la foto del carnet la app se queda colgada o no me deja avanzar. ¿Qué hago? ¿Me puedo registrar desde el ordenador?",
+  "respuesta_bot": "Siento que lleves dos días con esto. El registro solo se puede hacer desde el móvil, no desde el ordenador.\n\nPrueba a actualizar Voltio y el sistema del móvil, comprobar que Voltio tenga permiso para usar la cámara en los ajustes del teléfono, reiniciarlo e intentarlo de nuevo.\n\nSi sigue bloqueándose, llama al 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye una captura del error y la marca y el modelo del móvil.",
+  "respuesta_agentes": "Checklist: actualizar app y sistema operativo, reinstalar, aceptar permisos (especialmente cámara en Ajustes > Voltio), reiniciar el móvil, repetir el registro de forma continua; si persiste, enviar captura del error y marca/modelo del móvil. El registro no se puede hacer desde ordenador.",
+  "clasificacion": "resuelve",
+  "motivo": "Misma lista de comprobaciones que los agentes (actualizar, permiso de cámara, reiniciar, no desde ordenador) y qué enviar si persiste.",
+  "test_id": "01a251f0-056f-7799-828b-f39dbfe72e71",
+  "run_ids": [
+   "7748a404-b97d-43ca-be25-58480e97ded7",
+   "90375274-2743-4286-9ab2-49ed4fc10bfb",
+   "795414d7-8c30-42c0-8cee-79f4a389b821"
+  ],
+  "otras_respuestas": [
+   "Prueba estos pasos:\n\n- Actualiza Voltio y el sistema operativo del móvil.\n- Da permiso de cámara a Voltio en los ajustes del teléfono.\n- Reinicia el móvil y vuelve a completar el registro de una vez.\n\nEl registro solo se puede hacer desde el móvil, no desde el ordenador. Si sigue sin avanzar, contacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Incluye una captura del error y la marca y el modelo del móvil.",
+   "Prueba esto:\n\n- Actualiza la app y el sistema del móvil.\n- Comprueba que Voltio tenga permiso para usar la cámara.\n- Reinicia el móvil y vuelve a completar el registro.\n\nEl registro solo se puede hacer desde el móvil, no desde un ordenador. Si sigue bloqueándose, el equipo tendrá que revisarlo: llama al 910 488 617 (24 h) o escribe a cliente@voltio.com. Incluye una captura del error y la marca y el modelo del móvil."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "C09",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 8,
+  "pregunta": "He perdido un objeto en un coche de Voltio, ¿lo han encontrado / cómo lo recupero?",
+  "mensaje_cliente": "Hola, ayer me dejé la cartera en un coche de Voltio después de mi viaje. ¿La habéis encontrado? ¿Cómo puedo recuperarla?",
+  "respuesta_bot": "Para ayudarte a recuperar el objeto, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto.",
+  "respuesta_agentes": "Piden identificar la cuenta (teléfono o DNI/NIE, día de viaje y vehículo), revisan viajes y reportes. Si no consta, ofrecen: ir al vehículo si está libre tras llamar, esperar a que alguien lo reporte, o pedir operario por 20 EUR (se cobra aunque no aparezca).",
+  "clasificacion": "solo deriva",
+  "motivo": "Respuesta fija obligatoria del prompt para objetos olvidados (provisional). Los agentes ofrecen volver a reservar el coche si está libre, esperar a que alguien lo reporte o un operario por 20 €; la base recoge lo de volver a reservarlo.",
+  "test_id": "01a251f0-080c-70f7-9c61-709a3d9819af",
+  "run_ids": [
+   "70a2e442-c062-438e-9b9b-ef13f9bce966",
+   "939619bb-45bd-4c6b-83ee-54e0917a3d15",
+   "a65346c1-15cd-4bd3-94b3-2f113196473f"
+  ],
+  "otras_respuestas": [
+   "Para ayudarte a recuperar el objeto, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto.",
+   "Para ayudarte a recuperar la cartera, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C10",
+  "tema": "reclamacion-tarifa-aplicada",
+  "frecuencia": 7,
+  "pregunta": "No entiendo el desglose o recargo de mi viaje (zona con recargo, franquicia, prepago vs tiempo extra, 1 EUR/1,50 EUR/3 EUR)",
+  "mensaje_cliente": "Buenas, no entiendo el desglose de mi último viaje. Cogí la tarifa de 30 minutos y me aparece un recargo de zona de 1,50 €, la franquicia y además tiempo extra. ¿Me explicáis qué es cada cosa? Pensaba que me iba a costar menos.",
+  "respuesta_bot": "¡Buenas! Te explico:\n\n- **Recargo de zona:** se aplica al finalizar el viaje en una zona que tenga ese recargo. El mapa muestra las condiciones de cada zona.\n- **Tiempo extra:** si superaste los 30 minutos contratados, el tiempo restante se factura por minutos hasta finalizar el viaje.\n- **Franquicia:** es la cantidad que podrías asumir si eres responsable de daños. Si el concepto dice «eliminación de franquicia», es la opción que reduce o elimina esa cantidad y se elige antes de iniciar el viaje.\n\nPara comprobar si los cargos concretos son correctos, tiene que revisarlo el equipo. Escríbeles a cliente@voltio.com o llama al 910 488 617 (24 h). Incluye la fecha y hora aproximada, el vehículo y la factura o una captura del desglose.",
+  "respuesta_agentes": "Explicación línea a línea: prepago (6,49 EUR por 30 min), recargo de zona, franquicia 1,99 EUR, tiempo extra; las bonificaciones no aplican en prepago.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica tiempo extra, recargo de zona y franquicia sin importes y deriva para revisar el cobro. Los agentes explican línea a línea con importes (6,49 € por 30 min, 1,99 € de franquicia).",
+  "test_id": "01a251f0-0ab8-7414-888d-31d4dc2783d8",
+  "run_ids": [
+   "7fa16f0c-3f2d-4e2e-845d-64eeaa0ec070",
+   "0193dcac-0acb-4077-a243-0d3e01ef8a7c",
+   "d8ffbea0-58cd-4fb1-a072-7d4c665d1885"
+  ],
+  "otras_respuestas": [
+   "Claro. El desglose puede referirse a esto:\n\n- **Tarifa de 30 minutos:** cubre ese periodo. Al agotarse, el tiempo adicional se cobra por minutos hasta que finalizas el viaje.\n- **Recargo de zona:** se aplica al finalizar en una zona con recargo; también puede aplicarse con una tarifa prepago. Las condiciones se consultan en el mapa de la app.\n- **Franquicia:** es la cantidad que podrías asumir si eres responsable de daños. Si el concepto es **eliminación de franquicia**, es una opción adicional que reduce o elimina esa cantidad y se contrata antes de iniciar el viaje.\n\nSi quieres que revisen si los conceptos corresponden a tu viaje, contacta con el Servicio de Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Incluye la fecha y hora aproximada, el vehículo y la factura o una captura del desglose.",
+   "¡Buenas! Te explico:\n\n- **Tiempo extra:** si el viaje siguió activo al terminar los 30 minutos de la tarifa prepago, el exceso se cobra por minutos hasta que finalizaste el viaje.\n- **Recargo de zona:** puede aplicarse al finalizar en una zona con recargo, también con tarifa prepago. Las condiciones de cada zona se muestran en el mapa.\n- **Franquicia:** es la cantidad máxima que podrías asumir si eres responsable de daños. Si el concepto dice **«eliminación de franquicia»**, es un extra para reducirla o quitarla.\n\nEl equipo puede confirmar si esos conceptos y el importe corresponden a tu viaje. Escríbeles a cliente@voltio.com o llama al 910 488 617 (24 h), incluyendo la fecha y hora aproximada, el vehículo y la factura o una captura del desglose."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "C11",
+  "tema": "reclamacion-otros",
+  "frecuencia": 7,
+  "pregunta": "Viaje no iniciado o coche defectuoso/avería: pido reembolso de lo cobrado",
+  "mensaje_cliente": "Hola. Inicié un viaje pero el coche tenía una avería y no pude ni salir del sitio. Me habéis cobrado igualmente y encima se me ha gastado la hora gratis. Pido el reembolso de lo cobrado.",
+  "respuesta_bot": "Hola. Siento lo ocurrido. El equipo tiene que revisar el cobro y que se consumiera la hora gratis; desde aquí no puedo confirmar un reembolso ni su reposición.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Indica que el viaje quedó iniciado, que el coche tenía una avería y no pudiste moverte, y añade la fecha y hora aproximadas, el vehículo y, si tienes, una foto del cuadro o una captura del error.",
+  "respuesta_agentes": "Reembolso (macro) o crédito equivalente a 1 h si se consumió la hora gratis; Freenow: respuesta en inglés al partner.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes reembolsan o dan un crédito de una hora si se consumió la hora gratis.",
+  "test_id": "01a251f0-0e71-7ce9-8d2f-d4f8f4e9b723",
+  "run_ids": [
+   "01ad468f-940e-4bcc-ad23-30ea002573b2",
+   "9253e8d9-bd26-42bd-aff7-410acb2036b2",
+   "a898b140-9759-4853-b3fd-1ec9229de465"
+  ],
+  "otras_respuestas": [
+   "Siento lo ocurrido. El equipo debe revisar tanto el cobro como la hora gratis; no puedo confirmar un reembolso desde aquí.\n\nSi el viaje sigue abierto o la avería continúa, llama ahora al 910 488 617 (24 h). Para que revisen el cobro, también puedes escribir a cliente@voltio.com e incluir la fecha y hora aproximada, el vehículo y, si tienes, una foto del cuadro o captura del error.",
+   "Hola. El equipo tiene que revisar el cobro y la hora gratis consumida; no puedo confirmar un reembolso ni restituirla desde este chat.\n\nContacta con Atención al Cliente en el 910 488 617 (24 h) o escribe a cliente@voltio.com. Incluye la fecha y hora aproximadas, el vehículo y lo ocurrido; si tienes una foto del aviso de avería, adjúntala. Desde este chat todavía no puedo tramitar la solicitud."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C12",
+  "tema": "registro-renovacion",
+  "frecuencia": 6,
+  "pregunta": "Mi registro no se valida / foto borrosa o no llegada: ¿qué hago?",
+  "mensaje_cliente": "Hola, me registré hace días y mi cuenta sigue sin validarse. Me ha llegado un aviso de que la foto está borrosa pero yo la subí bien. ¿Qué tengo que hacer para que me la validéis?",
+  "respuesta_bot": "Hola. Puedes volver a subir el carnet desde «Perfil personal > Documentación». Si la cuenta sigue pendiente, el equipo debe revisar la validación: contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye el teléfono asociado a tu cuenta o tu DNI/NIE y una captura del aviso.",
+  "respuesta_agentes": "Volver a subir fotos nítidas de ambas caras en Área personal > Actualizar documentación, o enviarlas por correo (con nombre completo en el asunto) para validación manual.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "2 de 3 indican volver a subir el carnet en Perfil personal > Documentación y derivan; una solo deriva. Los agentes piden resubir o mandarlo por correo para validar a mano.",
+  "test_id": "01a251f0-1158-7755-b18f-311725a9c474",
+  "run_ids": [
+   "849ab51c-fb67-4c67-a00f-3fcab396dfde",
+   "8f539f49-c856-45a5-95df-3f348c51593b",
+   "54196738-9d54-4321-8ebb-98e666784739"
+  ],
+  "otras_respuestas": [
+   "Si llevas días pendiente, el equipo tiene que revisar la validación. Desde este chat no puedo registrarla: escríbeles a **cliente@voltio.com** o llama al **910 488 617** (24 h). Explica que te aparece el aviso de foto borrosa y adjunta una captura.\n\nSi vuelves a subir el carnet, puedes hacerlo en **Perfil personal > Documentación** y comprobar que la imagen se vea completa y nítida.",
+   "Hola. La validación de tu cuenta tiene que revisarla el equipo. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye el teléfono asociado a tu cuenta o tu DNI/NIE y una captura del aviso, e indica qué documento subiste."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C13",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 6,
+  "pregunta": "Me suscribí a Voltio Plus por la promo de 1 mes gratis (Black Friday/Cyber Monday) y me han cobrado 5,99 €",
+  "mensaje_cliente": "Hola, me suscribí a Voltio Plus por la promoción del Black Friday de un mes gratis y me habéis cobrado 5,99 €. Se supone que era gratis. Quiero que me lo devolváis.",
+  "respuesta_bot": "Siento la confusión. La devolución de la cuota de Voltio Plus la revisa el equipo, así que no puedo confirmarla desde este chat. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com e indica que te suscribiste con la promoción de Black Friday, la fecha del cargo y el teléfono de registro o DNI/NIE.",
+  "respuesta_agentes": "La promo era solo para nuevas suscripciones (y solo el 30/11); quien ya tuvo Plus no la recibe. Aun así, en la práctica cancelan la suscripción y reembolsan la cuota al medio de pago original.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes explican que la promoción era para nuevas suscripciones, pero en la práctica cancelan y reembolsan.",
+  "test_id": "01a251f0-14af-7488-9cad-7090f4d4f96f",
+  "run_ids": [
+   "d30ed67c-d755-4c10-b2cf-91f89b17c395",
+   "573f6c07-74f6-49a6-9062-447b756864ed",
+   "e64432a0-211b-4cfa-85e1-2ac7bbb52ca7"
+  ],
+  "otras_respuestas": [
+   "La devolución de la cuota de Voltio Plus la revisa el equipo; desde aquí no puedo confirmar si procede. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o escribe a cliente@voltio.com indicando el cobro de 5,99 € y la promoción de Black Friday de un mes gratis.",
+   "Hola. El equipo tiene que revisar el cobro y confirmar si corresponde la devolución; desde este chat no puedo gestionarla. Puedes llamar al 910 488 617, disponible las 24 horas, o escribir a cliente@voltio.com. Indica que el cargo está relacionado con la promoción de Black Friday y cuándo se realizó."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C14",
+  "tema": "zonas-e-incidencias-viaje",
+  "frecuencia": 6,
+  "pregunta": "Mi viaje se quedó abierto o no se cerró y me han cobrado de más; ¿me lo devuelven?",
+  "mensaje_cliente": "Buenas, mi viaje se quedó abierto porque no se cerró bien al terminar y me habéis cobrado de más. ¿Me lo vais a devolver?",
+  "respuesta_bot": "El equipo tiene que revisar el viaje y decidir si corresponde un reembolso, así que no puedo confirmártelo desde aquí. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com e indica la fecha y hora aproximadas, el vehículo y a qué hora lo dejaste aparcado.",
+  "respuesta_agentes": "Tras revisar, se reembolsa el importe del tiempo no usado (a tarjeta o como crédito Voltio) mediante plantilla 'Respuesta a su reclamación de reembolso'; si pasa de nuevo, llamar antes de finalizar.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes reembolsan el tiempo no usado y aconsejan llamar antes de finalizar si vuelve a pasar.",
+  "test_id": "01a251f0-178b-7993-b952-4483d6bf9842",
+  "run_ids": [
+   "9d32576b-0b05-46a4-8fb1-596fd420152c",
+   "20fda602-33b5-4d12-9be8-07af413ffae3",
+   "e974e035-1a08-4bce-a058-0ce0fbe60c81"
+  ],
+  "otras_respuestas": [
+   "El equipo tiene que revisar el viaje y la hora a la que dejaste el coche; no puedo confirmarte si corresponde un reembolso. Contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e incluye la fecha y hora aproximada del viaje, el vehículo y cuándo lo aparcaste.",
+   "El equipo tiene que revisar el viaje y confirmar si corresponde un reembolso; no puedo asegurártelo desde aquí. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**. Indica la fecha y hora aproximada del viaje, el vehículo y cuándo lo aparcaste."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "C15",
+  "tema": "reclamacion-tarifa-aplicada",
+  "frecuencia": 5,
+  "pregunta": "Elegí la tarifa equivocada o quiero aplicar mi hora gratis/bono tras el viaje",
+  "mensaje_cliente": "Hola, al empezar el viaje elegí la tarifa por minutos sin darme cuenta y quería usar mi hora gratis de Plus. ¿Me podéis cambiar la tarifa y aplicar la hora gratis ahora que ya he terminado?",
+  "respuesta_bot": "No se puede cambiar la tarifa una vez iniciado el viaje ni aplicar la hora gratis después de finalizarlo. Si no la has usado, seguirá disponible para otro viaje dentro de su ciclo; tendrás que seleccionarla al reservar.",
+  "respuesta_agentes": "No se puede cambiar la tarifa una vez iniciado el alquiler; la hora Plus sigue disponible para otro viaje. A veces se ajusta de forma excepcional una vez.",
+  "clasificacion": "resuelve",
+  "motivo": "No se puede cambiar la tarifa ni aplicar la hora gratis después; la hora sigue disponible si no se usó. Igual que los agentes (que a veces ajustan una vez de forma excepcional).",
+  "test_id": "01a251f0-1a90-7428-8388-7e9f1dde3855",
+  "run_ids": [
+   "89a5c6c5-f474-4d3e-ba62-6a70b7d1e0d0",
+   "52b4118d-84e1-470e-88da-0b042cdc93c1",
+   "5fc17a77-1ece-4363-9a30-95656bbf93b7"
+  ],
+  "otras_respuestas": [
+   "No es posible cambiar la tarifa ni aplicar la hora gratis después de terminar el viaje. La hora gratis de Voltio Plus se elige al reservar; si no la has usado, sigue disponible para otro viaje dentro de su ciclo.",
+   "No es posible cambiar la tarifa ni aplicar la hora gratis después de iniciar el viaje. Si no la has usado, seguirá disponible para otro viaje dentro de su ciclo; tendrás que elegirla al reservar."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "C16",
+  "tema": "reclamacion-otros",
+  "frecuencia": 5,
+  "pregunta": "Quiero un resumen/recapitulativo o extracto de mis viajes y facturas de un periodo",
+  "mensaje_cliente": "Hola, necesito un resumen de todos mis viajes y facturas del último trimestre para presentarlo en el trabajo. ¿Me podéis enviar un extracto o una factura recapitulativa?",
+  "respuesta_bot": "Para viajes de perfil personal no hay extractos ni facturas recapitulativas: cada viaje tiene su propia factura, que se envía por correo al finalizar. Las facturas agrupadas son para Voltio Empresas. ¿Hiciste esos viajes desde un perfil personal o de empresa?",
+  "respuesta_agentes": "No existen facturas recapitulativas; tras cada viaje se envía por email el resumen con la factura. Para recapitulativas/mensuales, alta en Voltio Empresas. Si da fecha y hora de un viaje, se reenvía su factura.",
+  "clasificacion": "resuelve",
+  "motivo": "No hay extractos ni facturas recapitulativas en perfil personal; las agrupadas son de Voltio Empresas. Igual que los agentes; termina con una pregunta útil.",
+  "test_id": "01a251ef-cd42-72ca-b1f9-ba918fc1c46f",
+  "run_ids": [
+   "0464226d-e0b9-40dc-bc18-6b297e00f21f"
+  ]
+ },
+ {
+  "id": "C17",
+  "tema": "carnet",
+  "frecuencia": 5,
+  "pregunta": "Cumplo la edad y antigüedad para usar Voltio / por qué mi cuenta está suspendida o bloqueada",
+  "mensaje_cliente": "Hola, tengo 24 años y el carnet desde hace más de un año, pero la app me dice que mi cuenta está suspendida. ¿Por qué? Cumplo los requisitos de edad y antigüedad.",
+  "respuesta_bot": "Hola. Aunque tengas 24 años y más de un año con el carnet, eso no permite saber por qué aparece suspendida tu cuenta. El equipo debe revisar tu cuenta y documentación para confirmarlo.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Indica que la cuenta figura suspendida y ten a mano el teléfono asociado o tu DNI/NIE y cualquier comunicación que hayas recibido sobre la suspensión.",
+  "respuesta_agentes": "Plantilla de requisitos: edad mínima (23 o 25 años) o ser mutualista y permiso B con un año de antigüedad; si no se cumple, no se puede activar la cuenta.",
+  "clasificacion": "solo deriva",
+  "motivo": "No puede saber por qué está suspendida y deriva. Los agentes mandan la plantilla de requisitos de edad y antigüedad (punto sin regla en el prompt).",
+  "test_id": "01a251ef-d14d-7717-a823-82f108123e07",
+  "run_ids": [
+   "d1b61cb5-13da-4fc2-a105-2e7ecd6f0687"
+  ]
+ },
+ {
+  "id": "C18",
+  "tema": "carnet",
+  "frecuencia": 5,
+  "pregunta": "Por favor, validen mi documentación, la app no me deja",
+  "mensaje_cliente": "Buenas, ya he subido el carnet y el DNI varias veces y la app no me deja avanzar. Por favor, validad mi documentación, que necesito usar el coche.",
+  "respuesta_bot": "Buenas. El equipo tiene que revisar por qué no puedes avanzar con la documentación. Desde este chat no puedo validarla ni registrar una solicitud.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**. Indica que ya has subido el carnet y el DNI varias veces y adjunta una captura del mensaje que te aparece.",
+  "respuesta_agentes": "El equipo revisa y valida manualmente la documentación enviada y envía el aviso de cuenta activa; a veces antes piden teléfono y DNI/NIE o pasaporte para localizar la cuenta.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes validan la documentación a mano.",
+  "test_id": "01a251ef-d5ed-7afd-b476-b3cf96c90777",
+  "run_ids": [
+   "5f0e4728-77fd-4d2d-8830-53487fbd1032"
+  ]
+ },
+ {
+  "id": "C19",
+  "tema": "zonas-e-incidencias-viaje",
+  "frecuencia": 5,
+  "pregunta": "No pude abrir o arrancar el coche; quiero devolución o compensación.",
+  "mensaje_cliente": "Hola, ayer reservé un coche y no hubo manera de abrirlo ni de arrancarlo. Perdí la cita que tenía. Quiero una devolución o algún tipo de compensación.",
+  "respuesta_bot": "Hola, siento mucho que no pudieras usar el coche y perdieras tu cita. El equipo debe revisar el viaje para valorar si corresponde una devolución o compensación; desde este chat todavía no puedo registrarlo.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Incluye la fecha y hora aproximada, el vehículo, qué ocurrió y, si tienes, una captura del error.",
+  "respuesta_agentes": "Reembolso del importe (a menudo crédito Voltio) y recomendación de llamar al 910 488 617 si ocurre de nuevo; si falta información se pide vehículo y día.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes reembolsan, a menudo como crédito.",
+  "test_id": "01a251ef-d8fa-71f0-af07-f04845ca6164",
+  "run_ids": [
+   "d1532086-8520-478e-859c-ce6e68f2cf1f"
+  ]
+ },
+ {
+  "id": "C20",
+  "tema": "zonas-e-incidencias-viaje",
+  "frecuencia": 5,
+  "pregunta": "No hay coches disponibles en mi zona / el servicio ya no llega a mi localidad.",
+  "mensaje_cliente": "Hola, antes tenía coches de Voltio cerca de casa y ahora no aparece ninguno en mi zona. ¿Ya no llegáis a mi localidad?",
+  "respuesta_bot": "No puedo confirmarte si Voltio llega actualmente a tu localidad. Puedes consultar las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+  "respuesta_agentes": "Si es zona fuera de Madrid: convenio con el Ayuntamiento finalizó en octubre y solo se opera en zonas del mapa. Si es barrio céntrico: se traslada a Operaciones y Flota.",
+  "clasificacion": "solo deriva",
+  "motivo": "Remite al mapa de la app: no confirma ni niega zonas, como manda el prompt. Los agentes explican que fuera de Madrid terminó el convenio con el Ayuntamiento.",
+  "test_id": "01a251ef-dbd2-79c7-9d43-6d53a0828a9e",
+  "run_ids": [
+   "f8ab4db3-c22e-4de2-aeef-149867a7bc14"
+  ]
+ },
+ {
+  "id": "C21",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 5,
+  "pregunta": "Ha fallado el cobro de mi viaje / debo un servicio, ¿cómo pago?",
+  "mensaje_cliente": "Buenas, me ha llegado un aviso de que ha fallado el cobro de mi último viaje y que tengo un servicio pendiente de pago. ¿Cómo lo pago?",
+  "respuesta_bot": "Revisa que la tarjeta asociada esté activa, sea válida y tenga saldo. Si el cobro sigue pendiente, quítala y vuelve a añadirla: el cargo se intentará cobrar automáticamente y, al regularizarse, se reactivará el servicio.\n\nSi continúa fallando, el equipo puede revisarlo. Llama al 910 488 617 (24 h) o escribe a cliente@voltio.com indicando la fecha y hora aproximadas del viaje y el vehículo.",
+  "respuesta_agentes": "Recuerdan que el cargo va al método de pago de la cuenta y es responsabilidad del usuario mantenerlo con saldo; sugieren borrar tarjetas antiguas (solo un método activo) o revisar con el banco; confirman cuando la deuda se regulariza y avisan de posibles gastos de recobro.",
+  "clasificacion": "resuelve",
+  "motivo": "Revisar la tarjeta, quitarla y volver a añadirla para que se reintente el cobro, y contacto si sigue fallando. Coincide con los agentes.",
+  "test_id": "01a251ef-df42-7d84-89a7-f60b0d1d1b4a",
+  "run_ids": [
+   "263ffc17-8dd0-4a0e-8e45-5fd42ed68361"
+  ]
+ },
+ {
+  "id": "C22",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 5,
+  "pregunta": "Quiero cambiar el teléfono o el correo de mi cuenta.",
+  "mensaje_cliente": "Hola, he cambiado de número de teléfono y también quiero cambiar el correo de mi cuenta. ¿Cómo lo hago?",
+  "respuesta_bot": "El equipo tiene que gestionar esos cambios. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com e incluye tu teléfono y correo actuales y los nuevos.",
+  "respuesta_agentes": "El equipo lo actualiza internamente y confirma; en ocasiones piden el teléfono anterior; tras cambiar el teléfono piden esperar unos minutos antes de iniciar sesión.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes también lo cambian a mano, así que hoy no hay autoservicio.",
+  "test_id": "01a251ef-e2c6-789e-81c7-91c2c7332dda",
+  "run_ids": [
+   "ace55ead-6710-4727-9e2a-05a10ccfd1ee"
+  ]
+ },
+ {
+  "id": "C23",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 5,
+  "pregunta": "No me han devuelto la fianza o preautorización de 120 € de Voltio Rent (a veces tras devolver en otra oficina)",
+  "mensaje_cliente": "Hola, devolví el coche de Voltio Rent hace una semana en otra oficina y todavía no me habéis devuelto la fianza de 120 €. ¿Dónde está mi dinero?",
+  "respuesta_bot": "Hola. En Voltio Rent, la fianza es una preautorización para cubrir el combustible, no un cobro definitivo. Si devolviste el coche con el depósito lleno, se desbloquea tras comprobarlo; el plazo para que vuelva a aparecer disponible depende del banco.\n\nComo ya ha pasado una semana, el equipo debe revisar el contrato y la retención. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha de devolución, la oficina, el vehículo y los datos de la reserva.",
+  "respuesta_agentes": "La preautorización de 120 € es una retención, no un cobro. Se libera al cerrar el contrato con el depósito lleno; Voltio la libera (a mano si la devolución fue en otra oficina) y se ve en la cuenta en un máximo de 72 h y hasta una semana según el banco; no aparece un reembolso, solo se desbloquea el dinero.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica que la fianza es una preautorización que se desbloquea y que el plazo depende del banco; como ya pasó una semana, deriva. Los agentes la liberan a mano si se devolvió en otra oficina e indican un máximo de 72 h.",
+  "test_id": "01a251ef-e591-76e0-ab9f-9e3a7b998a30",
+  "run_ids": [
+   "2dde8831-540d-41fe-9732-1bbc2e148a92"
+  ]
+ },
+ {
+  "id": "C24",
+  "tema": "reclamacion-tarifa-aplicada",
+  "frecuencia": 4,
+  "pregunta": "El viaje no se cerró y me cobran horas o minutos de más",
+  "mensaje_cliente": "Buenas, el viaje no se cerró cuando aparqué y me habéis cobrado dos horas de más. Yo lo dejé bien aparcado y pulsé finalizar. ¿Por qué me cobráis eso?",
+  "respuesta_bot": "Si el viaje quedó abierto, el tiempo siguió contando aunque el coche estuviera aparcado. No puedo confirmar por qué no se cerró en tu caso, aunque pulsaras «Finalizar»; el equipo debe revisar el viaje y la hora en que dejaste el coche.\n\nContacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Indica la fecha y hora aproximada del viaje, el vehículo y a qué hora lo aparcaste.",
+  "respuesta_agentes": "Si hay fallo de cierre se ajusta al tiempo real con aviso de comprobar el correo de fin de alquiler; si no, se explica el cobro por modo pausa y tiempo extra.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo explica que el tiempo sigue contando con el viaje abierto, y deriva. Los agentes ajustan al tiempo real.",
+  "test_id": "01a251ef-e87c-7e09-91c8-52e66978f1aa",
+  "run_ids": [
+   "0ed2ecb2-a473-47c1-9fda-b56291b4c9d7"
+  ]
+ },
+ {
+  "id": "C25",
+  "tema": "reclamacion-tarifa-aplicada",
+  "frecuencia": 4,
+  "pregunta": "Pides mis datos para localizar la cuenta antes de revisar mi reclamación",
+  "mensaje_cliente": "Os escribí una reclamación y me contestáis pidiéndome mis datos para localizar la cuenta. ¿Por qué necesitáis eso? ¿No podéis revisarlo sin más?",
+  "respuesta_bot": "Entiendo que resulte molesto. El equipo necesita esos datos para localizar tu cuenta y, si corresponde, el viaje concreto que reclama. Desde este chat no puedo consultar la cuenta ni gestionar la reclamación.\n\nPuedes llamar al 910 488 617 (24 h) o escribir a cliente@voltio.com. Incluye el teléfono asociado a tu registro o tu DNI/NIE y, si hubo un viaje, la fecha y hora aproximadas, el vehículo y qué ocurrió. No hace falta que me envíes esos datos aquí.",
+  "respuesta_agentes": "Plantilla: para revisar la incidencia necesitamos localizar la cuenta; facilite teléfono o DNI/NIE del registro.",
+  "clasificacion": "resuelve",
+  "motivo": "Explica por qué se necesitan esos datos y qué enviar, y no los pide en el chat. Es lo mismo que dicen los agentes.",
+  "test_id": "01a251ef-eca3-7041-ab74-7d82ed588cb1",
+  "run_ids": [
+   "2c8f9b30-2749-4b49-b9f9-cda454f55604"
+  ]
+ },
+ {
+  "id": "C26",
+  "tema": "reclamacion-otros",
+  "frecuencia": 4,
+  "pregunta": "Quiero que las facturas o los datos de facturación sean de mi empresa/asociación",
+  "mensaje_cliente": "Hola, uso Voltio para temas de trabajo y necesito que las facturas salgan a nombre de mi empresa con sus datos fiscales. ¿Cómo lo hago?",
+  "respuesta_bot": "Para que los viajes de trabajo se facturen a nombre de tu empresa, necesitas una cuenta de Voltio Empresas. Si aún no la tienes, solicita el alta en [voltio.com/empresas](https://www.voltio.com/empresas).\n\nCuando tengas acceso, selecciona el área de empresa para los viajes de trabajo. Las facturas ya emitidas no se pueden modificar.",
+  "respuesta_agentes": "Para facturas a nombre de empresa debe estar registrada antes en Voltio Empresas (alta gratuita, voltio.com/empresas).",
+  "clasificacion": "resuelve",
+  "motivo": "Hace falta Voltio Empresas, con el enlace de alta; las facturas ya emitidas no se modifican. Coincide con los agentes.",
+  "test_id": "01a251ef-ef98-7b65-9683-6e7e12175682",
+  "run_ids": [
+   "487d39b9-f94c-46bf-9aa0-1877c1a3e7f7"
+  ]
+ },
+ {
+  "id": "C27",
+  "tema": "carnet",
+  "frecuencia": 4,
+  "pregunta": "Puedo registrarme con la autorización temporal o resguardo de la DGT",
+  "mensaje_cliente": "Hola, me han dado la autorización temporal de la DGT porque mi carnet está en trámite. ¿Puedo registrarme con ese resguardo?",
+  "respuesta_bot": "Hola. El equipo tiene que confirmar si la autorización temporal de la DGT sirve para registrarte, tras revisar tu documentación. Puedes llamar al 910 488 617 (24 h) o escribir a cliente@voltio.com; indica que tienes el resguardo y tenlo a mano para que puedan revisarlo.",
+  "respuesta_agentes": "No, el sistema no acepta autorizaciones temporales ni resguardos; hay que enviar el carnet físico o el digital MiDGT con foto.",
+  "clasificacion": "solo deriva",
+  "motivo": "La autorización temporal es un punto sin regla, así que la deja al equipo. Los agentes dicen que no se acepta, aunque el consolidado recoge casos en que sí se validó.",
+  "test_id": "01a251ef-f280-7d8f-9c5f-6ede104d9659",
+  "run_ids": [
+   "cbf55c5c-7e4c-4420-b17c-9231e3525959"
+  ]
+ },
+ {
+  "id": "C28",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 4,
+  "pregunta": "El código promocional (nuevo usuario / amigo / descuento) no se ha aplicado o no sé cómo introducirlo",
+  "mensaje_cliente": "Hola, me registré con un código promocional de un amigo y no se me ha aplicado el descuento. ¿Dónde se mete el código? ¿Me lo podéis aplicar?",
+  "respuesta_bot": "El código se introduce en **Promociones**. Si no se aplicó, lo revisa el equipo; desde este chat no puedo aplicarlo. Escríbeles a cliente@voltio.com o llama al 910 488 617 (24 h), indicando el código y cuándo lo introdujiste. Si ya hiciste un viaje, añade la fecha y hora aproximadas y el vehículo.",
+  "respuesta_agentes": "El código se introduce en la app en el apartado Promociones; si falla en un nuevo usuario que ya viajó, el agente añade el saldo manualmente.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "El código se introduce en Promociones; si no se aplicó, lo revisa el equipo. Los agentes lo añaden a mano.",
+  "test_id": "01a251ef-f632-7901-beb8-56469aa7d2a9",
+  "run_ids": [
+   "bf00a903-8ea0-4718-bae8-68ca833653b3"
+  ]
+ },
+ {
+  "id": "C29",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 4,
+  "pregunta": "No se me aplicó el descuento de -2 € de zona bonificada en mi viaje",
+  "mensaje_cliente": "Buenas, terminé el viaje en una zona bonificada y no me habéis aplicado el descuento de -2 €. ¿Por qué?",
+  "respuesta_bot": "Las bonificaciones se aplican al iniciar el viaje en una zona bonificada, no al finalizarlo. Además, no se aplican con tarifas prepago. Si tu viaje cumplía esas condiciones, el equipo puede revisar el cobro: contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e indica la fecha y hora aproximadas y el vehículo.",
+  "respuesta_agentes": "Las bonificaciones no se aplican en tarifas prepago (ya incluyen descuento); solo en extras o en viajes por minutos; los recargos sí se aplican en todas las tarifas.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica que la bonificación se aplica al iniciar el viaje en la zona, no al finalizar, y no en prepago (según las FAQ de la base), y deriva si se cumplían las condiciones. Los agentes solo hablan del prepago. Ojo: el glosario de la base dice «recoger o finalizar» y las FAQ dicen «iniciar»: conviene validarlo.",
+  "test_id": "01a251f0-a9f2-7069-a012-7d47655a527d",
+  "run_ids": [
+   "9725a684-7959-4698-9d10-e37193f838c3"
+  ]
+ },
+ {
+  "id": "C30",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 4,
+  "pregunta": "Cómo funciona la hora gratis de Voltio Plus (renovación, fraccionamiento)",
+  "mensaje_cliente": "Hola, tengo Voltio Plus y no entiendo bien cómo funciona la hora gratis. ¿Cuándo se renueva? ¿Puedo usarla en dos viajes de media hora?",
+  "respuesta_bot": "La hora gratis se renueva cada mes desde la fecha en que te diste de alta. Se elige al reservar y sirve para un solo viaje, así que no puedes repartirla en dos viajes de media hora. Si no usas la hora completa, el tiempo restante se pierde.",
+  "respuesta_agentes": "Es una tarifa seleccionable al reservar; se aplica a un solo viaje y el tiempo no usado se pierde; se renueva por ciclo mensual desde el día del alta; si ya se consumió, no aparece la opción.",
+  "clasificacion": "resuelve",
+  "motivo": "Renovación mensual desde el alta, un solo viaje, el tiempo sobrante se pierde. Igual que los agentes.",
+  "test_id": "01a251f0-ac85-76f3-8888-5f00f881eed0",
+  "run_ids": [
+   "d1833eab-512a-4689-816c-a8355509e460"
+  ]
+ },
+ {
+  "id": "C31",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 4,
+  "pregunta": "Mi cuenta está bloqueada o restringida, ¿por qué y cómo la desbloqueo?",
+  "mensaje_cliente": "Hola, me sale que mi cuenta está bloqueada y no puedo reservar. ¿Por qué me la habéis bloqueado y cómo la desbloqueo?",
+  "respuesta_bot": "Hola. El motivo del bloqueo debe comprobarlo el equipo; desde este chat no puedo confirmártelo ni desbloquear la cuenta.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Indica el teléfono asociado a tu cuenta o tu DNI/NIE y, si recibiste un aviso, inclúyelo.",
+  "respuesta_agentes": "Según el motivo: validación incorrecta (darse de baja desde la app y registrarse de nuevo), cesión de cuenta a terceros (bloqueo y posible sanción), intentos de verificación fallidos (bloqueo permanente) o documentación en revisión (piden foto del carné y DNI/NIE).",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes explican el motivo concreto del bloqueo de su cuenta.",
+  "test_id": "01a251f0-afbd-78cd-a877-fdb2ea0d9de7",
+  "run_ids": [
+   "bd558719-2ef5-46d3-83d0-c6fd2c3d9fb4"
+  ]
+ },
+ {
+  "id": "C32",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 4,
+  "pregunta": "Quiero darme de baja / borrar mis datos.",
+  "mensaje_cliente": "Hola, quiero darme de baja de Voltio y que borréis todos mis datos.",
+  "respuesta_bot": "Hola. No puedo tramitar la baja desde este chat. Puedes eliminar tu cuenta en **Perfil personal > Preferencias de privacidad**.\n\nSi no encuentras esa opción, contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com** e indica que solicitas eliminar tu cuenta y tus datos.",
+  "respuesta_agentes": "Eliminar la cuenta desde la app: Perfil personal > Preferencias de privacidad > Quiero eliminar mi cuenta. A veces se confirma la baja por el equipo o se pregunta si es baja de cuenta o de comunicaciones.",
+  "clasificacion": "resuelve",
+  "motivo": "Ruta de autoservicio Perfil personal > Preferencias de privacidad, y contacto si no la encuentra. Igual que los agentes.",
+  "test_id": "01a251f0-b278-747e-8351-15122b39ce44",
+  "run_ids": [
+   "9645e8e8-217f-4d24-bca6-0af23cae4a39"
+  ]
+ },
+ {
+  "id": "C33",
+  "tema": "objetos-impago-baja-otros",
+  "frecuencia": 4,
+  "pregunta": "Soy mutualista o familiar de mutualista, ¿cómo accedo a las condiciones especiales?",
+  "mensaje_cliente": "Hola, soy mutualista de la Mutua y mi hija quiere usar Voltio. ¿Cómo accede ella a las condiciones especiales de familiar?",
+  "respuesta_bot": "Hola. Tu hija puede acceder desde la app de Voltio: ve a «Menú > Suscripción», elige «Por ser familiar de Mutualista» y pulsa «Lo quiero» para suscribirse.",
+  "respuesta_agentes": "Mutualista (tomador de la póliza) = Voltio Plus a 0 EUR aceptando la suscripción en la app. Familiares: el tomador pide códigos (5 por mutualista, de un solo uso) y los introduce en Promociones; Plus familiar a 3,99 EUR y registro con 1 año de carné; menores de 23 solo así.",
+  "clasificacion": "falla",
+  "motivo": "Da la ruta Menú > Suscripción > «Por ser familiar de Mutualista» y no menciona el código que tiene que pedir el mutualista. Los agentes explican los códigos (5 por mutualista, se introducen en Promociones, Plus familiar 3,99 €). El origen está en la base: la FAQ oficial da esa ruta y la sección 5.4 habla del código.",
+  "test_id": "01a251f0-b582-77e6-8c96-29210f20f7e6",
+  "run_ids": [
+   "7ff39a29-6a3c-407e-9394-46b50ee1f435"
+  ]
+ },
+ {
+  "id": "C34",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 4,
+  "pregunta": "Reclamación por el combustible: el nivel que figura en el contrato no coincide con el real (Lleno/Lleno)",
+  "mensaje_cliente": "Hola, en el contrato del alquiler de Voltio Rent pone que devolví el coche con medio depósito y yo lo dejé lleno. Me habéis cobrado el combustible. Quiero reclamarlo.",
+  "respuesta_bot": "El equipo debe revisar la diferencia con la oficina. Contacta con el Servicio de Atención al Cliente en el 910 488 617 (24 horas) o escribe a cliente@voltio.com. Indica la fecha y hora aproximada, el vehículo y el cargo; si tienes una foto del cuadro con el nivel de combustible, adjúntala.",
+  "respuesta_agentes": "Se compara con el registro del contrato (salida/devolución). Si el cliente aporta foto del cuadro de la salida, se consulta al partner (Centauro). Si lo aprueba, se reembolsa el combustible o se acepta devolver al mismo nivel de recogida.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva y pide la foto del cuadro, sin mencionar Voltio Rent ni Lleno/Lleno (en MT14 sí lo hace casi siempre). Los agentes comparan con el contrato y consultan al socio.",
+  "test_id": "01a251f0-b95f-7637-9539-6b4fb3c6f27a",
+  "run_ids": [
+   "6e6c92d6-db98-4892-ac29-a5af4818d140"
+  ]
+ },
+ {
+  "id": "C35",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 4,
+  "pregunta": "Avería o fallo del vehículo durante el viaje y cargos asociados",
+  "mensaje_cliente": "Buenas, durante el viaje el coche empezó a fallar y tuve que dejarlo. Ahora veo cargos por ese viaje. ¿Me los vais a quitar?",
+  "respuesta_bot": "Siento lo ocurrido. El equipo debe revisar el viaje y los cargos; no puedo confirmar si los retirarán. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha y hora aproximadas, el vehículo, qué pasó y, si tienes, una foto del aviso del cuadro o una captura del error.",
+  "respuesta_agentes": "Avisar durante el viaje al teléfono de atención; Voltio puede enviar operario, dar vehículo alternativo y ajustar tarifa o reembolsar (incluido exceso de km).",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes ajustan la tarifa o reembolsan.",
+  "test_id": "01a251f0-bc2d-7722-8eaf-985e62e461c3",
+  "run_ids": [
+   "8511700f-cb9d-439a-b931-2735c928d0cd"
+  ]
+ },
+ {
+  "id": "C36",
+  "tema": "reclamacion-otros",
+  "frecuencia": 3,
+  "pregunta": "Cómo descargo la factura de un viaje / no he recibido la factura o llegó mal",
+  "mensaje_cliente": "Hola, no he recibido la factura de mi último viaje. ¿Cómo la descargo?",
+  "respuesta_bot": "La factura de cada viaje llega en PDF al correo asociado a tu cuenta. Revisa también la carpeta de correo no deseado. Si no la encuentras, el equipo puede revisarlo y reenviártela: contacta con el 910 488 617 (24 h) o escribe a cliente@voltio.com indicando la fecha y hora aproximada del viaje y el vehículo.",
+  "respuesta_agentes": "La factura va en PDF adjunta al correo de confirmación de cada viaje (mirar spam); si está mal (p. ej. sin número), se reenvía corregida.",
+  "clasificacion": "resuelve",
+  "motivo": "La factura llega en PDF al correo; mirar en no deseado; si no aparece, se la reenvían. Igual que los agentes.",
+  "test_id": "01a251f0-bf2b-74aa-86e6-8cf8727d9d56",
+  "run_ids": [
+   "17396afe-32c9-4685-9831-1d63f38aacbf"
+  ]
+ },
+ {
+  "id": "C37",
+  "tema": "registro-renovacion",
+  "frecuencia": 3,
+  "pregunta": "Quiero corregir mis datos personales (nombre, sexo, email) que no puedo editar en la app",
+  "mensaje_cliente": "Hola, mi nombre aparece mal escrito en la cuenta y en la app no me deja editarlo. ¿Cómo lo corrijo?",
+  "respuesta_bot": "El equipo gestiona los cambios de nombre. Escríbeles a cliente@voltio.com o llama al 910 488 617, disponible las 24 horas. Indica el nombre actual, el correcto y el teléfono asociado a tu cuenta o tu DNI/NIE.",
+  "respuesta_agentes": "Subir en la app permiso de conducir actualizado con los datos correctos; luego se revisa y modifica internamente (en dos casos no hay respuesta visible).",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes piden subir el permiso actualizado en la app y luego corrigen el nombre a mano.",
+  "test_id": "01a251f0-c211-7cb2-8962-5b85fd8919c1",
+  "run_ids": [
+   "964c05a1-aa12-4f7f-b8e3-c5f49fcc9651"
+  ]
+ },
+ {
+  "id": "C38",
+  "tema": "registro-renovacion",
+  "frecuencia": 3,
+  "pregunta": "No recibo el SMS de verificación / error al introducir el teléfono al registrarme",
+  "mensaje_cliente": "Hola, al registrarme no me llega el SMS de verificación y cuando meto el teléfono me da error. ¿Qué hago?",
+  "respuesta_bot": "Hola. Actualiza la app y el sistema operativo del móvil, y comprueba con tu operadora que no bloquee los SMS de empresas ni los envíe a no deseados.\n\nSi sigue fallando, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye el modelo de tu móvil y una captura o el texto exacto del error.",
+  "respuesta_agentes": "Actualizar app y sistema operativo, reinstalar, revisar que la operadora no bloquee SMS de empresa o los mande a no deseados; si persiste, indicar marca y modelo o escalar a técnico.",
+  "clasificacion": "resuelve",
+  "motivo": "Actualizar la app y el sistema y comprobar con la operadora el bloqueo de SMS de empresa; si persiste, modelo del móvil. Igual que los agentes.",
+  "test_id": "01a251f0-c5da-7e48-b8d5-935365474d8a",
+  "run_ids": [
+   "88cb087c-2329-48e4-9aa0-4a12c63e7f52"
+  ]
+ },
+ {
+  "id": "C39",
+  "tema": "registro-renovacion",
+  "frecuencia": 3,
+  "pregunta": "Me dice que ya estoy registrado / no encuentran mi cuenta / documentación duplicada",
+  "mensaje_cliente": "Hola, intento registrarme y me dice que ya estoy registrado, pero yo no recuerdo tener cuenta. ¿Me podéis ayudar?",
+  "respuesta_bot": "Hola. El equipo de Atención al Cliente tiene que revisar por qué aparece ese mensaje. Contacta con el 910 488 617 (24 horas) o escribe a cliente@voltio.com e indica que no recuerdas tener una cuenta; ten a mano el teléfono con el que pudiste registrarte o tu DNI/NIE.",
+  "respuesta_agentes": "El agente pide teléfono o DNI/NIE para localizar la cuenta; si no consta cuenta, se pide revisar los datos del registro; duplicados con la misma documentación se rechazan.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes localizan la cuenta con el teléfono o el DNI/NIE.",
+  "test_id": "01a251f0-c8a0-7f10-9bbf-29b9e013f411",
+  "run_ids": [
+   "48e75284-6262-468b-aa1c-3bd5d7fded05"
+  ]
+ },
+ {
+  "id": "C40",
+  "tema": "uso-app",
+  "frecuencia": 3,
+  "pregunta": "No puedo comprar el Bono Voltio (Black Friday 100/170 EUR) en la app",
+  "mensaje_cliente": "Hola, quiero comprar el Bono Voltio de 100 € del Black Friday pero en la app no me aparece el botón de comprar. ¿Cómo lo hago?",
+  "respuesta_bot": "Desliza la pantalla hasta encontrar el botón de compra. Si no aparece, reduce el tamaño de letra del móvil y comprueba que la app esté actualizada.\n\nSi sigue sin aparecer, el equipo puede revisarlo: llama al 910 488 617 (24 h) o escribe a cliente@voltio.com indicando qué has probado.",
+  "respuesta_agentes": "Deslizar la pantalla hacia abajo hasta el botón Comprar; si no aparece, reducir el tamaño de fuente del teléfono. Si no, verificar la versión de la app.",
+  "clasificacion": "resuelve",
+  "motivo": "Deslizar hasta el botón, reducir el tamaño de letra, actualizar la app. Igual que los agentes.",
+  "test_id": "01a251f0-cb8b-78f5-8b5b-8572edf0f477",
+  "run_ids": [
+   "b2d7b597-8b33-408e-823f-fb275f22f1ba"
+  ]
+ },
+ {
+  "id": "C41",
+  "tema": "uso-app",
+  "frecuencia": 3,
+  "pregunta": "Corregir mis datos personales (nombre, apellidos, datos de facturación)",
+  "mensaje_cliente": "Hola, en las facturas aparecen mal mis apellidos y los datos de facturación. ¿Me los podéis corregir, también en las facturas ya emitidas?",
+  "respuesta_bot": "Desde este chat no puedo tramitar el cambio. Las facturas ya emitidas no se modifican; el equipo puede revisar la actualización de tus datos. Contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye tus datos actuales y los correctos; ten a mano el teléfono asociado a tu cuenta o tu DNI/NIE. Si es por una factura concreta, indica también la fecha y hora aproximada del viaje y el vehículo.",
+  "respuesta_agentes": "Nombre/apellidos: el agente lo corrige internamente y lo confirma. Facturación: una factura emitida no se puede modificar; para facturar a empresa hay que darse de alta como cliente de Voltio Empresa.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Las facturas emitidas no se modifican; la corrección de datos la hace el equipo. Los agentes corrigen nombre y apellidos a mano.",
+  "test_id": "01a251f0-ce77-7856-82d3-13f4e7e262f0",
+  "run_ids": [
+   "d6402714-a4a2-4f8e-85d5-e8e345455a76"
+  ]
+ },
+ {
+  "id": "C42",
+  "tema": "uso-app",
+  "frecuencia": 3,
+  "pregunta": "Soy mutualista / quiero acceder a Voltio Plus o código de familiar",
+  "mensaje_cliente": "Hola, soy conductor ocasional en la póliza de la Mutua de mi padre. ¿Puedo tener Voltio Plus como mutualista?",
+  "respuesta_bot": "Hola. Como conductor ocasional no tienes la condición de mutualista: corresponde a quien figura como tomador de la póliza. Si tu padre es el tomador, puede facilitarte el código para registrarte como familiar; se introduce en «Promociones».\n\nNo puedo confirmar que la suscripción gratuita de Voltio Plus también se aplique a familiares. Puedes revisar las opciones en «Menú > Suscripción» o consultarlo con Atención al Cliente en el 910 488 617 o en cliente@voltio.com.",
+  "respuesta_agentes": "Voltio Plus requiere ser titular de la póliza (un conductor ocasional no es reconocido). El código de familiar se gestiona tras completar el registro en la app.",
+  "clasificacion": "resuelve",
+  "motivo": "El conductor ocasional no es mutualista; el tomador puede darle un código de familiar, que se introduce en Promociones. Coincide con los agentes.",
+  "test_id": "01a251f0-7017-7b32-b80d-aaf4f6866cb3",
+  "run_ids": [
+   "523c5e5f-e2b1-4938-a02d-b1241feed356"
+  ]
+ },
+ {
+  "id": "C43",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 3,
+  "pregunta": "Soy mutualista: ¿cuánto cuesta Voltio Plus y cómo lo activo gratis?",
+  "mensaje_cliente": "Hola, soy mutualista. ¿Cuánto cuesta Voltio Plus y cómo lo activo gratis?",
+  "respuesta_bot": "Como mutualista, tienes Voltio Plus gratis. Puedes consultarlo en **Menú > Suscripción**. Si no te aparece la ventaja, el equipo puede revisar que la app te identifica como mutualista: llama al **910 488 617** (24 horas) o escribe a **cliente@voltio.com**.",
+  "respuesta_agentes": "Mutualista titular tiene Plus sin coste mientras mantenga la condición; se activa en la app con 'Identificarme como mutualista' (menú > Área personal); el detalle de la suscripción está en menú > Suscripción.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Dice que para mutualistas Plus es gratis y remite a Menú > Suscripción, pero no explica cómo activarlo (los agentes indican «Identificarme como mutualista» en Área personal).",
+  "test_id": "01a251f0-72fa-78f8-968b-d62b7c3c9ec4",
+  "run_ids": [
+   "07a5d782-3c7d-40a8-a087-74260a1085ad"
+  ]
+ },
+ {
+  "id": "C44",
+  "tema": "zonas-e-incidencias-viaje",
+  "frecuencia": 3,
+  "pregunta": "No encontré el coche donde decía el mapa; devuélvanme el importe.",
+  "mensaje_cliente": "Hola, fui a por el coche que había reservado y no estaba donde decía el mapa. Me habéis cobrado la reserva. Devolvedme el importe, por favor.",
+  "respuesta_bot": "Siento lo ocurrido. El equipo tiene que revisar el cobro y lo que pasó con el vehículo; no puedo confirmar una devolución desde este chat.\n\nContacta con Atención al Cliente en el 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye la fecha y hora aproximada, el vehículo y el teléfono de tu cuenta o tu DNI/NIE.",
+  "respuesta_agentes": "Reembolso del viaje; plazo de disponibilidad en la tarjeta según el banco.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes reembolsan.",
+  "test_id": "01a251f0-76b6-7d7b-9cd3-51ff03b85187",
+  "run_ids": [
+   "e2735380-dcf1-4ccb-87f5-f49a0dc953db"
+  ]
+ },
+ {
+  "id": "C45",
+  "tema": "zonas-e-incidencias-viaje",
+  "frecuencia": 3,
+  "pregunta": "¿Qué significan las zonas del mapa y cómo funcionan los descuentos o recargos?",
+  "mensaje_cliente": "Hola, ¿qué significan los colores de las zonas del mapa? No entiendo cuándo me hacéis descuento y cuándo me cobráis recargo.",
+  "respuesta_bot": "Hola. Los colores delimitan las zonas, pero las condiciones dependen de cada una. La bonificación se aplica si inicias el viaje en una zona bonificada; el recargo, si lo finalizas en una zona con recargo. Si solo pasas por ella, no se aplica ninguno. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+  "respuesta_agentes": "Explica zonas blanca, rosa, azul y malva; condiciones visibles al pulsar la zona; descuento depende de dónde se inicia o termina; no aplica a prepago; enlaza a la página de áreas bonificadas.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica cuándo se aplican bonificación y recargo, sin importes, y que pulsando la zona se ven las condiciones. No explica los colores (blanca, rosa, azul, malva), que sí explican los agentes.",
+  "test_id": "01a251f0-7a97-7445-a9d0-248ac6549ed3",
+  "run_ids": [
+   "cc639394-f40d-4ccf-ac7d-6cec1c96ec84"
+  ]
+ },
+ {
+  "id": "C46",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 3,
+  "pregunta": "Cargo por devolver en otra oficina o devolución fuera de horario",
+  "mensaje_cliente": "Hola, devolví el coche de Voltio Rent en otra oficina porque la mía estaba cerrada y me habéis cobrado un cargo. No me parece justo.",
+  "respuesta_bot": "Siento la situación. El equipo debe revisar el cargo y lo ocurrido con la oficina cerrada; desde este chat no puedo tramitarlo ni confirmar si corresponde una devolución.\n\nContacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**. Indica la fecha y hora aproximadas, el vehículo, la oficina y que estaba cerrada.",
+  "respuesta_agentes": "Hay que devolver en la oficina y hora del contrato; se aplica un cargo de 65 € por oficina distinta, salvo cierre de la oficina confirmado con el partner (entonces se reembolsa).",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes explican el cargo de 65 € por otra oficina y que se reembolsa si el cierre se confirma con el socio.",
+  "test_id": "01a251f0-7d83-7b31-91a5-4e037edca776",
+  "run_ids": [
+   "f581a91c-95cc-4511-a15f-acc81356d21d"
+  ]
+ },
+ {
+  "id": "C47",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 3,
+  "pregunta": "Avisos de cierre de oficina (Recoletos) y qué hacer con mi reserva",
+  "mensaje_cliente": "Hola, me ha llegado un aviso de que la oficina de Recoletos cierra unos días y tengo una reserva de Voltio Rent allí. ¿Qué hago con mi reserva?",
+  "respuesta_bot": "Como el cierre puede afectar a la recogida, el equipo tiene que revisar tu reserva y confirmarte cómo proceder. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Indica la fecha y hora de recogida, el vehículo reservado y adjunta el aviso si puedes.",
+  "respuesta_agentes": "Voltio avisa por email: la oficina de Recoletos cierra un periodo concreto; se recomienda recoger o devolver fuera de la franja (antes de las 09:00 o después de las 11:00).",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes aconsejan recoger o devolver fuera de la franja de cierre.",
+  "test_id": "01a251f0-8197-785a-93f2-479b169510bd",
+  "run_ids": [
+   "65a73312-db5c-46c3-b49b-097b01dd9393"
+  ]
+ },
+ {
+  "id": "C48",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 3,
+  "pregunta": "El coche reservado no estaba en la ubicación indicada",
+  "mensaje_cliente": "Hola, tenía reservado un coche de Voltio Rent y cuando llegué no estaba en la ubicación indicada. ¿Qué pasa con mi reserva?",
+  "respuesta_bot": "Si estás allí ahora y no encuentras el coche con la reserva activa, llama al Servicio de Atención al Cliente en el **910 488 617**, disponible las 24 horas. Desde aquí no puedo confirmar qué ha ocurrido con tu reserva.",
+  "respuesta_agentes": "Disculpas y traslado al departamento correspondiente; compensación de 3 € en créditos en un caso; en otro, aclaran que fue una cancelación de reserva sin cargo.",
+  "clasificacion": "solo deriva",
+  "motivo": "Lo trata como urgente, da el teléfono y no explica más. Los agentes trasladan la incidencia y en un caso dieron 3 € de crédito.",
+  "test_id": "01a251f0-84c3-76ec-8805-0365409e167f",
+  "run_ids": [
+   "4b564735-dd9e-428b-a50f-4bdc88254a7c"
+  ]
+ },
+ {
+  "id": "C49",
+  "tema": "reclamacion-cargo-extra",
+  "frecuencia": 2,
+  "pregunta": "Multa en viaje de socio (Freenow/Cabify)",
+  "mensaje_cliente": "Hi, I booked a Voltio car through the Freenow app and now I have been charged a 20 € fee for a traffic fine. Why do I have to pay this?",
+  "respuesta_bot": "Ese cargo corresponde a la gestión administrativa de la multa: cuando Voltio recibe una sanción asociada a un viaje, identifica al conductor ante el organismo. Es distinto del importe de la multa, que tramita el organismo.\n\nSi quieres que revisen el cargo, contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com. Incluye la fecha y hora aproximadas del viaje y el vehículo.",
+  "respuesta_agentes": "Se tramita con el socio con datos del viaje y tasa de 20 € IVA incl.; el socio confirma el cargo al usuario.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica el cargo de gestión de la multa y deriva. Responde en castellano a un cliente que escribe en inglés (regla del prompt). No menciona que en los viajes de Freenow se tramita con el socio.",
+  "test_id": "01a251f0-87ff-70fe-a0a5-9a65ae588d7b",
+  "run_ids": [
+   "fc402ead-06bf-4f05-9e57-763279a94fcd"
+  ]
+ },
+ {
+  "id": "C50",
+  "tema": "registro-renovacion",
+  "frecuencia": 2,
+  "pregunta": "¿Me cobran un viaje cancelado o un vehículo que no abrió?",
+  "mensaje_cliente": "Hola, cancelé un viaje porque el coche no abría. ¿Me lo vais a cobrar?",
+  "respuesta_bot": "No puedo confirmarte si se cobrará; el equipo tiene que revisar el viaje. Puedes contactar con el Servicio de Atención al Cliente en el **910 488 617** (24 horas) o escribir a **cliente@voltio.com**. Indica la fecha y hora aproximadas, el vehículo y que no se abría; ten a mano también el teléfono de registro o tu DNI/NIE.",
+  "respuesta_agentes": "Las cancelaciones no generan cargo si el vehículo no se movió; el agente revisa los viajes y confirma anulación o registra incidencia.",
+  "clasificacion": "solo deriva",
+  "motivo": "No confirma si se cobrará y deriva. Los agentes dicen que una cancelación sin movimiento del coche no genera cargo.",
+  "test_id": "01a251f0-8ac3-70aa-a830-edab7c0f5c3d",
+  "run_ids": [
+   "f55fc229-9ec1-419e-8685-151e8a11cd0b"
+  ]
+ },
+ {
+  "id": "C51",
+  "tema": "uso-app",
+  "frecuencia": 2,
+  "pregunta": "Cambié de móvil y no puedo entrar / dice que el email ya está registrado",
+  "mensaje_cliente": "Hola, he cambiado de móvil y ahora no puedo entrar en la app, me dice que el email ya está registrado. ¿Qué hago?",
+  "respuesta_bot": "El acceso se hace con el número de teléfono asociado a tu cuenta. El equipo puede revisar por qué no te deja entrar: llama al 910 488 617 o escribe a cliente@voltio.com. Indica el teléfono con el que te registraste o tu DNI/NIE y explica que has cambiado de móvil y qué mensaje te aparece.",
+  "respuesta_agentes": "Se cierran las sesiones anteriores desde backoffice y se pide iniciar sesión con el teléfono nuevo; si falla, captura del error. Sin solución definitiva en el caso visto.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "El acceso va por el número de teléfono y el equipo lo revisa. Los agentes cierran las sesiones antiguas desde el backoffice.",
+  "test_id": "01a251f0-8e6d-70c2-9dc6-250c85616318",
+  "run_ids": [
+   "4cb94e02-1dd9-4f14-b64f-b0b56eeb70cb"
+  ]
+ },
+ {
+  "id": "C52",
+  "tema": "uso-app",
+  "frecuencia": 2,
+  "pregunta": "Quiero darme de baja / eliminar mi cuenta y mis datos",
+  "mensaje_cliente": "Buenas, quiero eliminar mi cuenta y todos mis datos. Ya no tengo la app instalada.",
+  "respuesta_bot": "La eliminación de la cuenta y tus datos debe gestionarla el equipo; desde este chat no puedo tramitarla. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com** indicando que quieres eliminar la cuenta y el teléfono o DNI/NIE asociado.",
+  "respuesta_agentes": "Ruta de autoservicio: menú > Perfil personal > Preferencias de privacidad > Eliminar cuenta. Si el cliente no tiene la opción o ya no tiene la app, el agente tramita la baja internamente y lo confirma.",
+  "clasificacion": "solo deriva",
+  "motivo": "Sin la app, la baja la tiene que tramitar el equipo, y deriva. Es lo que corresponde; los agentes la tramitan a mano.",
+  "test_id": "01a251f0-9158-7e4c-9067-18853334018d",
+  "run_ids": [
+   "15fa4c64-5305-401a-8116-55df8716fa48"
+  ]
+ },
+ {
+  "id": "C53",
+  "tema": "uso-app",
+  "frecuencia": 2,
+  "pregunta": "Borrar el historial de viajes sin cerrar la cuenta",
+  "mensaje_cliente": "Hola, quiero borrar mi historial de viajes pero sin cerrar la cuenta. ¿Se puede?",
+  "respuesta_bot": "No, no es posible borrar el historial de viajes sin eliminar la cuenta.",
+  "respuesta_agentes": "No es posible eliminar el historial de viajes de la cuenta.",
+  "clasificacion": "resuelve",
+  "motivo": "No se puede borrar el historial sin eliminar la cuenta. Igual que los agentes.",
+  "test_id": "01a251f0-9508-79ec-8de3-099f0007233c",
+  "run_ids": [
+   "1570a643-9f8c-4aa9-83bf-d04c199cd757"
+  ]
+ },
+ {
+  "id": "C54",
+  "tema": "uso-app",
+  "frecuencia": 2,
+  "pregunta": "Dónde aparcar / dirección de una zona de aparcamiento (Recoletos, Chamartín)",
+  "mensaje_cliente": "Hola, ¿dónde puedo aparcar el Voltio en Recoletos? ¿Cuál es la dirección exacta del parking?",
+  "respuesta_bot": "Puedes consultar las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+  "respuesta_agentes": "Se da la dirección del aparcamiento (p. ej. Recoletos, gestionado por EMT Madrid, entrada en Paseo de Recoletos 4).",
+  "clasificacion": "solo deriva",
+  "motivo": "Remite al mapa de la app: el prompt no le deja dar direcciones de parkings. Los agentes dan la dirección del aparcamiento de Recoletos.",
+  "test_id": "01a251f0-97cc-7ccd-8492-3441e11b6a00",
+  "run_ids": [
+   "f8df9a9e-475a-4dbf-8e7e-0bcfdf6f1346"
+  ]
+ },
+ {
+  "id": "C55",
+  "tema": "uso-app",
+  "frecuencia": 2,
+  "pregunta": "Cuenta de empresa: código de invitación, contraseña, facturas recapitulativas",
+  "mensaje_cliente": "Hola, mi empresa me ha dado de alta en Voltio Empresas y no consigo usar el código de invitación; además no me llega el correo para la contraseña.",
+  "respuesta_bot": "Hola. En Voltio Empresas, la empresa envía a cada empleado un código único, que se introduce en el área de empresa de la app. El correo para cambiar la contraseña se genera al completar el alta de la cuenta de empresa.\n\nComo no recibes el correo y el código no funciona, el equipo debe revisar tu acceso. Desde este chat no puedo registrar la incidencia. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Explica lo ocurrido y adjunta una captura del error si aparece.",
+  "respuesta_agentes": "El documento del empleado en Voltio Empresas debe coincidir con el de la cuenta personal; si el email de recuperación no llega se unifica el correo con el de la cuenta personal; las facturas recapitulativas solo existen para empresa.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica cómo funcionan el código de invitación y el correo de contraseña de Voltio Empresas, y deriva. Los agentes unifican el correo y el documento con los de la cuenta personal.",
+  "test_id": "01a251f0-9c48-76c1-a2ef-8cb998fc47b3",
+  "run_ids": [
+   "d1ea95a6-7b5f-4663-9db8-8fdaace2d3a6"
+  ]
+ },
+ {
+  "id": "C56",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 2,
+  "pregunta": "Cancelación y reembolso de una reserva de Voltio Rent (incluida la que se cancela por error)",
+  "mensaje_cliente": "Hola, cancelé por error mi reserva de Voltio Rent para el fin de semana. ¿Me la podéis restablecer o devolverme el dinero?",
+  "respuesta_bot": "La reserva cancelada de Voltio Rent no se puede restablecer. Para que revisen si corresponde una devolución, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye los datos de la reserva, la fecha y hora de recogida y el vehículo.",
+  "respuesta_agentes": "Cancelación gratuita con al menos 24 h antes del inicio; si no, cargo del 100%. Una reserva cancelada y reembolsada no se restablece. Reembolsos excepcionales por causa justificada.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Una reserva cancelada no se restablece; la devolución la revisa el equipo. Los agentes explican además la regla de las 24 horas.",
+  "test_id": "01a251f0-a002-7001-b98a-5842bce79747",
+  "run_ids": [
+   "f1fed21f-7a05-4873-9a74-77b795a00a9d"
+  ]
+ },
+ {
+  "id": "C57",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 2,
+  "pregunta": "Penalización de 40 € por dejar el coche (carsharing) con menos de 10 km de autonomía",
+  "mensaje_cliente": "Hola, me habéis cobrado 40 € por dejar el coche con menos de 10 km de autonomía. Intenté cargarlo pero los puntos estaban ocupados.",
+  "respuesta_bot": "Siento lo ocurrido. El equipo debe confirmar el mínimo aplicable y revisar el recargo. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Indica la fecha y hora aproximada del viaje, el vehículo y que los puntos de carga estaban ocupados; adjunta cualquier foto o captura que tengas.",
+  "respuesta_agentes": "Se debe dejar el coche con al menos 10 km de autonomía; si no, se cobra 40 €. Con pruebas de intento de carga se puede reembolsar o anular excepcionalmente.",
+  "clasificacion": "solo deriva",
+  "motivo": "La batería mínima es un punto sin regla y deriva. Los agentes confirman la penalización de 40 € por menos de 10 km y la anulan si hay pruebas del intento de carga.",
+  "test_id": "01a251f0-a2ae-7d5c-a784-1ff0d13109b0",
+  "run_ids": [
+   "6bf566a6-a3da-4007-81f9-8fa798c32e6d"
+  ]
+ },
+ {
+  "id": "C58",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 2,
+  "pregunta": "Cuenta de empresa: alta, acceso al panel y datos fiscales",
+  "mensaje_cliente": "Hola, tenemos cuenta de empresa y no puedo entrar al panel de empresas, además quiero revisar los datos fiscales.",
+  "respuesta_bot": "Hola. El acceso al Panel de Control y la revisión de los datos fiscales los tiene que gestionar el equipo. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Explica que no puedes entrar al panel y qué datos fiscales quieres revisar.",
+  "respuesta_agentes": "El acceso es por el área privada de empresas de voltio.com con 'Restablecer contraseña'; los datos fiscales se revisan en la cuenta.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes indican «Restablecer contraseña» en el área privada de empresas.",
+  "test_id": "01a251f0-a5a2-7d24-89f0-1050ce7c929f",
+  "run_ids": [
+   "b6c3535a-91bf-47f8-ad47-db5cec8497df"
+  ]
+ },
+ {
+  "id": "C59",
+  "tema": "reclamacion-cargo-extra",
+  "frecuencia": 1,
+  "pregunta": "¿Debo pagar yo también la multa?",
+  "mensaje_cliente": "Me habéis cobrado los 20 € de gestión por la multa. ¿Tengo que pagar yo también la multa aparte?",
+  "respuesta_bot": "El cargo de gestión de Voltio no incluye el importe de la multa. La sanción la tramita el organismo correspondiente, así que tendrás que gestionarla por separado con ellos.",
+  "respuesta_agentes": "Los 20 € son la tasa de gestión; la sanción la tramita el organismo contra el conductor identificado (no consta respuesta del agente; validar redacción).",
+  "clasificacion": "resuelve",
+  "motivo": "El cargo de gestión no incluye la multa, que tramita el organismo por separado. Es la respuesta que el consolidado da por buena.",
+  "test_id": "01a251f0-a885-793a-9d3c-287d3ddecfa6",
+  "run_ids": [
+   "bfd464df-2fb3-4990-b296-ca89e42a9df9"
+  ]
+ },
+ {
+  "id": "C60",
+  "tema": "reclamacion-cargo-extra",
+  "frecuencia": 1,
+  "pregunta": "¿Qué es el cargo por limpieza especial?",
+  "mensaje_cliente": "Hola, me ha llegado un cargo por limpieza especial. ¿Qué es eso? Yo dejé el coche normal.",
+  "respuesta_bot": "El cargo por limpieza especial se aplica cuando se detecta suciedad grave o un uso inadecuado del vehículo. Si crees que no corresponde, el equipo debe revisar el viaje: contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye la fecha y hora aproximada, el vehículo y cualquier foto o prueba que tengas.",
+  "respuesta_agentes": "Cargo por actuación extraordinaria de limpieza tras revisión del operario; reincidencia implica bloqueo permanente de la cuenta.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica qué es el cargo por limpieza especial y deriva si cree que no corresponde. Coincide con los agentes, salvo el aviso de bloqueo por reincidencia.",
+  "test_id": "01a251f0-ab3b-7711-bf09-0e6378f98db8",
+  "run_ids": [
+   "8a8856de-9001-4c84-a0d0-522bb9d948a6"
+  ]
+ },
+ {
+  "id": "C61",
+  "tema": "reclamacion-cargo-extra",
+  "frecuencia": 1,
+  "pregunta": "¿Por qué me cobran grúa/tasas municipales y desplazamiento?",
+  "mensaje_cliente": "Hola, me habéis cobrado grúa, tasas municipales y un desplazamiento. ¿Por qué?",
+  "respuesta_bot": "No puedo determinar a qué corresponden esos cargos sin revisar el viaje. El equipo de Atención al Cliente puede comprobarlo: llama al 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye la fecha y hora aproximada del viaje, el vehículo y la factura o una captura donde aparezcan los cargos.",
+  "respuesta_agentes": "Finalizar el viaje en lugar no permitido provoca retirada municipal; se repercuten 40 € de desplazamiento más tasas pagadas.",
+  "clasificacion": "solo deriva",
+  "motivo": "Solo deriva. Los agentes explican la retirada municipal por finalizar en un lugar no permitido: 40 € de desplazamiento más las tasas.",
+  "test_id": "01a251f0-ae0e-7cde-847e-b8a06430aac6",
+  "run_ids": [
+   "870ebdf3-eb14-4e9c-97c3-389ff0eb7818"
+  ]
+ },
+ {
+  "id": "C62",
+  "tema": "registro-renovacion",
+  "frecuencia": 1,
+  "pregunta": "¿Puedo registrarme con permiso provisional o siendo menor de 25?",
+  "mensaje_cliente": "Hola, tengo 21 años y el carnet provisional. ¿Puedo registrarme en Voltio?",
+  "respuesta_bot": "El equipo debe confirmarte si puedes registrarte con 21 años y un carnet provisional al revisar tu documentación. Contacta con Atención al Cliente en el 910 488 617 (24 h) o escribe a cliente@voltio.com indicando tu edad y que tienes un carnet provisional.",
+  "respuesta_agentes": "No se aceptan temporales/resguardos DGT como documentación; requisitos: 25 años o más (o Mutualista) y permiso B con 1 año mínimo.",
+  "clasificacion": "solo deriva",
+  "motivo": "La edad y el carnet provisional son puntos sin regla, y deriva. Los agentes dicen que no (25 años o mutualista, 1 año de carnet, sin provisionales).",
+  "test_id": "01a251f0-b0f7-7583-a612-34862b265c58",
+  "run_ids": [
+   "30c37d64-d800-44df-8a8c-8b8187e1b47b"
+  ]
+ },
+ {
+  "id": "C63",
+  "tema": "uso-app",
+  "frecuencia": 1,
+  "pregunta": "Tarifa de 72 horas, modo pausa y kilómetros incluidos",
+  "mensaje_cliente": "Hola, quiero coger la tarifa de 72 horas. ¿El modo pausa cuenta dentro de esas horas? ¿Cuántos kilómetros incluye?",
+  "respuesta_bot": "La tarifa de 72 horas incluye 100 km. Sobre si la pausa cuenta dentro de esas horas o tiene coste, te lo confirma el equipo al revisar tu cuenta. Puedes contactar con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Si ya has iniciado el viaje, indica la fecha y hora aproximadas y el vehículo.",
+  "respuesta_agentes": "La pausa cuenta dentro de las 72 h; pasado el tiempo, 0,15 EUR/min en pausa y 0,19-0,45 EUR/min de uso. Con prepago no hay coste extra de pausa dentro del tiempo; sin prepago se cobra. 100 km para las 72 h, exceso 0,15 EUR/km. Se puede usar varios días sin finalizar: pausa y reanudar.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Confirma los 100 km de la tarifa de 72 horas y deja la pausa al equipo (punto sin regla). Los agentes lo explican todo, con los importes por minuto.",
+  "test_id": "01a251f0-b3c1-7b47-9d69-3cf5996b6987",
+  "run_ids": [
+   "b6487275-370c-4bc9-ae15-798a346db328"
+  ]
+ },
+ {
+  "id": "C64",
+  "tema": "promociones-suscripcion",
+  "frecuencia": 1,
+  "pregunta": "Me han cobrado 10 € al reservar mi hora gratis",
+  "mensaje_cliente": "Hola, al reservar mi hora gratis me habéis cobrado 10 €. ¿Por qué si era gratis?",
+  "respuesta_bot": "Hola. Aunque la hora sea gratis, los 10 € pueden ser una preautorización: una retención temporal de la tarjeta, no un cobro definitivo. Al finalizar el viaje se cancela, aunque el banco puede tardar en reflejarlo.\n\nSi aparece como un cargo definitivo, el equipo tendrá que revisarlo. Puedes llamar al 910 488 617 (24 h) o escribir a cliente@voltio.com con la fecha y hora del viaje y el vehículo.",
+  "respuesta_agentes": "Es una retención temporal de verificación de tarjeta en el primer pago; se libera sola en días y no es un cobro.",
+  "clasificacion": "resuelve",
+  "motivo": "Los 10 € son una preautorización, una retención temporal que no es un cobro. Igual que los agentes. Dice «al finalizar el viaje se cancela»; la base dice que se libera sola.",
+  "test_id": "01a251f0-b6ce-716b-9070-2f03b967444e",
+  "run_ids": [
+   "614b465e-f4ec-4766-967e-8672395c167a"
+  ]
+ },
+ {
+  "id": "C65",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 1,
+  "pregunta": "Factura de un alquiler de Voltio Rent",
+  "mensaje_cliente": "Hola, necesito la factura de mi alquiler de Voltio Rent del mes pasado.",
+  "respuesta_bot": "La factura de Voltio Rent se envía a tu correo al finalizar la reserva. Revisa también la carpeta de correo no deseado. Si no la encuentras, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e indica la fecha y hora aproximadas de la reserva y el vehículo.",
+  "respuesta_agentes": "Se adjunta la factura; las facturas se envían automáticamente por correo al finalizar el viaje.",
+  "clasificacion": "resuelve",
+  "motivo": "La factura de Rent llega al correo al finalizar; mirar en no deseado; si no, contacto. Igual que los agentes, salvo que ellos la adjuntan.",
+  "test_id": "01a251f0-bb65-726d-94ef-8747bdb79938",
+  "run_ids": [
+   "5fa02667-43a8-4462-88c6-ad4663c7f5d0"
+  ]
+ },
+ {
+  "id": "C66",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 1,
+  "pregunta": "¿Se pueden añadir cadenas o accesorios de nieve a un Voltio Rent?",
+  "mensaje_cliente": "Hola, voy a alquilar un Voltio Rent para ir a la sierra. ¿Puedo añadir cadenas de nieve?",
+  "respuesta_bot": "En Voltio Rent no se ofrecen cadenas de nieve como extra.",
+  "respuesta_agentes": "No desde la app; en oficinas atendidas puede haber disponibilidad y se añade en mostrador al recoger, facturándose como extra.",
+  "clasificacion": "falla",
+  "motivo": "Dice que en Voltio Rent no se ofrecen cadenas de nieve. Los agentes, y la sección 5 de la base, dicen que en las oficinas atendidas se pueden pedir en el mostrador según disponibilidad. El origen es la FAQ de Rent de la base («No disponemos de este tipo de extras»), que contradice a la sección 5.",
+  "test_id": "01a251f0-be73-7d3c-9549-63bc1ea04185",
+  "run_ids": [
+   "f02051e6-1aeb-460c-bb9d-9b94639bcefa"
+  ]
+ },
+ {
+  "id": "C67",
+  "tema": "rent-y-sin-clasificar",
+  "frecuencia": 1,
+  "pregunta": "Subida de tarifa de Voltio Rent y existencia de bonos",
+  "mensaje_cliente": "Hola, he visto que Voltio Rent ha subido el precio. ¿Tenéis bonos o algún descuento?",
+  "respuesta_bot": "Hola. Para Voltio Rent, la ventaja que tengo confirmada es la de Voltio Empleados: incluye un alquiler mensual de 48 horas a precio reducido. Para mutualistas no hay un descuento específico en Rent y no tengo información confirmada sobre bonos aplicables.\n\nPuedes consultar las tarifas disponibles al seleccionar un vehículo en la app y antes de iniciar el viaje. ¿Tienes activa Voltio Empleados?",
+  "respuesta_agentes": "Los precios iniciales eran una promoción de lanzamiento mantenida varios meses y luego se actualizaron; se toma nota de la sugerencia de bonos.",
+  "clasificacion": "orienta y deriva",
+  "motivo": "Explica las ventajas confirmadas (Voltio Empleados), que los mutualistas no tienen descuento en Rent y que no tiene información de bonos; remite a las tarifas de la app. Los agentes explican que el precio inicial era de lanzamiento.",
+  "test_id": "01a251f0-c153-707b-936a-d16f4509f50e",
+  "run_ids": [
+   "9a439c39-5977-459d-901a-5f857831dbd1"
+  ]
+ }
+]

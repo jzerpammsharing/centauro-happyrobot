@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Acceso · Asistente de Voltio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="login">
+    <h1>Asistente de Voltio <span class="tag">versión de pruebas</span></h1>
+    <p class="muted">Entorno de pruebas interno. Introduce la contraseña de acceso.</p>
+    <form method="post" action="/login">
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="error" id="error" hidden>Contraseña incorrecta.</p>
+    <noscript><p class="muted">Si la contraseña no es correcta, vuelves a esta página.</p></noscript>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

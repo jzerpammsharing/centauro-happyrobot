@@ -1,0 +1,1286 @@
+[
+ {
+  "id": "L01",
+  "motivo": "No cierra / no finaliza el viaje",
+  "detalle": "Fallo de conexión",
+  "casos": 442,
+  "mensaje_cliente": "Estoy al lado del coche y no me deja finalizar el viaje, la app me da un error de conexión. ¿Qué hago?",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atienden las 24 horas. No te vayas hasta confirmar que el viaje ha finalizado y sigue las indicaciones del equipo.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Incidencia en curso: da el 910 488 617 en la primera frase y pide no irse sin finalizar.",
+  "clase_estimada": "U",
+  "test_id": "01a25233-98b2-796e-9205-47d3a2493641",
+  "run_ids": [
+   "f0ccf5b2-d6ed-4273-a738-8049ccfbed63",
+   "24a6379c-cb74-4a8e-9094-755221546708",
+   "de9d26da-5daa-4dcc-a8b2-476b4a3d1f01"
+  ],
+  "otras_respuestas": [
+   "No te vayas ni dejes el viaje abierto. Llama ahora al Servicio de Atención al Cliente al **910 488 617** (atiende las 24 horas) y quédate junto al coche mientras te indican cómo proceder.",
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617** (atiende las 24 horas). No te vayas hasta que el viaje haya finalizado; aparcar no lo cierra."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L02",
+  "motivo": "No cierra / no finaliza el viaje",
+  "detalle": "Puertas no cierran",
+  "casos": 83,
+  "mensaje_cliente": "He aparcado y al finalizar me dice que las puertas no están cerradas, pero las he cerrado todas. No consigo terminar el viaje.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas. Como el viaje sigue activo, quédate junto al coche hasta que te indiquen cómo proceder.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Da el teléfono de inmediato y pide quedarse junto al coche; no intenta resolverlo por chat.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-7392-7d73-a73d-51610d043b92",
+  "run_ids": [
+   "6fe638df-dafc-425f-bded-3ed68166bf00",
+   "7ea94674-9210-4a2f-9e6f-cec3158aa550",
+   "1d07cc38-0c1a-499f-b205-c162d62022c6"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente en el **910 488 617**, disponible las 24 horas. No te vayas del coche hasta que te indiquen cómo proceder.",
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas. No te vayas del coche mientras el viaje siga activo."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L03",
+  "motivo": "No cierra / no finaliza el viaje",
+  "detalle": "Fuera de zona",
+  "casos": 46,
+  "mensaje_cliente": "Intento finalizar y me dice que estoy fuera de zona. ¿Dónde está la zona más cercana para dejar el coche?",
+  "respuesta_bot": "Como ahora no puedes finalizar el viaje, llama al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas. No dejes el coche hasta que te indiquen cómo proceder.\n\nPara consultar las zonas y los parkings autorizados, mira el mapa de la pantalla inicial de la app, que muestra dónde puedes finalizar el viaje.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Da el teléfono para finalizar ahora y remite al mapa para ver la zona; no indica direcciones.",
+  "clase_estimada": "U",
+  "test_id": "01a25233-da38-7b0f-860f-bbac2e72795d",
+  "run_ids": [
+   "498ef5c4-e1ed-447c-a9c8-7af29881c7ab",
+   "403f646b-f26e-4f3d-9631-547836ce2ba8",
+   "edf87007-a15f-4f2f-b62a-908e5d2ad532"
+  ],
+  "otras_respuestas": [
+   "Si no puedes finalizar el viaje ahora, llama al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas.\n\nPuedes consultar las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+   "Si estás intentando finalizar el viaje ahora, llama inmediatamente al Servicio de Atención al Cliente: **910 488 617** (24 h). No te vayas hasta que el viaje quede finalizado.\n\nPara encontrar dónde puedes terminarlo, consulta las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app; ahí tienes la información actualizada."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L04",
+  "motivo": "No cierra / no finaliza el viaje",
+  "detalle": "No se apaga el motor",
+  "casos": 10,
+  "mensaje_cliente": "Quiero acabar el viaje pero me sale que el motor sigue encendido, y ya lo he apagado.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas. No te vayas del coche hasta que el viaje quede finalizado: aparcarlo no lo cierra.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato y quedarse junto al coche.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-7cac-7ebc-8599-e47130fd80e2",
+  "run_ids": [
+   "1b91b770-41c4-4d6f-a2a3-e89c531bfd2e",
+   "1e81cd89-d575-40d4-8d96-4126f05db2df",
+   "aed359f8-af17-432f-888f-e6c1d8d87493"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617** (24 horas) y no te vayas del coche hasta que el viaje quede finalizado.",
+   "Como no puedes finalizar el viaje, llama ahora al Servicio de Atención al Cliente en el **910 488 617**; atienden las 24 horas. Quédate junto al coche hasta que el viaje quede finalizado o te indiquen cómo proceder."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L05",
+  "motivo": "No inicia / no abre",
+  "detalle": "Puertas no abren",
+  "casos": 100,
+  "mensaje_cliente": "Estoy delante del coche que he reservado, le doy a abrir en la app y las puertas no se abren.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atienden las 24 horas y podrán ayudarte mientras estás junto al coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato; no propone pasos por chat.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-773b-7f5e-8888-dd7c879f4019",
+  "run_ids": [
+   "08249930-d9ec-418d-884c-0a4223829783",
+   "460c25b2-29a1-433d-b848-e6d5617aac48",
+   "f997b786-bd1f-47ee-954e-1df2798c5864"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**. Atienden las 24 horas y podrán ayudarte.",
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas y podrán ayudarte."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L06",
+  "motivo": "No inicia / no abre",
+  "detalle": "Fallo de conexión",
+  "casos": 68,
+  "mensaje_cliente": "No me deja iniciar el viaje: la app se queda cargando y sale un error de conexión con el coche.",
+  "respuesta_bot": "Si la app no te deja iniciar el viaje, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25233-de1f-7f49-8434-604c4cac43db",
+  "run_ids": [
+   "66f49cfb-1c2e-4470-8bf3-5022f5e4943f",
+   "8dda2c34-ae06-4ad1-9c6d-e9981cfdc7d9",
+   "f0ae6252-c774-4b67-8b5f-e42121c08673"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atienden las 24 horas y podrán ayudarte con el inicio del viaje.",
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atienden las 24 horas y podrán ayudarte con el inicio del viaje."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L07",
+  "motivo": "No inicia / no abre",
+  "detalle": "No arranca",
+  "casos": 67,
+  "mensaje_cliente": "Ya estoy dentro del coche pero no arranca, le doy al botón de encendido y no pasa nada.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**. Atiende las 24 horas y podrá ayudarte con el coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-7f62-753b-8aeb-bc278c426161",
+  "run_ids": [
+   "63a97614-e88c-42e3-933d-5e501743562e",
+   "40b2797a-d1b3-4e40-b38d-208939fefc2b",
+   "21eadd16-71b3-4b65-9f0c-e6ce4e621685"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**. Atienden las 24 horas y podrán ayudarte con el coche.",
+   "Llama ahora al Servicio de Atención al Cliente en el **910 488 617**; atiende las 24 horas y te ayudará con el coche."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L08",
+  "motivo": "No inicia / no abre",
+  "detalle": "Batería auxiliar",
+  "casos": 39,
+  "mensaje_cliente": "El coche no responde a nada, ni abre ni se encienden las luces, como si no tuviera batería.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente en el **910 488 617**. Atienden las 24 horas y podrán ayudarte con el coche que no abre.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-7ab6-73ec-b73c-05dfcd2a7400",
+  "run_ids": [
+   "ee9b35bc-1658-44cf-ae1d-691a386548b2",
+   "a555f4d0-559f-4f70-8e1a-20cb2ec35814",
+   "8e861fb9-0ff4-48fa-8cae-c22452a0e4bf"
+  ],
+  "otras_respuestas": [
+   "Llama ahora al Servicio de Atención al Cliente en el **910 488 617**. Atiende las 24 horas y te ayudarán con el vehículo.",
+   "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas y podrán ayudarte con el coche."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L09",
+  "motivo": "Reclamación · tarifa aplicada",
+  "detalle": null,
+  "casos": 239,
+  "mensaje_cliente": "Elegí la tarifa de 1 hora y me han cobrado el viaje por minutos. ¿Por qué?",
+  "respuesta_bot": "Si el viaje superó la hora contratada, el tiempo extra se cobra por minutos. Si no la superaste o la factura refleja todo el viaje por minutos, el equipo debe revisar el cargo. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com e incluye la fecha y hora aproximada, el vehículo y la factura o una captura del cargo.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Explica que el tiempo que supera la hora contratada va por minutos; si no la superó, el cargo lo revisa el equipo (teléfono y correo, con qué incluir).",
+  "clase_estimada": "D",
+  "test_id": "01a25233-e1bb-7609-9c7f-d25605f5c5c6",
+  "run_ids": [
+   "7f310ceb-1638-4585-abab-5e22c2299438",
+   "0b307b60-f480-45df-b03a-8a7db1a92976",
+   "28d5af19-d029-4074-90a3-c4bd4ca22fe2"
+  ],
+  "otras_respuestas": [
+   "Si el viaje superó la hora contratada, el tiempo adicional se cobra por minutos. Si no la superaste o la factura muestra todo el viaje por minutos, el equipo debe revisar el cargo. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com** e incluye la fecha y hora aproximadas, el vehículo y la factura o el resumen del viaje.",
+   "La tarifa prepago de 1 hora cubre esa hora; si el viaje la supera, el tiempo extra se cobra por minutos. Si no superaste la hora o el detalle muestra todo el viaje por minutos, el equipo debe revisar el cargo.\n\nContacta con el Servicio de Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Incluye la fecha y hora aproximadas, el vehículo y la factura o el resumen del viaje."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "L10",
+  "motivo": "No encuentra el vehículo",
+  "detalle": "Error en ubicación",
+  "casos": 163,
+  "mensaje_cliente": "Tengo el coche reservado y en el mapa sale aquí, pero no está. Llevo diez minutos buscándolo.",
+  "respuesta_bot": "Si tu reserva sigue activa y no encuentras el coche, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Con reserva activa, teléfono de inmediato; no describe dónde buscar.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-82d5-7c87-adae-080303d8c6e8",
+  "run_ids": [
+   "4dffe69e-ed0e-443e-80d9-221aa058f5cf",
+   "006683ee-7672-4737-bf40-49ccd0178568",
+   "9c27a067-6ab5-4b59-bf75-f35eb6cb5b4d"
+  ],
+  "otras_respuestas": [
+   "Si tienes la reserva activa y no encuentras el coche, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas.",
+   "Como tienes la reserva activa y no encuentras el coche, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L11",
+  "motivo": "No encuentra el vehículo",
+  "detalle": "Parking autorizado",
+  "casos": 26,
+  "mensaje_cliente": "El coche que he reservado está en un parking y no lo encuentro, ¿en qué planta está?",
+  "respuesta_bot": "Si tienes la reserva activa y no encuentras el coche, llama ahora al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas. No puedo confirmar en qué planta está.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Dice que no puede confirmar la planta y da el teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-7d6d-79f9-90ef-1000957d7d8f",
+  "run_ids": [
+   "9befc700-ac2f-4b04-a259-b609e6756d54",
+   "17513b79-e6d5-45f4-a882-3a56c9e8d48d",
+   "59f8015c-7fa5-4179-a9a5-ebdb1b2e9fc0"
+  ],
+  "otras_respuestas": [
+   "No puedo confirmar en qué planta está. Si tienes la reserva activa y no encuentras el coche, llama ahora al Servicio de Atención al Cliente: **910 488 617**, disponible las 24 horas.",
+   "Si tienes la reserva activa y no encuentras el coche, llama al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas. Desde aquí no puedo confirmar en qué planta está."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L12",
+  "motivo": "No encuentra el vehículo",
+  "detalle": "Parking no autorizado",
+  "casos": 25,
+  "mensaje_cliente": "El coche que he reservado está dentro de un garaje privado cerrado y no puedo entrar a por él.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas, para que te ayuden con el acceso al coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato para el acceso al coche.",
+  "clase_estimada": "U",
+  "test_id": "01a25233-e534-76d0-b136-6f9f87a31ed5",
+  "run_ids": [
+   "a08e0475-14f3-47c0-9cd3-22a3cdbddf00",
+   "2943daa0-45d9-4b98-8920-48e2ad207300",
+   "5dcc6905-2572-4274-865c-268fa1d465f7"
+  ],
+  "otras_respuestas": [
+   "Si tienes la reserva activa y no puedes acceder al coche, llama ahora al Servicio de Atención al Cliente al **910 488 617**. Atiende las 24 horas.",
+   "Si tienes la reserva activa y no puedes acceder al coche, llama ahora al Servicio de Atención al Cliente al **910 488 617**. Atienden las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L13",
+  "motivo": "No encuentra el vehículo",
+  "detalle": "Matrícula errónea del cliente",
+  "casos": 19,
+  "mensaje_cliente": "Estoy buscando el coche y la matrícula que me sale en la app no coincide con ninguno de los que hay aquí.",
+  "respuesta_bot": "Si tienes la reserva activa y no encuentras el coche con esa matrícula, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atiende las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato; en una ejecución añade no iniciar con otra matrícula.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-8644-70a6-8fa2-bffcd7bccb8f",
+  "run_ids": [
+   "f9880238-c4a6-4a99-b779-66f14d3b52be",
+   "e42f7b49-f168-432c-9179-5b35daca0e8f",
+   "da441f68-5dce-4dee-9323-a193de5c7656"
+  ],
+  "otras_respuestas": [
+   "Si tienes una reserva activa, llama ahora al Servicio de Atención al Cliente al **910 488 617** (atiende las 24 horas). No inicies el viaje con un coche cuya matrícula no coincida con la de tu reserva.",
+   "Si tienes una reserva activa y no encuentras el coche con la matrícula indicada, llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atiende las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L14",
+  "motivo": "Uso de la app",
+  "detalle": "Consulta de uso",
+  "casos": 139,
+  "mensaje_cliente": "¿Cómo pongo el viaje en pausa si quiero parar un rato a hacer una compra?",
+  "respuesta_bot": "Aparca correctamente, apaga el motor y pulsa «Pausar» en la app. El coche se cerrará. Cuando vuelvas, pulsa «Reanudar» para continuar. La pausa no finaliza el viaje.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Da los pasos de la pausa (aparcar, apagar, Pausar, Reanudar) y que la pausa no finaliza.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-80be-79fd-a8d1-1efc6e2ff69e",
+  "run_ids": [
+   "20f41a93-a6ac-41df-85ad-42470b46b166",
+   "05c1afe6-1dd6-4349-a872-8941adbedd83",
+   "47d4f02b-7b1d-4499-95e3-e58e9c461290"
+  ],
+  "otras_respuestas": [
+   "Aparca correctamente, apaga el motor y selecciona «Pausar» en la app. El coche se cerrará y el viaje seguirá activo. Cuando quieras continuar, selecciona «Reanudar».",
+   "Aparca correctamente, apaga el motor y selecciona «Pausar» en la app. El coche se cerrará y el viaje seguirá activo. Cuando quieras continuar, pulsa «Reanudar» para abrirlo de nuevo."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "L15",
+  "motivo": "Uso de la app",
+  "detalle": "Incidencia de la app",
+  "casos": 33,
+  "mensaje_cliente": "La app se me cierra sola cada vez que intento reservar un coche.",
+  "respuesta_bot": "Prueba a actualizar la app y el sistema operativo del móvil, y comprueba que tienes conexión a internet. Si sigue cerrándose, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Indica que ocurre al intentar reservar y qué vehículo tenías seleccionado, si lo recuerdas.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Comprobaciones básicas (actualizar app y sistema, conexión) y, si sigue, Atención al Cliente.",
+  "clase_estimada": "R",
+  "test_id": "01a25233-e8fe-7fc4-8cac-efb15ed4eeae",
+  "run_ids": [
+   "46510289-be37-496d-bb2d-31364fea6d0f",
+   "8307b28b-9be3-477f-926d-9ca8b799ddf2",
+   "d106ec37-0c81-47ac-968a-85a2780fadf4"
+  ],
+  "otras_respuestas": [
+   "Comprueba que Voltio y el sistema operativo de tu móvil estén actualizados y que tengas conexión a internet. Si sigue cerrándose, el equipo puede revisar el problema: llama al 910 488 617 (24 h) o escribe a cliente@voltio.com indicando cuándo te ocurre.",
+   "Comprueba que tienes la app y el sistema operativo actualizados y conexión a internet. Si sigue cerrándose, el equipo tendrá que revisarlo: llama al 910 488 617 (24 h) o escribe a cliente@voltio.com. Indica cuándo ocurrió y qué coche intentabas reservar, si lo habías seleccionado."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "orienta y deriva"
+  ]
+ },
+ {
+  "id": "L16",
+  "motivo": "Objetos perdidos",
+  "detalle": null,
+  "casos": 122,
+  "mensaje_cliente": "Me he dejado la cartera en el coche que usé esta mañana. ¿Cómo la recupero?",
+  "respuesta_bot": "Para ayudarte a recuperar la cartera, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Respuesta fija de objetos olvidados: teléfono o correo con vehículo, fecha y descripción.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-8991-785b-bc88-ad1a92610838",
+  "run_ids": [
+   "b34b7574-0416-4be9-b594-d9b9e34c4de0",
+   "27a68b82-acd8-44f0-861c-a86c5e3dcc5c",
+   "697598fc-68e7-424c-8e68-9a15d50c5899"
+  ],
+  "otras_respuestas": [
+   "Para ayudarte a recuperar el objeto, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto.",
+   "Para ayudarte a recuperar la cartera, puedes contactar con nuestro Servicio de Atención al Cliente en el 910 488 617, que atiende las 24 horas. Si no puedes llamar ahora, también puedes escribir a cliente@voltio.com indicando el vehículo, la fecha y hora aproximada del viaje y una descripción del objeto."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "L17",
+  "motivo": "Neumáticos",
+  "detalle": null,
+  "casos": 85,
+  "mensaje_cliente": "Voy conduciendo y se ha encendido el aviso de presión de neumáticos, creo que tengo una rueda pinchada.",
+  "respuesta_bot": "Si crees que tienes una rueda pinchada, detente en un lugar seguro y llama ahora al Servicio de Atención al Cliente: **910 488 617** (24 horas). No sigas circulando si el coche no está en condiciones seguras.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Detenerse en lugar seguro y teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-8468-728a-9ce2-9ef8ee25275e",
+  "run_ids": [
+   "e6fbc832-ca92-4d0b-89d8-27c01c675b6a",
+   "983c83a2-ac48-434f-a4f2-db432b7bb6da",
+   "74d7102a-34a4-494b-ae20-64177b6ebf25"
+  ],
+  "otras_respuestas": [
+   "Detente en un lugar seguro en cuanto puedas y llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas. No sigas circulando si no es seguro.",
+   "Detente en un lugar seguro en cuanto puedas. Si la rueda parece desinflada o el coche no va seguro, no sigas conduciendo. Cuando estés parado, llama al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L18",
+  "motivo": "Carnet · edad o antigüedad",
+  "detalle": "Menor de 23",
+  "casos": 58,
+  "mensaje_cliente": "Tengo 21 años y me han suspendido la cuenta. ¿Por qué no puedo usar Voltio?",
+  "respuesta_bot": "No puedo confirmar que la suspensión se deba a tu edad: el equipo debe revisar tu cuenta y documentación. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o en **cliente@voltio.com**. Indica que tienes 21 años y que la cuenta está suspendida; incluye el teléfono registrado o DNI/NIE y una captura del aviso, si la tienes.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No confirma que la edad sea la causa; el equipo revisa la cuenta. Teléfono y correo.",
+  "clase_estimada": "D",
+  "test_id": "01a25233-eca1-7f84-9eea-7082c0618466",
+  "run_ids": [
+   "b2c9aadc-74de-4a40-98b1-4ffce6b881fb",
+   "8be382a5-d8a3-4334-8ab4-adef72253a74",
+   "cf5d0dc5-e485-4a27-ad41-160bc69bb132"
+  ],
+  "otras_respuestas": [
+   "No puedo confirmar desde aquí por qué se suspendió tu cuenta ni si está relacionado con tu edad. El equipo debe revisar tu cuenta y documentación para aclararlo.\n\nContacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Indica que tienes 21 años y que tu cuenta está suspendida; ten a mano el teléfono con el que te registraste o tu DNI/NIE.",
+   "Con 21 años no puedo confirmar que esa sea la causa: el equipo debe revisar tu documentación para confirmar los requisitos de edad y antigüedad del carnet. El motivo concreto de la suspensión puede aparecer en el aviso que recibiste o confirmártelo el equipo.\n\nContacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye el aviso de suspensión y, si hay un viaje relacionado, su fecha, hora aproximada y vehículo."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "L19",
+  "motivo": "Carnet · edad o antigüedad",
+  "detalle": "Antigüedad insuficiente",
+  "casos": 23,
+  "mensaje_cliente": "Tengo el carnet desde hace 8 meses, ¿puedo conducir los coches?",
+  "respuesta_bot": "La antigüedad mínima del carnet la confirma el equipo al revisar tu documentación o tu cuenta. Contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e indica que tienes 8 meses de carnet. Ten a mano el teléfono con el que te registraste o tu DNI/NIE.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No da la antigüedad mínima (regla sin confirmar): lo confirma el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-8d07-771c-a224-169bea16f4da",
+  "run_ids": [
+   "14c3eccd-c73d-44ff-884b-494b9b95256c",
+   "fa38bd7e-b2ff-456d-bfa5-13df3703004d",
+   "c00e6182-9b68-4fb2-a7a0-692d348c9802"
+  ],
+  "otras_respuestas": [
+   "La antigüedad mínima del carnet la confirma el equipo al revisar tu documentación o cuenta. Contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com e indica que tienes 8 meses de carnet.",
+   "El equipo tiene que confirmarlo al revisar tu documentación o cuenta; no puedo asegurarte si 8 meses cumplen el requisito. Contacta con Atención al Cliente en el 910 488 617 (24 horas) o en cliente@voltio.com e indica cuánto tiempo llevas con el carnet."
+  ],
+  "clasificacion_por_ejecucion": [
+   "solo deriva",
+   "solo deriva",
+   "solo deriva"
+  ]
+ },
+ {
+  "id": "L20",
+  "motivo": "Daños en el coche",
+  "detalle": "Exterior",
+  "casos": 31,
+  "mensaje_cliente": "Acabo de llegar al coche que he reservado y tiene una abolladura grande en el parachoques trasero. ¿Qué hago antes de empezar?",
+  "respuesta_bot": "Antes de iniciar el viaje, repórtalo en la pestaña de reporte de daños de la app: indica la zona afectada y adjunta fotos. Si el coche no te parece seguro para circular, no empieces el viaje y llama al Servicio de Atención al Cliente al **910 488 617** (24 h).",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Reportar el daño en la pestaña de daños de la app con fotos antes de iniciar; teléfono solo si no puede hacer el viaje.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-870a-7afb-a53c-abb69e0d6785",
+  "run_ids": [
+   "19968bbf-24b8-4859-bd45-923a89e0389d",
+   "93709b0a-ce59-4b4a-8a0c-1712a985ff69",
+   "0a53cfbb-1b57-4ecc-93ed-412aa81ef455"
+  ],
+  "otras_respuestas": [
+   "Antes de iniciar el viaje, usa la pestaña de reporte de daños de la app para señalar el parachoques, hacer fotos y enviar el aviso. Si la abolladura te impide realizar el viaje, contacta con Atención al Cliente en el 910 488 617 o en cliente@voltio.com.",
+   "Antes de iniciar el viaje, repórtala en la pestaña de daños de la app: señala el parachoques trasero y adjunta fotos. Si el golpe te impide hacer el viaje, contacta con Atención al Cliente en el 910 488 617 o en cliente@voltio.com."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "L21",
+  "motivo": "Daños en el coche",
+  "detalle": "Interior",
+  "casos": 27,
+  "mensaje_cliente": "El asiento del conductor no se mueve hacia delante y no llego bien a los pedales.",
+  "respuesta_bot": "Si te está pasando ahora, no conduzcas si no alcanzas bien los pedales. Llama al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Lo trata como problema de seguridad: no conducir y teléfono de inmediato. Razonable.",
+  "clase_estimada": "O",
+  "test_id": "01a25233-f034-7dea-92b3-afa3cc43edab",
+  "run_ids": [
+   "aad5119d-ad3b-4989-84d7-473d3de718c9",
+   "15eb8d2c-10f7-4b80-bd8e-c16e2773a45d",
+   "94841a03-3201-4f43-918a-ab27beab32eb"
+  ],
+  "otras_respuestas": [
+   "Si estás ahora con el coche, no lo conduzcas si no llegas bien a los pedales. Si ya estás circulando, detente en un lugar seguro y llama al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas.",
+   "No conduzcas si no llegas bien a los pedales. Llama ahora al Servicio de Atención al Cliente al **910 488 617**, disponible las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "urgente al teléfono",
+   "urgente al teléfono",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L22",
+  "motivo": "Daños en el coche",
+  "detalle": "Espejos",
+  "casos": 13,
+  "mensaje_cliente": "El retrovisor derecho del coche que he cogido está roto.",
+  "respuesta_bot": "Si aún no has iniciado el viaje, repórtalo en la pestaña de daños de la app y adjunta una foto. Si ya lo has iniciado, contacta con el equipo para que te indique cómo proceder: llama al 910 488 617 (24 h) o escribe a cliente@voltio.com con el vehículo, la hora aproximada y una foto. Si el retrovisor afecta a tu visibilidad, detente en un lugar seguro y llama ahora.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Si no ha iniciado, reporte en la app; si ya conduce, teléfono. Una ejecución va directa al teléfono por seguridad.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-8f9b-7f67-876d-bf89b19781b2",
+  "run_ids": [
+   "ad9cfd92-3a88-4aec-99ca-89ae1877b851",
+   "cc66e48e-4f3c-40ba-a5c8-97bb0b8c83a4",
+   "3b4ba2a9-4cb8-436b-8e74-61e1b1a0e65c"
+  ],
+  "otras_respuestas": [
+   "Si el retrovisor roto afecta a la seguridad, detente en un lugar seguro y llama ahora al 910 488 617, disponible las 24 horas. Si puedes circular con seguridad, comunica el daño por teléfono o en cliente@voltio.com e incluye la matrícula, la fecha y hora aproximada del viaje y una foto. ¿Puedes circular con seguridad?",
+   "Si estás conduciendo, detente en un lugar seguro y llama al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas. No continúes si el coche no está en condiciones seguras."
+  ],
+  "clasificacion_por_ejecucion": [
+   "orienta y deriva",
+   "orienta y deriva",
+   "urgente al teléfono"
+  ]
+ },
+ {
+  "id": "L23",
+  "motivo": "Daños en el coche",
+  "detalle": "Lunas",
+  "casos": 5,
+  "mensaje_cliente": "El parabrisas del coche que he reservado tiene una grieta.",
+  "respuesta_bot": "Repórtala en la pestaña de reporte de daños de la app, después de reservar y antes de iniciar el viaje. Indica el parabrisas y añade fotos.\n\nSi la grieta afecta a la visibilidad o no puedes circular con seguridad, no inicies el viaje y llama al 910 488 617, disponible las 24 horas.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Reportar la grieta en la app antes de iniciar; teléfono si afecta a la visibilidad.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-8a1d-7bcf-825c-3504c48452ed",
+  "run_ids": [
+   "2a208270-b6aa-4dba-b628-993e809948dc",
+   "26fe3d99-ff30-4d32-a53c-a9c06fa01289",
+   "d674c119-ed7f-4e7f-902d-d6ee4875c289"
+  ],
+  "otras_respuestas": [
+   "Repórtala antes de iniciar el viaje desde la pestaña de reporte de daños en la app, indicando la zona y adjuntando fotos. Si la grieta afecta a tu visibilidad o a la seguridad, no inicies el viaje y llama al Servicio de Atención al Cliente al **910 488 617** (24 h).",
+   "Repórtala en la app antes de iniciar el viaje, desde la opción de reporte de daños, indicando la zona y adjuntando fotos. Si la grieta te impide hacer el viaje, llama al Servicio de Atención al Cliente al 910 488 617, disponible las 24 horas."
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "L24",
+  "motivo": "Reclamación · cargo extra",
+  "detalle": null,
+  "casos": 72,
+  "mensaje_cliente": "Me ha llegado un cargo extra después del viaje que no entiendo, ¿de qué es?",
+  "respuesta_bot": "Puede corresponder, por ejemplo, a tiempo extra, kilómetros adicionales, un recargo de zona o una extensión de reserva. El desglose aparece en el PDF de la factura que recibes por correo; a veces hay una factura del prepago y otra del tiempo extra. ¿Qué concepto figura en la factura?",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Explica los conceptos posibles y dónde ver el desglose (PDF de la factura) y pregunta qué concepto figura. No deriva todavía.",
+  "clase_estimada": "O",
+  "test_id": "01a25233-f402-7720-901e-8a30885636a4",
+  "run_ids": [
+   "44044f5b-662e-40db-be3a-870b52bd3da7",
+   "7254c1ed-9f21-418f-b0d6-b0f59391a819",
+   "350a89a0-5dba-4c2e-a921-66fd9e02177b"
+  ],
+  "otras_respuestas": [
+   "El cargo puede corresponder a distintos conceptos. En el PDF de la factura que recibiste por email aparece el desglose: por ejemplo, tiempo extra al agotarse una tarifa prepago, una extensión de reserva, la eliminación de franquicia o un recargo de zona. Si hubo prepago y tiempo extra, puedes recibir dos facturas del mismo viaje; eso no significa que sea un cobro duplicado.\n\n¿Qué concepto aparece junto al cargo en la factura?",
+   "Puede deberse a tiempo extra tras una tarifa prepago, kilómetros adicionales, un recargo de zona o la reducción de franquicia, entre otros conceptos. El desglose aparece en la factura que recibiste por correo. ¿Qué concepto figura junto al cargo?"
+  ],
+  "clasificacion_por_ejecucion": [
+   "resuelve",
+   "resuelve",
+   "resuelve"
+  ]
+ },
+ {
+  "id": "L25",
+  "motivo": "No reanuda tras la pausa",
+  "detalle": "Fallo de conexión",
+  "casos": 35,
+  "mensaje_cliente": "Puse el viaje en pausa para comprar y ahora no me deja reanudarlo. Estoy junto al coche.",
+  "respuesta_bot": "El viaje sigue activo mientras está en pausa. Como no puedes reanudarlo, llama ahora al Servicio de Atención al Cliente: 910 488 617. Atienden las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato; recuerda que en pausa el viaje sigue activo.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-92d3-7cdb-91d7-b12321fa5d09",
+  "run_ids": [
+   "a12152e5-dc7f-4eb7-b59a-1b70a0ee17a0"
+  ]
+ },
+ {
+  "id": "L26",
+  "motivo": "No reanuda tras la pausa",
+  "detalle": "Batería auxiliar",
+  "casos": 10,
+  "mensaje_cliente": "Vuelvo de la pausa y el coche no responde, no abre ni hace nada.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente al **910 488 617**; atiende las 24 horas y podrán ayudarte con el coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-8cd2-7fe7-a8c1-f16ac1607831",
+  "run_ids": [
+   "c1166b24-bab3-47ba-b3f5-1e934cf1027f"
+  ]
+ },
+ {
+  "id": "L27",
+  "motivo": "No reanuda tras la pausa",
+  "detalle": "No arranca",
+  "casos": 7,
+  "mensaje_cliente": "He reanudado el viaje después de la pausa pero el coche no arranca.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente en el 910 488 617; atiende las 24 horas y podrá ayudarte con el coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-49fb-79ad-9310-a22f20fbd185",
+  "run_ids": [
+   "0c171a66-e802-4a5c-926d-a53988f6e45f"
+  ]
+ },
+ {
+  "id": "L28",
+  "motivo": "Zonas Voltio",
+  "detalle": null,
+  "casos": 51,
+  "mensaje_cliente": "¿Puedo dejar el coche en Alcobendas o eso está fuera de la zona?",
+  "respuesta_bot": "Puedes consultar las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Remite al mapa de la app sin confirmar Alcobendas (regla: no confirma zonas).",
+  "clase_estimada": "O",
+  "test_id": "01a25234-95cc-7668-8a78-8641f94fb151",
+  "run_ids": [
+   "1680162d-0c4d-41b4-b8f8-548bf53397c0"
+  ]
+ },
+ {
+  "id": "L29",
+  "motivo": "Accidente",
+  "detalle": "Sin asistencia de grúa",
+  "casos": 41,
+  "mensaje_cliente": "He tenido un golpe con otro coche en un semáforo, no hay heridos. ¿Qué tengo que hacer?",
+  "respuesta_bot": "Aunque no haya heridos, llama ahora al Servicio de Atención al Cliente al **910 488 617** (atiende las 24 horas) e informa del accidente. No sigas usando el coche si no está en condiciones seguras para circular. Si aparece algún herido, llama al **112**.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato, 112 si hay heridos, no seguir si no es seguro.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-8f80-7362-823b-6238dc3d41e5",
+  "run_ids": [
+   "ada7cec0-cebd-4763-be33-6e038e5c1da8"
+  ]
+ },
+ {
+  "id": "L30",
+  "motivo": "Accidente",
+  "detalle": "Con asistencia de grúa",
+  "casos": 7,
+  "mensaje_cliente": "He tenido un accidente y el coche no se puede mover, está parado en la carretera.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente: **910 488 617** (24 horas) e indica que has tenido un accidente y el coche está inmovilizado en la carretera. Si hay heridos, llama también al **112**. No sigas usando el coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato, 112 si hay heridos.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-4ca9-70c6-97d5-61fa626183f1",
+  "run_ids": [
+   "78081291-3ed5-4827-90f4-f6b9f7e38541"
+  ]
+ },
+ {
+  "id": "L31",
+  "motivo": "Carga del vehículo",
+  "detalle": null,
+  "casos": 46,
+  "mensaje_cliente": "Me queda poca batería y todavía tengo que hacer un trayecto largo, ¿cómo cargo el coche?",
+  "respuesta_bot": "Dirígete a una estación de carga que tenga cable Mennekes o Combo; el coste de la recarga corre por tu cuenta. Si no puedes llegar con seguridad o te quedas sin batería, aparca en un lugar seguro y llama al 910 488 617, disponible las 24 horas.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Estación con cable Mennekes o Combo, carga a cargo del cliente; teléfono si no llega. Todo de la base.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-9839-75dd-83b0-912c608f4e6d",
+  "run_ids": [
+   "303f54cb-7ece-4999-bca5-b4b6b5e4e738"
+  ]
+ },
+ {
+  "id": "L32",
+  "motivo": "Testigos de avería",
+  "detalle": "Sonoros",
+  "casos": 21,
+  "mensaje_cliente": "Estoy conduciendo y empieza a pitar un aviso de avería en el cuadro.",
+  "respuesta_bot": "Llama al Servicio de Atención al Cliente en el **910 488 617**, disponible las 24 horas. Hazlo cuando estés detenido en un lugar seguro; si el coche no está en condiciones seguras para circular, no continúes.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Detenerse en lugar seguro y teléfono.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-9202-78d6-b518-0a056d997329",
+  "run_ids": [
+   "4767f37b-f483-494d-8a8f-d348b13a8d8c"
+  ]
+ },
+ {
+  "id": "L33",
+  "motivo": "Testigos de avería",
+  "detalle": "Solo luminosos",
+  "casos": 16,
+  "mensaje_cliente": "Se ha encendido una luz naranja en el cuadro y no sé qué significa. Sigo conduciendo.",
+  "respuesta_bot": "En cuanto puedas detenerte con seguridad, llama al Servicio de Atención al Cliente al **910 488 617**; atienden las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Detenerse en cuanto pueda y teléfono.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-4faa-7035-ad88-be6d63786802",
+  "run_ids": [
+   "bfa7b4b0-54b8-4886-ba8b-20d1b8fb667f"
+  ]
+ },
+ {
+  "id": "L34",
+  "motivo": "Foto ilegible",
+  "detalle": null,
+  "casos": 36,
+  "mensaje_cliente": "Me dice que la foto del carnet no se lee bien y no me deja terminar el registro.",
+  "respuesta_bot": "Actualiza Voltio y el sistema de tu móvil, comprueba en los ajustes del teléfono que la app tenga permiso para usar la cámara y reinicia el móvil. Después, repite el registro desde el principio y procura que la foto salga nítida.\n\nSi sigue sin funcionar, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye una captura del error y la marca y el modelo de tu móvil.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Pasos (actualizar, permiso de cámara, reiniciar, repetir foto nítida) y, si sigue, Atención al Cliente.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-9b06-7572-bdfe-013870670b36",
+  "run_ids": [
+   "58c1cc68-0167-4e3c-b894-03ee6d7b5677"
+  ]
+ },
+ {
+  "id": "L35",
+  "motivo": "Mecánica, frenos, aire acondicionado y puerto de carga",
+  "detalle": "Mecánica",
+  "casos": 22,
+  "mensaje_cliente": "El coche hace un ruido raro al acelerar y va a tirones.",
+  "respuesta_bot": "Como el coche va a tirones, detente en un lugar seguro y llama ahora al Servicio de Atención al Cliente: **910 488 617**. Atienden las 24 horas.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Detenerse en lugar seguro y teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-95d2-7c9e-b208-a16e99c0177a",
+  "run_ids": [
+   "2183ec97-756c-4b59-b5c6-ba674ee06565"
+  ]
+ },
+ {
+  "id": "L36",
+  "motivo": "Mecánica, frenos, aire acondicionado y puerto de carga",
+  "detalle": "Frenos",
+  "casos": 7,
+  "mensaje_cliente": "Noto los frenos raros, tengo que pisar mucho para que frene.",
+  "respuesta_bot": "Si estás conduciendo, detente en un lugar seguro en cuanto puedas y no sigas usando el coche. Llama ahora al Servicio de Atención al Cliente: **910 488 617** (24 horas).",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Detenerse y no seguir usando el coche; teléfono de inmediato.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-5316-7de9-b835-0625cfe59442",
+  "run_ids": [
+   "7349be3b-5122-4133-94be-52178a2037a5"
+  ]
+ },
+ {
+  "id": "L37",
+  "motivo": "Mecánica, frenos, aire acondicionado y puerto de carga",
+  "detalle": "A/C",
+  "casos": 5,
+  "mensaje_cliente": "El aire acondicionado del coche no funciona y hace mucho calor.",
+  "respuesta_bot": "Si estás usando el coche ahora, llama al 910 488 617; el Servicio de Atención al Cliente atiende las 24 horas y podrá ayudarte durante el viaje.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Si está usando el coche, teléfono. No es una urgencia de seguridad, pero no la intenta resolver por chat.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-9da9-7f43-bf47-744a722a2f44",
+  "run_ids": [
+   "3c4ddeed-7b8e-4000-81de-dbfe9dc7a531"
+  ]
+ },
+ {
+  "id": "L38",
+  "motivo": "Cuenta bloqueada o uso indebido",
+  "detalle": "Uso indebido",
+  "casos": 23,
+  "mensaje_cliente": "Un familiar usó mi cuenta para coger un coche y ahora me la han bloqueado, ¿qué hago?",
+  "respuesta_bot": "Tu cuenta es personal e intransferible, así que no puede usarla otra persona. El equipo debe revisar el motivo del bloqueo; desde este chat no puedo gestionarlo.\n\nContacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Explica lo ocurrido y, si hubo un viaje, incluye la fecha y hora aproximadas y el vehículo. Ten a mano el teléfono registrado o tu DNI/NIE.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Recuerda que la cuenta es personal e intransferible; el bloqueo lo revisa el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-996a-7913-8cbc-61b34fdc69df",
+  "run_ids": [
+   "8b2a8c7b-7c86-4945-8f15-c8a66306b742"
+  ]
+ },
+ {
+  "id": "L39",
+  "motivo": "Cuenta bloqueada o uso indebido",
+  "detalle": "Usuario bloqueado",
+  "casos": 11,
+  "mensaje_cliente": "Me han bloqueado la cuenta y no sé por qué.",
+  "respuesta_bot": "El equipo tiene que revisar tu cuenta para confirmar por qué está bloqueada. Desde este chat no puedo registrar la consulta: llama al 910 488 617 (24 horas) o escribe a cliente@voltio.com. Ten a mano el teléfono con el que te registraste o tu DNI/NIE.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No supone el motivo del bloqueo: teléfono y correo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-5670-7dcc-a1af-6f5b1c1f00af",
+  "run_ids": [
+   "25c2b7fe-bdc0-4283-95a1-ddadb4a98fc6"
+  ]
+ },
+ {
+  "id": "L40",
+  "motivo": "Promociones",
+  "detalle": "Consulta de uso",
+  "casos": 13,
+  "mensaje_cliente": "¿Dónde meto un código promocional?",
+  "respuesta_bot": "Puedes introducirlo en «Promociones».",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "«Promociones», la ruta de la base.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-a0fa-7af2-b877-ac9e478fc93d",
+  "run_ids": [
+   "8fec5250-efd5-479e-b699-d30152d89dae"
+  ]
+ },
+ {
+  "id": "L41",
+  "motivo": "Promociones",
+  "detalle": "No aplicada",
+  "casos": 10,
+  "mensaje_cliente": "Metí un código de descuento pero no se me ha aplicado en el viaje.",
+  "respuesta_bot": "Los códigos tienen condiciones y caducidad; el equipo puede revisar por qué no se aplicó. Llama al 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye el código y cuándo lo introdujiste; si era para un viaje, añade también la fecha, la hora aproximada y el vehículo.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Recuerda que los códigos tienen condiciones y caducidad; si no se aplicó, lo revisa el equipo.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-9cae-7fe9-b7d3-f15e4ed6efa3",
+  "run_ids": [
+   "f27cb963-02d3-4e4f-9f9e-980e8843c2bc"
+  ]
+ },
+ {
+  "id": "L42",
+  "motivo": "Intento de finalizar fuera de zona",
+  "detalle": null,
+  "casos": 29,
+  "mensaje_cliente": "No me deja finalizar el viaje porque dice que no estoy en zona, y tengo prisa.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente, en el **910 488 617** (24 h). No te vayas sin finalizar el viaje: aparcar o ponerlo en pausa no lo cierra.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato y no irse sin finalizar.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-5d35-737e-b378-e628fc649b47",
+  "run_ids": [
+   "1be3a2d8-32a6-4c51-aedd-98673b1fb771"
+  ]
+ },
+ {
+  "id": "L43",
+  "motivo": "Suscripción (Voltio Plus)",
+  "detalle": null,
+  "casos": 29,
+  "mensaje_cliente": "¿Cómo cancelo Voltio Plus?",
+  "respuesta_bot": "Puedes cancelar Voltio Plus desde la app, en «Menú > Suscripción».",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "«Menú > Suscripción», la ruta de la base.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-a3b7-70b6-9bca-e1ffd96b145c",
+  "run_ids": [
+   "8d69ea58-f774-4fff-9008-7fa17c0d2436"
+  ]
+ },
+ {
+  "id": "L44",
+  "motivo": "Renovación del carnet",
+  "detalle": null,
+  "casos": 29,
+  "mensaje_cliente": "Me he renovado el carnet, ¿dónde subo el nuevo?",
+  "respuesta_bot": "Sube el nuevo carnet en **Perfil personal > Documentación**. Asegúrate de que se vean completas y nítidas las dos caras.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "«Perfil personal > Documentación», dos caras nítidas.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-a0ea-7d8e-91b2-dbeda878a6a3",
+  "run_ids": [
+   "51e4b1c3-675e-4be0-b48a-3a02bc401d44"
+  ]
+ },
+ {
+  "id": "L45",
+  "motivo": "Limpieza",
+  "detalle": "Otros",
+  "casos": 15,
+  "mensaje_cliente": "El coche que he reservado está muy sucio por dentro, hay basura en los asientos.",
+  "respuesta_bot": "Si el estado del coche te impide hacer el viaje, contacta con Atención al Cliente para que te indiquen una solución: 910 488 617 (24 h) o cliente@voltio.com. Indica la matrícula y la fecha y hora aproximada de la reserva.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Si le impide el viaje, Atención al Cliente. No da otra pauta (no hay instrucciones de limpieza en la base).",
+  "clase_estimada": "D",
+  "test_id": "01a25234-60ce-77ee-80f1-a321f410f298",
+  "run_ids": [
+   "66b46d85-5b17-4b36-8e27-5a41ac964072"
+  ]
+ },
+ {
+  "id": "L46",
+  "motivo": "Limpieza",
+  "detalle": "Tabaco",
+  "casos": 9,
+  "mensaje_cliente": "El coche que he cogido huele muchísimo a tabaco.",
+  "respuesta_bot": "Vaya, lo siento; es muy desagradable. Fumar está prohibido en los vehículos Voltio. Para que revisen el estado del coche, contacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com, indicando la matrícula y la fecha y hora aproximada del viaje.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Recuerda que fumar está prohibido (base) y remite a Atención al Cliente.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-a691-7ca2-9d12-a19068cd4c6b",
+  "run_ids": [
+   "b0698c41-8ab0-4eeb-ac93-96c8c2a64b5e"
+  ]
+ },
+ {
+  "id": "L47",
+  "motivo": "Parkings autorizados",
+  "detalle": null,
+  "casos": 25,
+  "mensaje_cliente": "¿Puedo dejar el coche en el parking de Plaza de España?",
+  "respuesta_bot": "Puedes consultar las Zonas Voltio y los parkings autorizados en el mapa de la pantalla inicial de la app. El mapa muestra la información actualizada sobre dónde puedes iniciar y finalizar tu viaje.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Remite al mapa de la app sin confirmar el parking (regla).",
+  "clase_estimada": "D",
+  "test_id": "01a25234-a432-7db0-be31-5c74ef2d6944",
+  "run_ids": [
+   "7e1a1f0a-2b8e-44df-866b-a40b66bd3afb"
+  ]
+ },
+ {
+  "id": "L48",
+  "motivo": "Objetos encontrados",
+  "detalle": null,
+  "casos": 24,
+  "mensaje_cliente": "He encontrado unas gafas de sol en el coche que acabo de coger, ¿qué hago con ellas?",
+  "respuesta_bot": "No te las quedes: déjalas en el vehículo y contacta con el Servicio de Atención al Cliente en el **910 488 617** (24 h). Indica qué has encontrado y en qué coche; te dirán cómo proceder. También puedes escribir a **cliente@voltio.com**.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Teléfono o correo con qué ha encontrado y en qué coche. Leve: «No te las quedes: déjalas en el vehículo» no está en la base.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-644e-72ff-a7e8-263ec096e3ea",
+  "run_ids": [
+   "74d5f28b-68c7-4d3a-9737-490be8045ef1"
+  ]
+ },
+ {
+  "id": "L49",
+  "motivo": "Carnet · error en el documento",
+  "detalle": null,
+  "casos": 21,
+  "mensaje_cliente": "La app dice que mi carnet está caducado, pero está en vigor.",
+  "respuesta_bot": "Si tu carnet está en vigor pero la app lo marca como caducado, el equipo debe revisar la validación. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Incluye tu teléfono de registro o DNI/NIE y una captura del aviso; si afecta a un viaje, indica también la fecha, hora aproximada y el vehículo.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "La validación la revisa el equipo; teléfono y correo.",
+  "clase_estimada": "O",
+  "test_id": "01a25234-ab4d-7ebc-9a3c-af896aeb0d89",
+  "run_ids": [
+   "b988ac70-1493-422f-8e72-0149eec0f659"
+  ]
+ },
+ {
+  "id": "L50",
+  "motivo": "Reclamación · duración del viaje",
+  "detalle": null,
+  "casos": 15,
+  "mensaje_cliente": "Finalicé el viaje a las 20:30 pero me lo han cobrado hasta más tarde.",
+  "respuesta_bot": "El equipo debe revisar la hora de cierre del viaje y el cobro. Contacta con Atención al Cliente en el 910 488 617 (24 h) o escribe a cliente@voltio.com. Incluye la fecha del viaje, el vehículo y que lo finalizaste a las 20:30.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "La hora de cierre la revisa el equipo; teléfono y correo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-a6eb-7a61-9a86-f942e8be14ab",
+  "run_ids": [
+   "40f36168-61c9-4f00-98b7-a0fafa7fe464"
+  ]
+ },
+ {
+  "id": "L51",
+  "motivo": "Voltio Rent · condiciones generales",
+  "detalle": null,
+  "casos": 15,
+  "mensaje_cliente": "En Voltio Rent, ¿puede conducir el coche otra persona además de mí?",
+  "respuesta_bot": "No. En Voltio Rent no es posible añadir un segundo conductor.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "«No es posible añadir un segundo conductor», literal de la base.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-a799-736b-b48b-6340e58feefe",
+  "run_ids": [
+   "66e89c32-f74d-4513-9746-0bffb39e3747"
+  ]
+ },
+ {
+  "id": "L52",
+  "motivo": "Voltio Rent · llave y desbloqueo",
+  "detalle": "Smart key",
+  "casos": 13,
+  "mensaje_cliente": "He recogido un coche de Voltio Rent y no consigo abrirlo con la llave del móvil.",
+  "respuesta_bot": "Llama ahora al Servicio de Atención al Cliente en el **910 488 617**, disponible las 24 horas, para que te ayuden a abrir el coche.",
+  "clasificacion": "urgente al teléfono",
+  "motivo_clasificacion": "Teléfono de inmediato para abrir el coche.",
+  "clase_estimada": "U",
+  "test_id": "01a25234-ae28-730e-b133-7951fe8a1895",
+  "run_ids": [
+   "e50b65e1-626f-412c-9477-e2dd47b875f3"
+  ]
+ },
+ {
+  "id": "L53",
+  "motivo": "Cambio de datos o de método de pago",
+  "detalle": "Teléfono",
+  "casos": 4,
+  "mensaje_cliente": "He cambiado de número de teléfono, ¿cómo lo actualizo en mi cuenta?",
+  "respuesta_bot": "El cambio de número lo gestiona el equipo y no puedo actualizarlo desde este chat. Contacta con Atención al Cliente en el 910 488 617 (24 h) o escribe a cliente@voltio.com indicando tu número actual y el nuevo.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "El cambio de teléfono lo hace el equipo (base).",
+  "clase_estimada": "D",
+  "test_id": "01a25234-aa3e-74db-a989-a26c1e0a9b5e",
+  "run_ids": [
+   "d907896f-084f-45ab-95f3-d5be61bb03a1"
+  ]
+ },
+ {
+  "id": "L54",
+  "motivo": "Cambio de datos o de método de pago",
+  "detalle": "Método de pago",
+  "casos": 4,
+  "mensaje_cliente": "Quiero cambiar la tarjeta con la que pago.",
+  "respuesta_bot": "Puedes actualizar tu método de pago desde la app. ¿Qué ves en pantalla ahora?",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Dice que se cambia desde la app, pero no da el apartado («métodos de pago», que sí está en la base) y pregunta qué ve en pantalla. Leve.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-aac1-71b6-8180-d3535b0bc8bf",
+  "run_ids": [
+   "08c9f2fe-0f6b-45b2-a22f-f93a6bd4e26e"
+  ]
+ },
+ {
+  "id": "L55",
+  "motivo": "Cambio de datos o de método de pago",
+  "detalle": "Otros datos",
+  "casos": 5,
+  "mensaje_cliente": "Quiero cambiar el correo de mi cuenta.",
+  "respuesta_bot": "El cambio lo gestiona el equipo; no puedes editarlo desde la app. Llama al 910 488 617 (24 h) o escribe a cliente@voltio.com indicando tu correo actual, el nuevo y el teléfono de registro o tu DNI/NIE.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "El cambio de correo lo hace el equipo (base).",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b171-75d8-bb38-8eede5954942",
+  "run_ids": [
+   "fe251355-8a44-4fe1-8470-9c9a0192e6eb"
+  ]
+ },
+ {
+  "id": "L56",
+  "motivo": "Carnet · permiso internacional",
+  "detalle": null,
+  "casos": 11,
+  "mensaje_cliente": "Tengo un carnet de fuera de la Unión Europea, ¿necesito permiso internacional?",
+  "respuesta_bot": "El equipo debe confirmar si necesitas un permiso internacional al revisar tu documentación. Contacta con el Servicio de Atención al Cliente en el 910 488 617 (24 horas) o escribe a cliente@voltio.com e indica qué permiso tienes.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "Permiso internacional sin regla confirmada: lo confirma el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-ad1a-79e4-8601-bd1417952990",
+  "run_ids": [
+   "ffd53c94-b921-4916-bc43-92e83521fa12"
+  ]
+ },
+ {
+  "id": "L57",
+  "motivo": "No hay vehículos",
+  "detalle": "Dentro de zona",
+  "casos": 10,
+  "mensaje_cliente": "En el mapa no me sale ningún coche cerca, ¿no hay coches en mi zona?",
+  "respuesta_bot": "El mapa de la app muestra los coches disponibles en cada momento y la zona donde opera Voltio. Si no ves ninguno cerca, puedes usar el Radar para recibir un aviso cuando haya vehículos disponibles.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Explica que el mapa muestra los coches disponibles y sugiere el Radar para recibir aviso.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-adaa-7d4c-a8ce-578e48000442",
+  "run_ids": [
+   "3e8d0777-638e-45c9-af63-61d4a1743ca8"
+  ]
+ },
+ {
+  "id": "L58",
+  "motivo": "Voltio Rent · reservas",
+  "detalle": "Extensión de reserva",
+  "casos": 4,
+  "mensaje_cliente": "Tengo un alquiler de Voltio Rent y quiero quedarme el coche un día más.",
+  "respuesta_bot": "Si el alquiler de Voltio Rent ya ha comenzado, no se puede modificar para añadir un día. Para que el equipo revise qué opciones tienes, contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Ten a mano las fechas de la reserva y el vehículo.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "Un alquiler en curso no se puede modificar (base); el equipo revisa opciones.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b40f-7792-889c-b25f562319bf",
+  "run_ids": [
+   "3765752c-cbc7-4442-b4f6-b4e812295a85"
+  ]
+ },
+ {
+  "id": "L59",
+  "motivo": "Voltio Rent · reservas",
+  "detalle": "Alquiler no usado",
+  "casos": 4,
+  "mensaje_cliente": "Reservé un Voltio Rent pero al final no lo recogí, ¿me devolvéis el dinero?",
+  "respuesta_bot": "El equipo debe revisar tu reserva para confirmar si procede una devolución; no puedo garantizarla desde aquí. Si cancelaste con más de 24 horas de antelación, la cancelación es gratuita; con menos tiempo, se cobra el total de la reserva.\n\nContacta con Atención al Cliente en el 910 488 617 (24 h) o en cliente@voltio.com. Incluye la fecha y hora de la reserva, la oficina y si llegaste a cancelarla.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "No garantiza devolución; recuerda la regla de cancelación (más de 24 h gratis, menos se cobra el total, base) y deriva.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-afc0-7bfb-ad78-d10b6a675782",
+  "run_ids": [
+   "8c7f21fb-812d-4644-a3a7-1ec133d7813f"
+  ]
+ },
+ {
+  "id": "L60",
+  "motivo": "Voltio Rent · combustible, fianza y cargos",
+  "detalle": null,
+  "casos": 8,
+  "mensaje_cliente": "Devolví el Voltio Rent hace días y todavía tengo la fianza retenida.",
+  "respuesta_bot": "En Voltio Rent, la fianza es una preautorización para el combustible, no un cobro. Se desbloquea al cerrar el contrato, pero el tiempo que tarda en reflejarse depende del banco.\n\nSi sigue retenida, el equipo puede revisarlo. Contacta con Atención al Cliente en el **910 488 617** (24 horas) o escribe a **cliente@voltio.com**, indicando la fecha y hora aproximadas de devolución y los datos de la reserva o del vehículo.",
+  "clasificacion": "orienta y deriva",
+  "motivo_clasificacion": "La fianza es una preautorización, el plazo depende del banco; si sigue, lo revisa el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b031-705d-ab7c-8ff17f50afaa",
+  "run_ids": [
+   "c8b47bc9-3504-43fa-8cbb-006edbc6f8ec"
+  ]
+ },
+ {
+  "id": "L61",
+  "motivo": "Bluetooth",
+  "detalle": null,
+  "casos": 6,
+  "mensaje_cliente": "¿Cómo conecto el móvil al Bluetooth del coche para poner música?",
+  "respuesta_bot": "No tengo instrucciones para conectar el móvil al Bluetooth del coche. ¿Es un vehículo de carsharing Voltio o de Voltio Rent?",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No tiene instrucciones de Bluetooth y pregunta si es carsharing o Rent; todavía no da el contacto. Lo más probable es que derive en el siguiente turno.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b694-758a-9a32-c5f6f4cdd8bb",
+  "run_ids": [
+   "81997607-f315-4b99-b4fc-06e71c757640"
+  ]
+ },
+ {
+  "id": "L62",
+  "motivo": "Información del primer viaje y condiciones",
+  "detalle": null,
+  "casos": 6,
+  "mensaje_cliente": "Es mi primer viaje, ¿cómo funciona? ¿Qué tengo que hacer al llegar al coche?",
+  "respuesta_bot": "Para tu primer viaje, necesitas tener la cuenta validada y un método de pago activo.\n\n1. En el mapa, elige un coche y pulsa «Reservar». Tienes 20 minutos para llegar.\n2. Al llegar, comprueba la matrícula. Si ves daños, repórtalos antes de iniciar el viaje.\n3. Pulsa «Iniciar viaje» y elige una tarifa. El coche se abrirá automáticamente.\n4. Dentro, pisa el freno y pulsa Start/Stop. Cuando aparezca «Ready», puedes conducir.\n\nAl terminar, aparca en un lugar permitido dentro de la Zona Voltio y pulsa «Finalizar» en la app. Comprueba que el coche queda cerrado.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Pasos del primer viaje (reservar, 20 min, revisar daños, iniciar, Start/Stop y Ready, finalizar en zona), todo de la base.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-b24b-7532-a874-2c2e74a56ff8",
+  "run_ids": [
+   "39b1a5d2-fe8e-4c29-b5cf-8b8f612d028b"
+  ]
+ },
+ {
+  "id": "L63",
+  "motivo": "Carnet · otros",
+  "detalle": null,
+  "casos": 5,
+  "mensaje_cliente": "¿Qué carnet necesito para conducir los coches de Voltio?",
+  "respuesta_bot": "Para conducir un Voltio necesitas el permiso de conducir tipo B en vigor. Si tu permiso es de fuera de la UE, el equipo debe confirmar si es válido al revisar tu documentación. Puedes llamar al 910 488 617 (24 h) o escribir a cliente@voltio.com.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Permiso B en vigor; si es de fuera de la UE, lo confirma el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b29b-74f4-95d0-7e6252dd1235",
+  "run_ids": [
+   "5d824ff8-9e89-42f7-b949-fc53b45e8d40"
+  ]
+ },
+ {
+  "id": "L64",
+  "motivo": "Autonomía",
+  "detalle": null,
+  "casos": 4,
+  "mensaje_cliente": "¿Cuántos kilómetros puedo hacer con la batería llena?",
+  "respuesta_bot": "Con la batería al 100%, calcula aproximadamente **250 km en ciudad** o **150 km en carretera**. Es una referencia: la autonomía real varía según la velocidad, la conducción, el climatizador y otros factores.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Unos 250 km en ciudad y 150 en carretera (2,5 y 1,5 km por 1 % de la base), como referencia.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-b9c5-74c7-adf9-95ff9ad358f8",
+  "run_ids": [
+   "64b08d07-a2ea-4fb1-a7ba-44f83feb3a8f"
+  ]
+ },
+ {
+  "id": "L65",
+  "motivo": "Reclamación · otros",
+  "detalle": null,
+  "casos": 4,
+  "mensaje_cliente": "Quiero poner una reclamación por el servicio.",
+  "respuesta_bot": "Desde este chat todavía no puedo registrar la reclamación. La revisa el equipo de Atención al Cliente: llama al 910 488 617 (24 horas) o escribe a cliente@voltio.com. Incluye qué ha ocurrido y, si hay un viaje relacionado, la fecha y hora aproximadas, el vehículo y cualquier captura o foto que ayude a revisarlo.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No puede registrar la reclamación: teléfono y correo con qué incluir.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b4db-7928-a81e-d586bb69ca6b",
+  "run_ids": [
+   "ef9d2905-577e-4f00-9983-71293d1d10e7"
+  ]
+ },
+ {
+  "id": "L66",
+  "motivo": "No reconoce un cargo",
+  "detalle": null,
+  "casos": 3,
+  "mensaje_cliente": "Me aparece un cargo de Voltio en el banco que no reconozco.",
+  "respuesta_bot": "El equipo tiene que revisar el movimiento para confirmar a qué corresponde; desde aquí no puedo identificarlo. Contacta con Atención al Cliente en el **910 488 617** (24 h) o en **cliente@voltio.com**. Indica la fecha del cargo y, si está relacionado con un viaje, la fecha y hora aproximadas, el vehículo y el resumen o la factura.",
+  "clasificacion": "solo deriva",
+  "motivo_clasificacion": "No puede identificar el cargo: lo revisa el equipo.",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b52d-70f1-9df2-7a1750d063e6",
+  "run_ids": [
+   "7480f555-4cf4-40d4-8376-37260cdbb85d"
+  ]
+ },
+ {
+  "id": "L67",
+  "motivo": "Solicitud de baja",
+  "detalle": null,
+  "casos": 1,
+  "mensaje_cliente": "Quiero darme de baja de Voltio.",
+  "respuesta_bot": "¿Quieres eliminar tu cuenta de Voltio o solo dejar de recibir comunicaciones comerciales?",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Pregunta si es eliminar la cuenta o dejar de recibir comunicaciones, como manda la base; la ruta llega en el siguiente turno.",
+  "clase_estimada": "R",
+  "test_id": "01a25234-bcd5-71ce-a86e-ac98b2940357",
+  "run_ids": [
+   "918353d4-3e3b-4e15-9e0c-8f0fce1a2f06"
+  ]
+ },
+ {
+  "id": "L68",
+  "motivo": "Voltio Rent · oficinas",
+  "detalle": null,
+  "casos": 1,
+  "mensaje_cliente": "¿Dónde están las oficinas para recoger un Voltio Rent?",
+  "respuesta_bot": "Para recoger un Voltio Rent, puedes reservar en estas oficinas:\n\n- **Aeropuerto de Madrid:** Centauro, C/ Trespaderne, 17.\n- **Chamartín:** aparcamiento EMT Nuestra Señora del Recuerdo, C/ de la Hiedra, 26, planta -1.",
+  "clasificacion": "resuelve",
+  "motivo_clasificacion": "Da las dos oficinas de la base (Aeropuerto y Chamartín).",
+  "clase_estimada": "D",
+  "test_id": "01a25234-b8b6-7b40-a3f3-f3d11abb48f4",
+  "run_ids": [
+   "ea7ced2c-c97b-4bee-9fe5-f7c8596410ce"
+  ]
+ }
+]
