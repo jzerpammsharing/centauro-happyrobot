@@ -1,0 +1,94 @@
+# Workflows del caso Voltio Chat
+
+## Voltio Chat (prototipo)
+
+- **workflow_id:** `01a2518b-2ff7-743e-820a-04bc051f7094`
+- **Rama de trabajo:** `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`). No hay `production-branch` en uso.
+- **Nodos:** trigger de chat, nodo de agente de texto «Inbound Text Agent» (configuración propia por entorno: nombre del
+  agente y canal Chatbot en development; dominios registrados: el de la landing de Railway y `http://localhost:3417`)
+  y el nodo «Prompt» (`01a2518b-303f-7614-b7b2-60d011c8f1c2`), que solo tiene dos campos editables: `model` y
+  `prompt`. Sin herramientas.
+- **Entornos:** solo **development**. Nada en staging ni en producción.
+- **Cómo se habla con él:** API de chat de HappyRobot (token de chat → sesión → WebSocket), desde la landing de
+  pruebas (`servicios/landing/`) o desde el chat nativo de la app a través del puente (`servicios/puente/`).
+- **Saludo:** lo pone el cliente (landing o app): «Hola, soy el asistente de Voltio. ¿En qué te puedo ayudar?». El
+  `initial_message` del nodo era el de HappyRobot en inglés y se cambió a ese texto en la segunda ronda (D-007).
+
+### Modelo
+
+| Fecha | Modelo | Por qué |
+|---|---|---|
+| 07/12/2026 | `gpt-6-luna-max` | Modelo con el que se construyó el prototipo y se hicieron las tres rondas |
+| 07/12/2026 | (pruebas) `claude-sonnet-5-5`, `claude-haiku-5-5` | Comparación de calidad; se volvió a luna-max |
+| 08/12/2026 | (pruebas) `fast-gpt-4.1` | El de Minibús SPAIN; 42/54, tres respuestas rozan una regla dura |
+| **08/12/2026** | **`fast-gpt-5.4`** | **Elegido (D-010):** 2,8 s de mediana en un teléfono real frente a 9,2 s de luna-max; 48/54 frente a 52/54 |
+
+Detalle: `docs/pruebas/comparacion-modelos.md`. Para volver a un modelo: `suggest_model` con su id, commit y desplegar
+la punta de la rama (la herramienta solo despliega la punta).
+
+### Despliegues en development
+
+| Deployment | Commit de la rama | Contenido | Estado |
+|---|---|---|---|
+| `8f6111a` | — | Prompt v1 + `gpt-6-luna-max` | Sustituido (07/12/2026) |
+| `cb99445` | — | `fast-gpt-4.1` (con el prompt v2, se supone: el informe no lo dice) | Sustituido (08/12/2026) |
+| `34bd2a5` | `01a2520e` | Prompt v2 + `fast-gpt-5.4` (el commit que se probó) | Sustituido (08/12/2026) |
+| **`dbd0763`** | `01a254c2-033d` | **Prompt v2 (ronda 3) + `fast-gpt-5.4`** | **Activo en development desde el 08/12/2026** |
+
+Los ids de deployment y de commit son los que dan los informes (`comparacion-modelos.md`, §6 y §7); no se han vuelto a
+comprobar en HappyRobot al versionar.
+
+### Versiones del prompt
+
+| Versión | Caracteres | Cambio | Dónde | Estado |
+|---|---|---|---|---|
+| v0 | 105.780 | Primer prompt: reglas en 7 secciones + base de conocimiento en `<conocimiento>` | No se guardó entero; el texto original de «Cuándo derivas» está en `conocimiento/cuando-derivas-original-v0.md` | Sustituido el 07/12/2026 |
+| v1 | 108.443 | v0 + segunda ronda de las pruebas multiturno: lista cerrada de rutas (F1), puntos sin regla confirmada (F2), mapa (F3), derivación provisional al SAC sin casos (F4 + F5), objetos perdidos, saludo en español (F6). Commit `01a2518b-316a-7261-aad8-3f33865a54c0` | `prompts/voltio-chat/v1/prompt.md` | Desplegado en development (`8f6111a`); sustituido |
+| **v2** | 108.900 | v1 + ronda 3: P24 (la urgencia primero), P26 (no negar oficinas ni modelos), P11 (no decir que toma nota). P12 aplicada y revertida. sha256 `cf1e9bb0943d5b51…` | `prompts/voltio-chat/v2/prompt.md` (+ configuración del nodo antes de cada cambio de modelo) | **Desplegada en development** (`dbd0763`, con `fast-gpt-5.4`) |
+| v3 (en curso) | — | v2 + regla de emojis + emoji en el saludo inicial | Sin copia todavía | **Sin desplegar**; dos regresiones en revisión (R3-08 y MT25). D-014 |
+
+`datos/voltio-conocimiento-2026-12-07/prompts/v2-antes-de-emojis.md` (08/12/2026) es idéntico carácter a carácter a la
+v2 salvo la cabecera, así que no se copia aparte.
+
+## Voltio · Voz (prototipo, personaje animado)
+
+- **workflow_id:** `01a25aa7-aec0-751d-94e7-4c6e03476ca7`. Creado el 09/12/2026.
+- **Rama de trabajo:** `main`. El target de development (`01a25aa7-aecc-7541-9f94-c545e4f7767e`) despliega commits de
+  `main`. Aquí «commit» no es desplegar: `commit_branch` y después `create_deployment`.
+- **Nodos:** trigger de llamada web, agente «Inbound Voice Agent» (nombre «Vera», voz Ana HR, español, 300 s como
+  máximo, sin grabación ni ruido de fondo, herramienta de colgar) y su nodo «Prompt».
+- **Conocimiento:** `[[component:Conocimiento Voltio()]]` v1 (componente de prompt `01a254e8-8516-78f7-9729-3081e321ba63`).
+- **Mensaje inicial:** «Hola, soy Vera, de Voltio. ¿En qué te puedo ayudar?».
+- **Entornos:** solo **development**.
+- **Quién lo usa:** el chat nativo de Android con voz (rama `app-voltio/prototype-support-chat-voice`), la web de
+  demostración de Vera y, si se publica, el widget (`servicios/widget/`).
+
+| Deployment | Commit de `main` | Contenido | Estado |
+|---|---|---|---|
+| `6658675` | `01a25aa7-affc…` | Bloque de voz + prompt v2 del chat, `gpt-4.1` (`prompts/voltio-voz/v0/`) | Sustituido el 09/12/2026 |
+| **`bf3afee`** | `01a25ca1-6949…` | **Prompt de voz v1 (D-018) + `fast-gpt-5.4`** (`prompts/voltio-voz/v1/`) | **Activo en development desde el 09/12/2026** |
+
+Las 10 pruebas «VOZ …» están creadas en la rama `main`, fuera de cualquier commit.
+
+## Flujos archivados (D-017)
+
+| Flujo | workflow_id | Estado |
+|---|---|---|
+| [Archivado] Vera · Chat (Voltio, personaje animado) | `01a254e2-0210-740c-b162-154d2834edcd` | Sin despliegue desde el 09/12/2026 |
+| [Archivado] Vera · Voz (Voltio, personaje animado) | `01a254e2-2cd1-78d1-83fd-22a1e978eb30` | Sin despliegue desde el 09/12/2026 |
+
+## Servicios fuera de HappyRobot
+
+| Servicio | Código | Dónde corre | Habla con | Estado |
+|---|---|---|---|---|
+| Landing de pruebas | `servicios/landing/` | Railway, proyecto `voltio-chat-pruebas`, servicio `chat` | Entorno development del workflow | Desplegada el 07/12/2026; con contraseña; modo real |
+| Puente de la app (`support-chat-bridge`) | `servicios/puente/` | Railway, mismo proyecto, servicio `support-chat-bridge` | Backend de Voltio de desarrollo (valida el token de la app) y development del workflow | Desplegado; responde 403 a todo mientras `ALLOWED_CUSTOMER_IDS` esté vacío. Se apaga cuando el backend de Voltio publique `POST /api/v1/support-chat/token` |
+
+| Web de demostración de Vera | **Fuera de este repo**: carpeta `personaje2d/hr` en el equipo de Jose, que no es un repositorio git | Railway, mismo proyecto, servicio `vera` | Development de «Voltio Chat» y «Voltio · Voz» desde el 09/12/2026 | Publicada, sin contraseña |
+| Widget para la web (D-019) | `servicios/widget/` | Sin desplegar | — | Probado en local con HappyRobot simulado |
+
+Desde el 09/12/2026 el puente también tiene `POST /api/v1/support-chat/voice-token` (503 `voice_not_configured` si
+falta `HAPPYROBOT_VOICE_WORKFLOW_ID`). El 09/12 el `/healthz` del puente desplegado no anunciaba voz: puede que el
+despliegue sea anterior a ese código.
+
+Los dos primeros usan la misma clave de API de HappyRobot (rol Editor), guardada solo en las variables de Railway.

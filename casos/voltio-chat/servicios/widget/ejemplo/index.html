@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web de ejemplo · Voltio</title>
+  <style>
+    /* CSS agresivo a propósito: el widget no debe verse afectado */
+    * { font-family: Georgia, serif !important; color: #8a1c1c; }
+    button { all: unset; background: hotpink; padding: 30px; }
+    li, ol { list-style: square; margin: 40px; }
+    textarea { width: 10px !important; }
+    body { margin: 0; padding: 32px; background: #fafaf5; max-width: 760px; }
+    nav a { margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Inicio</a><a href="/tarifas.html">Tarifas</a></nav>
+  <h1>Voltio · carsharing eléctrico (página de ejemplo)</h1>
+  <p>Simula la web pública que hace la agencia. El chat se carga con la etiqueta de abajo, desde otro origen.</p>
+  <p><button type="button" data-voltio-chat="abrir">Abrir el chat desde un botón de la web</button></p>
+  <ol><li>Lista de la web</li><li>Con estilos propios</li></ol>
+
+  <!-- Chat de Voltio: esta es la única línea que pega la agencia -->
+  <script async src="__WIDGET__/widget.js" data-privacidad="https://www.voltio.es/privacidad"></script>
+
+  <!-- Segunda copia por error: no debe pintar dos widgets -->
+  <script async src="__WIDGET__/widget.js"></script>
+</body>
+</html>
