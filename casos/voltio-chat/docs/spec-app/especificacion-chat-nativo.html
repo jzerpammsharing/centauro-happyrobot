@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Chat de soporte nativo de Voltio con HappyRobot · Especificación técnica v1.3</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f2f3f7;--bg3:#e7eaf2;--fg:#14171f;--fg2:#4a5160;--line:#cfd5e2;
+  --brand:#003893;--brand2:#00708f;--accent:#00a5d1;
+  --ok-bg:#e3f4e8;--ok-fg:#14572b;--pend-bg:#fff1d6;--pend-fg:#7a4a00;--rec-bg:#e2ecff;--rec-fg:#163f8c;--tbc-bg:#f6e3ea;--tbc-fg:#86203f;
+  --code-bg:#f5f7fb;--mark:#ffe58a;--hi:#fff3c4;--focus:#c2410c;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05);
+}
+html[data-theme="dark"]{
+  --bg:#12151c;--bg2:#1a1f29;--bg3:#232a37;--fg:#e8ebf2;--fg2:#aab2c3;--line:#343d4e;
+  --brand:#8fb4ff;--brand2:#5fd0ee;--accent:#5fd0ee;
+  --ok-bg:#163522;--ok-fg:#9fe0b4;--pend-bg:#3b2c0c;--pend-fg:#ffd58a;--rec-bg:#18284a;--rec-fg:#b2c9ff;--tbc-bg:#3d1a26;--tbc-fg:#ffb3c8;
+  --code-bg:#0d1016;--mark:#7a6510;--hi:#3a3412;--focus:#fb923c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}
+code{background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:0 .25em}
+pre code{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.5em 1em;z-index:100}
+.skip:focus{left:8px;top:8px}
+/* Barra superior */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.55rem 1rem}
+.top .ttl{font-weight:700;font-size:1rem;margin-right:auto;min-width:12rem}
+.top .ttl small{display:block;font-weight:400;color:var(--fg2);font-size:.8rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--fg);padding:.35rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0b1220}
+.btn{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+.btn:hover{background:var(--bg3)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+html[data-theme="dark"] .btn.primary{color:#0b1220}
+.navtoggle{display:none}
+/* Disposición */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0}
+nav.side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line);padding:1rem .8rem 2rem;background:var(--bg2)}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li a{display:block;padding:.28rem .5rem;border-radius:6px;text-decoration:none;color:var(--fg);font-size:.92rem}
+nav.side li a:hover,nav.side li a.active{background:var(--bg3);color:var(--brand)}
+nav.side .sub a{padding-left:1.4rem;font-size:.85rem;color:var(--fg2)}
+.search{margin-bottom:.9rem}
+.search label{font-size:.8rem;color:var(--fg2);display:block;margin-bottom:.2rem}
+.search .row{display:flex;gap:.3rem}
+.search input{flex:1;min-width:0;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:.9rem}
+.search .count{font-size:.8rem;color:var(--fg2);min-height:1.2em;margin-top:.25rem}
+.progress{font-size:.82rem;color:var(--fg2);margin:.9rem 0 .4rem;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:.2rem 0 .5rem}
+.bar span{display:block;height:100%;background:var(--accent);width:0}
+main{padding:1.2rem clamp(1rem,3vw,2.6rem) 4rem;max-width:1100px}
+h1{font-size:1.75rem;line-height:1.25;margin:.2rem 0 .4rem;color:var(--brand)}
+h2{font-size:1.4rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:2px solid var(--line);color:var(--brand)}
+h3{font-size:1.12rem;margin:1.8rem 0 .6rem}
+h4{font-size:1rem;margin:1.2rem 0 .4rem}
+.meta{color:var(--fg2);font-size:.92rem;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.lead{font-size:1.06rem}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.42rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--bg2)}
+.tw{overflow-x:auto}
+.b{display:inline-block;font-size:.74rem;font-weight:600;padding:.08rem .45rem;border-radius:999px;white-space:nowrap;vertical-align:.08em}
+.b.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.b.pend{background:var(--pend-bg);color:var(--pend-fg)}
+.b.rec{background:var(--rec-bg);color:var(--rec-fg)}
+.b.tbc{background:var(--tbc-bg);color:var(--tbc-fg)}
+.b.and{background:var(--bg3);color:var(--fg)}
+.b.ios{background:var(--bg3);color:var(--fg)}
+.card{border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;background:var(--bg);box-shadow:var(--shadow);margin:.8rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.card h4{margin-top:0}
+.note{border-left:4px solid var(--accent);background:var(--bg2);padding:.6rem .9rem;border-radius:0 8px 8px 0;margin:.8rem 0}
+.warn{border-left-color:#d97706}
+pre.code{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+.copy{position:absolute;top:.35rem;right:.35rem;font-size:.75rem;padding:.15rem .5rem}
+pre.code.prompt{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;padding-top:2rem}
+details.build{border-color:var(--accent);background:var(--bg2);margin-top:1.4rem}
+details.build>summary{color:var(--brand)}
+details.build h4{margin:.8rem 0 .3rem}
+details{border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;margin:.6rem 0;background:var(--bg)}
+details>summary{cursor:pointer;font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.diagram{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:.6rem;margin:.8rem 0;overflow-x:auto}
+.diagram svg{min-width:640px}
+.lane-box{fill:var(--bg2);stroke:var(--brand);stroke-width:1.5}
+.lifeline{stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5}
+.arrow{stroke:var(--fg2);stroke-width:1.6;fill:none}
+.arrow.ret{stroke-dasharray:6 4}
+.seq-step text{font-size:12px}
+.seq-step.on .arrow{stroke:var(--accent);stroke-width:3}
+.seq-step.on text{font-weight:700;fill:var(--brand)}
+.seq-step.on rect.hl{fill:var(--hi)}
+.seq-step rect.hl{fill:transparent}
+.st rect{fill:var(--bg2);stroke:var(--fg2);stroke-width:1.5}
+.st text{font-size:13px;font-weight:600}
+.st.on rect{fill:var(--hi);stroke:var(--accent);stroke-width:3}
+.tr{stroke:var(--fg2);stroke-width:1.4;fill:none}
+.tl{font-size:11px;fill:var(--fg2)}
+.arch-box{fill:var(--bg2);stroke:var(--brand);stroke-width:1.5}
+.arch-sub{font-size:12px;fill:var(--fg2)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;margin-top:.6rem}
+.sim .controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;grid-column:1/-1}
+.sim .panel{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;background:var(--bg2);min-height:6rem}
+.sim .panel h4{margin:.1rem 0 .4rem;font-size:.85rem;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.explorer{display:grid;grid-template-columns:240px minmax(0,1fr);gap:.8rem}
+.explorer ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.explorer li+li{border-top:1px solid var(--line)}
+.explorer li button{width:100%;text-align:left;border:0;background:var(--bg);color:var(--fg);padding:.45rem .6rem;font:inherit;font-size:.9rem;cursor:pointer;display:flex;justify-content:space-between;gap:.4rem}
+.explorer li button[aria-selected="true"]{background:var(--brand);color:#fff}
+html[data-theme="dark"] .explorer li button[aria-selected="true"]{color:#0b1220}
+.explorer .dir{font-size:.72rem;opacity:.85}
+.explorer[hidden]{display:none}
+table.frames td{vertical-align:top}table.frames td:nth-child(2){min-width:11rem}table.frames code{overflow-wrap:anywhere}
+.fx-json{margin-top:.35rem}.fx-json>summary{font-size:.8rem;cursor:pointer}.fx-json pre.code{margin:.3rem 0 0}
+#seqList li{margin:.35rem 0}#seqList pre.code{margin:.3rem 0 .5rem;font-size:.8rem}
+.explorer .detail{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;background:var(--bg)}
+.req{border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;margin:.45rem 0;background:var(--bg)}
+.req .h{display:flex;gap:.6rem;align-items:flex-start}
+.req input[type=checkbox]{width:1.15rem;height:1.15rem;margin-top:.2rem;flex:none}
+.req label{font-weight:600}
+.req .ac{margin:.25rem 0 0 1.8rem;font-size:.92rem;color:var(--fg2)}
+.req .ac b{color:var(--fg)}
+.req.done{opacity:.72}
+.req .id{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--brand)}
+mark.hit{background:var(--mark);color:inherit;padding:0}
+mark.hit.cur{outline:2px solid var(--focus)}
+.plat-only-ios [data-platform="android"],.plat-only-android [data-platform="ios"]{display:none !important}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.small{font-size:.85rem;color:var(--fg2)}
+.toc-num{color:var(--fg2);display:inline-block;min-width:1.6em}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--fg2);font-size:.85rem}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0}
+  .top .ttl{min-width:0;flex-basis:100%}
+  nav.side{position:fixed;top:0;left:0;bottom:0;width:min(85vw,320px);height:100vh;z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
+  nav.side.open{transform:none}
+  .navtoggle{display:inline-block}
+  .sim{grid-template-columns:1fr}
+  .explorer{grid-template-columns:1fr}
+  h1{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.side{transition:none}}
+@media print{
+  .top,nav.side,.copy,.sim .controls,.search,.no-print,.skip{display:none !important}
+  .layout{display:block}
+  main{max-width:none;padding:0}
+  body{font-size:11pt;background:#fff;color:#000}
+  .plat-only-ios [data-platform="android"],.plat-only-android [data-platform="ios"]{display:block !important}
+  .print-only{display:block !important}
+  pre.code{white-space:pre-wrap;word-break:break-word}
+  h2{break-before:page}
+  .card,.req,table,pre,.diagram{break-inside:avoid}
+  a{color:#000}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top" role="banner">
+  <button class="btn navtoggle" type="button" id="navToggle" aria-controls="indice" aria-expanded="false">Índice</button>
+  <div class="ttl">Chat de soporte nativo de Voltio con HappyRobot<small>Especificación técnica · v1.3 · 08/12/2026</small></div>
+  <div class="seg" role="group" aria-label="Plataforma que se muestra">
+    <button type="button" data-plat="both" aria-pressed="true">Ambas</button>
+    <button type="button" data-plat="ios" aria-pressed="false">iOS</button>
+    <button type="button" data-plat="android" aria-pressed="false">Android</button>
+  </div>
+  <button class="btn" type="button" id="themeToggle" aria-pressed="false">Tema oscuro</button>
+  <button class="btn" type="button" id="printBtn">Imprimir</button>
+</header>
+
+<div class="layout">
+<nav class="side" id="indice" aria-label="Índice del documento">
+  <div class="search" role="search">
+    <label for="q">Buscar en la página</label>
+    <div class="row">
+      <input id="q" type="search" autocomplete="off" placeholder="p. ej. token-expired">
+      <button class="btn" type="button" id="qNext" aria-label="Siguiente coincidencia">↓</button>
+    </div>
+    <div class="count" id="qCount" aria-live="polite"></div>
+  </div>
+  <ol>
+    <li><a href="#s1"><span class="toc-num">1</span>Resumen</a></li>
+    <li><a href="#s2"><span class="toc-num">2</span>Arquitectura</a></li>
+    <li class="sub"><a href="#s2-seq">Secuencia y simulador</a></li>
+    <li><a href="#s3"><span class="toc-num">3</span>Contratos</a></li>
+    <li class="sub"><a href="#s3-token">Endpoint de token</a></li>
+    <li class="sub"><a href="#s3-backend">Endpoint en el backend de Voltio</a></li>
+    <li class="sub"><a href="#s3-ws">WebSocket</a></li>
+    <li class="sub"><a href="#s3-explorer">Explorador de tramas</a></li>
+    <li><a href="#s4"><span class="toc-num">4</span>Máquina de estados</a></li>
+    <li><a href="#s5"><span class="toc-num">5</span>Requisitos</a></li>
+    <li class="sub"><a href="#s5-rf">Funcionales (RF)</a></li>
+    <li class="sub"><a href="#s5-rnf">No funcionales (RNF)</a></li>
+    <li><a href="#s6"><span class="toc-num">6</span>Interfaz</a></li>
+    <li><a href="#s7"><span class="toc-num">7</span>Guía por plataforma</a></li>
+    <li class="sub" data-platform="android"><a href="#s7-android">Android</a></li>
+    <li class="sub" data-platform="ios"><a href="#s7-ios">iOS</a></li>
+    <li><a href="#s8"><span class="toc-num">8</span>Casos límite y errores</a></li>
+    <li><a href="#s9"><span class="toc-num">9</span>Plan de pruebas</a></li>
+    <li><a href="#s10"><span class="toc-num">10</span>Qué está abierto</a></li>
+    <li><a href="#s11"><span class="toc-num">11</span>Para empezar con Claude</a></li>
+    <li><a href="#anexo"><span class="toc-num">A</span>Fuentes y constantes</a></li>
+  </ol>
+  <div class="progress" aria-live="polite">
+    <div>Requisitos marcados: <strong id="pReq">0/0</strong></div>
+    <div class="bar"><span id="pReqBar"></span></div>
+    <div>Pruebas marcadas: <strong id="pTest">0/0</strong></div>
+    <div class="bar"><span id="pTestBar"></span></div>
+    <div id="storageNote" class="small"></div>
+    <div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.4rem">
+      <button class="btn" type="button" id="exportBtn">Exportar estado</button>
+      <button class="btn" type="button" id="resetBtn">Desmarcar todo</button>
+    </div>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+
+<h1>Chat de soporte nativo de Voltio conectado a HappyRobot</h1>
+<div class="meta">
+  <span><strong>Versión:</strong> 1.3</span>
+  <span><strong>Fecha:</strong> 08/12/2026</span>
+  <span><strong>Para:</strong> equipos de iOS y Android de Voltio (y backend, para el endpoint de token)</span>
+  <span><strong>Contacto:</strong> Jose Zerpa</span>
+  <span><strong>Workflow:</strong> «Voltio Chat (prototipo)» <code>01a2518b-2ff7-743e-820a-04bc051f7094</code></span>
+</div>
+<p class="small"><strong>Cambios:</strong> v1.3 (08/12/2026): la tabla de tramas (§3.4), los 19 pasos de la secuencia (§2) y las pruebas T-01…T-32 (§9) están en el HTML como texto fijo; el explorador, el simulador y las casillas los leen de ahí. Se resuelven, con el código del puente y del prototipo como árbitro, las contradicciones de la prueba de plan (H-14 a H-24): los dos 404, el formato de <code>expires_at</code>, desde qué estados actúan <code>message-error</code> y <code>session-closed</code>, «Finalizar chat» con error no fatal, los dos «Reintentar», el campo frente a «Enviar» antes de <code>connected</code>, la renovación con el socket cerrado, la rotación en Android y la redacción de los prompts de iOS. A2 y A8 quedan como decisiones pendientes en §10, junto con las demás abiertas. v1.2 (08/12/2026): el prototipo de Android está en la rama <code>app-voltio/prototype-support-chat-happyrobot</code>, sin tests ni URL del puente; el prompt de Android parte de esa rama. v1.1 (08/12/2026): prompt maestro por plataforma en §11 y un «Prompt para construir esta parte» en las secciones 2, 3, 4, 5, 6, 8 y 9. v1.0 (08/12/2026): primera versión.</p>
+<p class="legend">
+  <strong>Leyenda:</strong>
+  <span class="b ok">Comprobado en el prototipo</span>
+  <span class="b pend">Decisión pendiente</span>
+  <span class="b rec">Recomendación</span>
+  <span class="b tbc">Por confirmar</span>
+</p>
+<p class="small">«Comprobado» significa que está en el código del prototipo o medido en el teléfono. «Por confirmar» es algo que el código no demuestra: no lo deis por hecho. El selector de arriba filtra las partes que solo son de iOS o de Android. Las casillas se guardan en este navegador.</p>
+
+<!-- ============================ 1 ============================ -->
+<section id="s1" aria-labelledby="h-s1">
+<h2 id="h-s1">1. Resumen</h2>
+<p class="lead">Hay que sustituir el chat de Salesforce (Enhanced Chat / Agentforce) de la app de Voltio por una pantalla <strong>nativa y propia</strong> que habla con un agente de texto de HappyRobot. La app pide un token de chat a un servidor de Voltio y con él conversa por WebSocket directamente con HappyRobot. Es el mismo patrón que usa Sixt en su chat CARA: pantalla propia y backend propio (Sixt usa streaming por SSE en vez de WebSocket).</p>
+
+<div class="grid4">
+  <div class="card"><h4>Qué se construye</h4>
+    <ul>
+      <li>Pantalla de chat nativa en iOS y Android.</li>
+      <li>Transporte WebSocket con HappyRobot.</li>
+      <li>Endpoint <code>POST /api/v1/support-chat/token</code> en el backend de Voltio.</li>
+    </ul></div>
+  <div class="card"><h4>Qué existe ya</h4>
+    <ul>
+      <li><span class="b ok">Comprobado</span> Prototipo Android (módulo <code>feature-support-chat</code>, Compose), probado en un Galaxy A34 contra <em>development</em>.</li>
+      <li><span class="b ok">Comprobado</span> Puente Node en Railway con el contrato del endpoint.</li>
+      <li><span class="b ok">Comprobado</span> Workflow desplegado solo en <em>development</em>, modelo <code>fast-gpt-5.4</code>.</li>
+    </ul></div>
+  <div class="card"><h4>Qué falta</h4>
+    <ul>
+      <li>iOS entero.</li>
+      <li>Endpoint de token en el backend (hoy lo hace el puente).</li>
+      <li>Producción, traspaso a persona, analítica, cierre al salir de la cuenta.</li>
+      <li>Revisar y commitear los tests de Android.</li>
+    </ul></div>
+  <div class="card"><h4>Qué decide cada equipo</h4>
+    <ul>
+      <li><strong>iOS:</strong> arquitectura y librerías dentro de su proyecto (aquí solo se recomiendan equivalentes).</li>
+      <li><strong>Android:</strong> si el prototipo se conserva como base y qué huecos se corrigen (§7).</li>
+      <li><strong>Backend:</strong> cómo implementa el endpoint con el contrato de §3.</li>
+      <li><strong>Voltio y Jose:</strong> producto, textos legales y producción (§10).</li>
+    </ul></div>
+</div>
+
+<h3>Cifras medidas</h3>
+<div class="tw"><table>
+<thead><tr><th>Medida</th><th>Valor</th><th>Cómo y dónde</th></tr></thead>
+<tbody>
+<tr><td>Respuesta completa (envío → <code>response-end</code>) con <code>fast-gpt-5.4</code></td><td>Mediana 2,8 s · p90 3,5 s · máximo 4,4 s</td><td><span class="b ok">Comprobado</span> Galaxy A34, 3 sesiones × 8 preguntas, <em>development</em></td></tr>
+<tr><td>Acuse del mensaje (<code>message-ack</code>)</td><td>≈ 0,1 s</td><td><span class="b ok">Comprobado</span> en el teléfono (dato de la prueba; no hay fichero con la serie)</td></tr>
+<tr><td>Conexión del socket hasta <code>connected</code></td><td>≈ 1 s</td><td><span class="b ok">Comprobado</span> en el teléfono (mismo caso)</td></tr>
+<tr><td>Vida del token de chat</td><td>900 s (15 min)</td><td><span class="b ok">Comprobado</span> <code>TOKEN_TTL</code> del puente (60–3600)</td></tr>
+<tr><td>Aviso «tarda más de lo normal»</td><td>15 s sin primer trozo</td><td><span class="b ok">Comprobado</span> en el código Android</td></tr>
+<tr><td>Streaming</td><td>Hoy no: un único <code>response-chunk</code> con el texto entero justo antes de <code>response-end</code></td><td><span class="b ok">Comprobado</span> en <em>development</em>. La app debe acumular trozos igualmente.</td></tr>
+</tbody></table></div>
+<p>Comparación: con el modelo anterior (<code>gpt-6-luna-max</code>) la mediana era 9,2 s y el p90 22,5 s. Por eso se cambió a <code>fast-gpt-5.4</code>, que pasa 48 de 54 pruebas de contenido frente a 52.</p>
+
+<div class="note warn"><strong>Estado:</strong> solo <em>development</em>; nada en producción. Escenario <strong>no probado</strong>: respuesta lenta o que agota el tiempo de espera. Los tests de Android existen pero <strong>no están commiteados ni revisados</strong> por el equipo. El traspaso a una persona <strong>no está implementado</strong>.</div>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section id="s2" aria-labelledby="h-s2">
+<h2 id="h-s2">2. Arquitectura</h2>
+<p>Tres piezas. La app nunca ve la clave de HappyRobot y HappyRobot nunca ve el token de sesión de Voltio.</p>
+<div class="diagram" role="img" aria-labelledby="archTitle archDesc">
+<svg viewBox="0 0 900 360" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+  <g style="color:var(--fg2)">
+  <rect class="arch-box" x="20" y="40" width="230" height="210" rx="10"/>
+  <text x="135" y="68" text-anchor="middle" font-weight="700" font-size="15">App Voltio</text>
+  <text x="135" y="90" text-anchor="middle" class="arch-sub">iOS (por hacer) · Android (prototipo)</text>
+  <text x="40" y="122" font-size="13">· Pantalla de chat</text>
+  <text x="40" y="144" font-size="13">· Estado y reducer</text>
+  <text x="40" y="166" font-size="13">· Cliente HTTP del token</text>
+  <text x="40" y="188" font-size="13">· Transporte WebSocket</text>
+  <text x="40" y="218" class="arch-sub">token de chat solo en memoria</text>
+
+  <rect class="arch-box" x="335" y="40" width="230" height="210" rx="10"/>
+  <text x="450" y="68" text-anchor="middle" font-weight="700" font-size="15">Backend de Voltio</text>
+  <text x="450" y="90" text-anchor="middle" class="arch-sub">hoy: puente Node en Railway</text>
+  <text x="355" y="122" font-size="13">· Valida la sesión de la app</text>
+  <text x="355" y="144" font-size="13">· Comprueba permiso y cupo</text>
+  <text x="355" y="166" font-size="13">· Guarda la clave de HappyRobot</text>
+  <text x="355" y="188" font-size="13">· Emite token y crea sesión</text>
+  <text x="355" y="218" class="arch-sub">POST /api/v1/support-chat/token</text>
+
+  <rect class="arch-box" x="650" y="40" width="230" height="210" rx="10"/>
+  <text x="765" y="68" text-anchor="middle" font-weight="700" font-size="15">HappyRobot (EU)</text>
+  <text x="765" y="90" text-anchor="middle" class="arch-sub">workflow «Voltio Chat (prototipo)»</text>
+  <text x="670" y="122" font-size="13">· POST /chat/tokens</text>
+  <text x="670" y="144" font-size="13">· POST /chat/sessions</text>
+  <text x="670" y="166" font-size="13">· WSS /chat/sessions/{id}/ws</text>
+  <text x="670" y="188" font-size="13">· Agente de texto</text>
+  <text x="670" y="218" class="arch-sub">env: development (hoy)</text>
+
+  <line x1="250" y1="120" x2="333" y2="120" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="292" y="112" text-anchor="middle" font-size="11">① HTTPS</text>
+  <line x1="333" y1="150" x2="252" y2="150" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+  <text x="292" y="168" text-anchor="middle" font-size="11">token, ws_url</text>
+
+  <line x1="565" y1="130" x2="648" y2="130" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="607" y="122" text-anchor="middle" font-size="11">② clave API</text>
+
+  <path d="M135,250 V310 H765 V252" stroke="currentColor" stroke-width="1.8" fill="none" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="450" y="302" text-anchor="middle" font-size="12">③ WebSocket con <tspan font-weight="700">?token=</tspan> (sin cabeceras de Voltio)</text>
+  <text x="450" y="340" text-anchor="middle" class="arch-sub">El backend valida al cliente con su token de la app («Authorization: token …»); la identidad va firmada dentro del token de chat.</text>
+  </g>
+</svg>
+<p id="archTitle" class="small"><strong>Diagrama de arquitectura.</strong></p>
+<p id="archDesc" class="small">① La app pide un token al backend de Voltio con su cabecera de sesión. ② El backend, con la clave de HappyRobot, crea el token de chat y la sesión. ③ La app abre el WebSocket con HappyRobot usando ese token y conversa directamente.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Pieza</th><th>Hoy (prototipo)</th><th>Producción</th></tr></thead>
+<tbody>
+<tr><td>Servidor de tokens</td><td><span class="b ok">Comprobado</span> Puente Node ≥ 20 sin dependencias en Railway. URL: <code>&lt;URL_DEL_PUENTE&gt;</code> (la facilita Jose). Valida contra <code>POST /api/reload</code> del backend de desarrollo. Solo la variante <em>development</em> lo usa.</td><td><span class="b pend">Decisión pendiente</span> Endpoint del backend de Voltio con el mismo contrato (§3.2). El puente se apaga.</td></tr>
+<tr><td>Entorno del workflow</td><td><em>development</em></td><td><span class="b rec">Recomendación</span> El servidor fija <code>env</code>: <em>development</em> → development, <em>internal</em> → staging, <em>production</em> → production.</td></tr>
+<tr><td>Quién ve el chat</td><td>Android: entrada de menú «Voltio Chat (prueba)» con sesión iniciada y flag <code>FEATURE_FLAG_SUPPORT_CHAT_NATIVE_ENABLED</code>; el puente solo acepta clientes de <code>ALLOWED_CUSTOMER_IDS</code>.</td><td><span class="b pend">Decisión pendiente</span> Campo de cuenta <code>support_chat_provider: salesforce | happyrobot</code> + flag remoto.</td></tr>
+</tbody></table></div>
+
+<h3 id="s2-seq">Secuencia de una conversación completa</h3>
+<p>Pulsa «Paso siguiente» para recorrerla. Se resaltan el paso, la trama que viaja y el estado de la máquina (§4).</p>
+
+<div class="diagram" role="img" aria-label="Diagrama de secuencia: pedir token, abrir socket, enviar, acuse, respuesta, renovación de token y cierre. La lista de pasos está debajo del diagrama.">
+<svg viewBox="0 0 760 850" id="seqSvg" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+  <g style="color:var(--fg2)">
+  <rect class="lane-box" x="20" y="14" width="180" height="38" rx="8"/><text x="110" y="38" text-anchor="middle" font-weight="700" font-size="14">App</text>
+  <rect class="lane-box" x="290" y="14" width="180" height="38" rx="8"/><text x="380" y="38" text-anchor="middle" font-weight="700" font-size="14">Backend / puente</text>
+  <rect class="lane-box" x="560" y="14" width="180" height="38" rx="8"/><text x="650" y="38" text-anchor="middle" font-weight="700" font-size="14">HappyRobot</text>
+  <line class="lifeline" x1="110" y1="52" x2="110" y2="840"/>
+  <line class="lifeline" x1="380" y1="52" x2="380" y2="840"/>
+  <line class="lifeline" x1="650" y1="52" x2="650" y2="840"/>
+  </g>
+  <g style="color:var(--fg2)">
+  <g class="seq-step" data-step="0"><rect class="hl" x="4" y="72" width="752" height="30"/><line class="arrow" x1="110" y1="90" x2="378" y2="90" stroke="currentColor" marker-end="url(#sa)"/><text x="245" y="83" text-anchor="middle">1 · POST /api/v1/support-chat/token {origin_screen}</text></g>
+  <g class="seq-step" data-step="1"><rect class="hl" x="4" y="112" width="752" height="30"/><path class="arrow" d="M380,124 h40 v14 h-38" stroke="currentColor" marker-end="url(#sa)"/><text x="428" y="122">2 · valida sesión de la app, permiso y cupo</text></g>
+  <g class="seq-step" data-step="2"><rect class="hl" x="4" y="152" width="752" height="30"/><line class="arrow" x1="380" y1="170" x2="648" y2="170" stroke="currentColor" marker-end="url(#sa)"/><text x="515" y="163" text-anchor="middle">3 · POST /chat/tokens (clave, workflow, env, ttl, data)</text></g>
+  <g class="seq-step" data-step="3"><rect class="hl" x="4" y="192" width="752" height="30"/><line class="arrow ret" x1="650" y1="210" x2="382" y2="210" stroke="currentColor" marker-end="url(#sa)"/><text x="515" y="203" text-anchor="middle">4 · 200 {token, expires_at}</text></g>
+  <g class="seq-step" data-step="4"><rect class="hl" x="4" y="232" width="752" height="30"/><line class="arrow" x1="380" y1="250" x2="648" y2="250" stroke="currentColor" marker-end="url(#sa)"/><text x="515" y="243" text-anchor="middle">5 · POST /chat/sessions (Bearer token de chat)</text></g>
+  <g class="seq-step" data-step="5"><rect class="hl" x="4" y="272" width="752" height="30"/><line class="arrow ret" x1="650" y1="290" x2="382" y2="290" stroke="currentColor" marker-end="url(#sa)"/><text x="515" y="283" text-anchor="middle">6 · 200 {session_id}</text></g>
+  <g class="seq-step" data-step="6"><rect class="hl" x="4" y="312" width="752" height="30"/><line class="arrow ret" x1="380" y1="330" x2="112" y2="330" stroke="currentColor" marker-end="url(#sa)"/><text x="245" y="323" text-anchor="middle">7 · 200 {token, expires_at, session_id, ws_url}</text></g>
+  <g class="seq-step" data-step="7"><rect class="hl" x="4" y="352" width="752" height="30"/><line class="arrow" x1="110" y1="370" x2="648" y2="370" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="363" text-anchor="middle">8 · abre WSS ws_url?token=…</text></g>
+  <g class="seq-step" data-step="8"><rect class="hl" x="4" y="392" width="752" height="30"/><line class="arrow ret" x1="650" y1="410" x2="112" y2="410" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="403" text-anchor="middle">9 · connected (≈ 1 s)</text></g>
+  <g class="seq-step" data-step="9"><rect class="hl" x="4" y="432" width="752" height="30"/><line class="arrow" x1="110" y1="450" x2="648" y2="450" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="443" text-anchor="middle">10 · message {id, content}</text></g>
+  <g class="seq-step" data-step="10"><rect class="hl" x="4" y="472" width="752" height="30"/><line class="arrow ret" x1="650" y1="490" x2="112" y2="490" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="483" text-anchor="middle">11 · message-ack (≈ 0,1 s)</text></g>
+  <g class="seq-step" data-step="11"><rect class="hl" x="4" y="512" width="752" height="30"/><line class="arrow ret" x1="650" y1="530" x2="112" y2="530" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="523" text-anchor="middle">12 · response-start</text></g>
+  <g class="seq-step" data-step="12"><rect class="hl" x="4" y="552" width="752" height="30"/><line class="arrow ret" x1="650" y1="570" x2="112" y2="570" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="563" text-anchor="middle">13 · response-chunk {content} (hoy, uno solo)</text></g>
+  <g class="seq-step" data-step="13"><rect class="hl" x="4" y="592" width="752" height="30"/><line class="arrow ret" x1="650" y1="610" x2="112" y2="610" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="603" text-anchor="middle">14 · response-end (≈ 2,8 s tras el envío)</text></g>
+  <g class="seq-step" data-step="14"><rect class="hl" x="4" y="632" width="752" height="30"/><line class="arrow" x1="110" y1="650" x2="378" y2="650" stroke="currentColor" marker-end="url(#sa)"/><text x="245" y="643" text-anchor="middle">15 · POST token {session_id} (expires_at − 60 s)</text></g>
+  <g class="seq-step" data-step="15"><rect class="hl" x="4" y="672" width="752" height="30"/><line class="arrow ret" x1="380" y1="690" x2="112" y2="690" stroke="currentColor" marker-end="url(#sa)"/><text x="245" y="683" text-anchor="middle">16 · 200 token nuevo, misma sesión</text></g>
+  <g class="seq-step" data-step="16"><rect class="hl" x="4" y="712" width="752" height="30"/><line class="arrow" x1="110" y1="730" x2="648" y2="730" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="723" text-anchor="middle">17 · token-refresh {token}</text></g>
+  <g class="seq-step" data-step="17"><rect class="hl" x="4" y="752" width="752" height="30"/><line class="arrow ret" x1="650" y1="770" x2="112" y2="770" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="763" text-anchor="middle">18 · token-refresh-ack</text></g>
+  <g class="seq-step" data-step="18"><rect class="hl" x="4" y="792" width="752" height="30"/><line class="arrow ret" x1="650" y1="810" x2="112" y2="810" stroke="currentColor" marker-end="url(#sa)"/><text x="380" y="803" text-anchor="middle">19 · session-closed (o la app cierra con código 1000)</text></g>
+  </g>
+</svg>
+</div>
+
+<div class="sim no-print" id="sim">
+  <div class="controls no-print">
+    <button class="btn" type="button" id="simPrev">◀ Paso anterior</button>
+    <button class="btn primary" type="button" id="simNext">Paso siguiente ▶</button>
+    <button class="btn" type="button" id="simReset">Reiniciar</button>
+    <span class="small" id="simPos" aria-live="polite">Paso 0 de 19</span>
+  </div>
+  <div class="panel" aria-live="polite"><h4>Qué pasa</h4><div id="simText">Pulsa «Paso siguiente».</div></div>
+  <div class="panel"><h4>Trama o petición</h4><pre class="code" id="simFrame" style="margin:0;min-height:3rem">—</pre></div>
+  <div class="panel"><h4>Estado de la conexión</h4><div id="simState"><code>Idle</code></div></div>
+  <div class="panel"><h4>Qué ve el cliente</h4><div id="simUi">Nada todavía.</div></div>
+</div>
+<details class="print-only-open">
+  <summary>Los 19 pasos en texto, con su trama (equivale al diagrama y al simulador)</summary>
+  <ol id="seqList">
+<li data-st="Connecting"><span class="sq-txt">La pantalla se abre. La app pide un token al backend (hoy, al puente) con su cabecera de sesión y la pantalla de origen.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>POST /api/v1/support-chat/token
+Authorization: token &lt;TOKEN_DE_LA_APP&gt;
+
+{ "origin_screen": "menu" }</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">El servidor valida la sesión de la app (el puente lo hace con /api/reload del backend de desarrollo), mira la lista de permitidos y el cupo de 10 sesiones por hora.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>(interno del servidor)</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">Con la clave de HappyRobot (solo en el servidor) pide un token de chat para el workflow, con la identidad mínima firmada dentro.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>POST /api/v2/chat/tokens
+Authorization: Bearer &lt;CLAVE_HR&gt;
+
+{
+  "workflow_id": "01a2518b-2ff7-743e-820a-04bc051f7094",
+  "env": "development",
+  "ttl_seconds": 900,
+  "data": { "account_id": "…", "salesforce_id": "…",
+            "first_name": "…", "lang": "es", "origin_screen": "menu" }
+}</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">HappyRobot devuelve el token de chat y su caducidad.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>{ "token": "&lt;TOKEN_DE_CHAT&gt;", "expires_at": "2026-12-08T10:15:00.000Z" }</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">Como no es una renovación, el servidor crea la sesión con el token de chat.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>POST /api/v2/chat/sessions
+Authorization: Bearer &lt;TOKEN_DE_CHAT&gt;</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">HappyRobot devuelve el identificador de sesión. Toda la conversación irá a esa sesión (un run).</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>{ "session_id": "3f2b8c1e-…" }</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">El servidor responde a la app con los cuatro campos. La app guarda el token solo en memoria.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>{
+  "token": "&lt;TOKEN_DE_CHAT&gt;",
+  "expires_at": "2026-12-08T10:15:00.000Z",
+  "session_id": "3f2b8c1e-…",
+  "ws_url": "wss://…/chat/sessions/3f2b8c1e-…/ws"
+}</code></pre></li>
+<li data-st="Connecting"><span class="sq-txt">La app abre el WebSocket añadiendo ?token= a ws_url, sin cabeceras de Voltio. Aún no envía nada.</span> <span class="small">Estado: <code>Connecting</code>. Qué ve el cliente: <span class="sq-ui">«Conectando con Voltio Chat…»</span></span><pre class="code sq-fr"><code>GET wss://platform.eu.happyrobot.ai/api/v2/chat/sessions/3f2b8c1e-…/ws?token=&lt;TOKEN_DE_CHAT&gt;</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">Llega connected (≈ 1 s). Ya se puede enviar.</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Saludo, aviso de IA, respuestas rápidas y campo activo.</span></span><pre class="code sq-fr"><code>{ "type": "connected" }</code></pre></li>
+<li data-st="AwaitingReply"><span class="sq-txt">El cliente escribe y envía. La app genera un UUID para el mensaje.</span> <span class="small">Estado: <code>AwaitingReply</code>. Qué ve el cliente: <span class="sq-ui">Burbuja «Enviando…» y «escribiendo». Desaparecen las respuestas rápidas.</span></span><pre class="code sq-fr"><code>{
+  "type": "message",
+  "id": "9b7f6c2e-…",
+  "content": "No puedo abrir el coche"
+}</code></pre></li>
+<li data-st="AwaitingReply"><span class="sq-txt">Acuse en ≈ 0,1 s.</span> <span class="small">Estado: <code>AwaitingReply</code>. Qué ve el cliente: <span class="sq-ui">Desaparece «Enviando…». Sigue «escribiendo».</span></span><pre class="code sq-fr"><code>{ "type": "message-ack", "message_id": "9b7f6c2e-…" }</code></pre></li>
+<li data-st="AwaitingReply"><span class="sq-txt">El agente empieza a responder.</span> <span class="small">Estado: <code>AwaitingReply</code>. Qué ve el cliente: <span class="sq-ui">«Escribiendo». Si pasan 15 s sin texto: «Está tardando un poco más de lo normal…».</span></span><pre class="code sq-fr"><code>{ "type": "response-start" }</code></pre></li>
+<li data-st="Streaming"><span class="sq-txt">Llega el texto. Hoy, un único trozo con la respuesta entera.</span> <span class="small">Estado: <code>Streaming</code>. Qué ve el cliente: <span class="sq-ui">Aparece la burbuja del asistente con el texto.</span></span><pre class="code sq-fr"><code>{ "type": "response-chunk", "content": "Para abrir el coche…" }</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">Fin de la respuesta (mediana 2,8 s desde el envío).</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Burbuja cerrada; se puede escribir otra vez.</span></span><pre class="code sq-fr"><code>{ "type": "response-end" }</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">60 s antes de expires_at la app pide token nuevo para la misma sesión (cupo de renovaciones: 120 por hora). El servidor pide otro token a HappyRobot, sin crear sesión.</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Nada visible.</span></span><pre class="code sq-fr"><code>POST /api/v1/support-chat/token
+
+{ "origin_screen": "menu", "session_id": "3f2b8c1e-…" }</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">Token nuevo para la misma sesión.</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Nada visible.</span></span><pre class="code sq-fr"><code>{ "token": "&lt;TOKEN_NUEVO&gt;", "expires_at": "…", "session_id": "3f2b8c1e-…", "ws_url": "…" }</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">La app manda el token nuevo por el socket abierto. No hay que reconectar.</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Nada visible.</span></span><pre class="code sq-fr"><code>{ "type": "token-refresh", "token": "&lt;TOKEN_NUEVO&gt;" }</code></pre></li>
+<li data-st="Ready"><span class="sq-txt">HappyRobot confirma. La conversación sigue.</span> <span class="small">Estado: <code>Ready</code>. Qué ve el cliente: <span class="sq-ui">Nada visible.</span></span><pre class="code sq-fr"><code>{ "type": "token-refresh-ack" }</code></pre></li>
+<li data-st="Closed"><span class="sq-txt">Fin: HappyRobot cierra por inactividad con session-closed, o el cliente pulsa «Finalizar chat» (confirmación) y la app cierra el socket con 1000.</span> <span class="small">Estado: <code>Closed</code>. Qué ve el cliente: <span class="sq-ui">Pie «Chat finalizado · hora» y botón «Nueva conversación».</span></span><pre class="code sq-fr"><code>{ "type": "session-closed" }</code></pre></li>
+</ol>
+</details>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s2-ios"><code>Lee la §2 (Arquitectura) de especificacion-chat-nativo.html y explora este proyecto iOS antes de escribir nada.
+Qué construir: el diseño (todavía sin código) de cómo encaja el chat: tipos y responsabilidades para el cliente del token, el transporte WebSocket, el estado y la pantalla, y cómo se inyecta la configuración por entorno.
+Cubre la base de RF-02, RNF-05, RNF-06 y RNF-11.
+Entradas: §2, §3 y la arquitectura real del proyecto (deducela tú; no impongas otra).
+No inventes: la URL base del token va en configuración (desarrollo: &lt;URL_DEL_PUENTE&gt;, la da Jose); la clave de HappyRobot nunca entra en la app; el socket no lleva cabeceras de Voltio.
+Hecho cuando: me das la lista de tipos y ficheros con su responsabilidad, cómo garantizas un socket por pantalla y dónde vive el token (solo memoria), y yo lo apruebo.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s2-android"><code>Lee la §2 de especificacion-chat-nativo.html, el CLAUDE.md del repo y docs/specs/feature-support-chat.md.
+Qué construir: revisa la arquitectura de feature-support-chat (commonMain/androidMain, Koin, token por Retrofit + NetworkCallExecutor, WebSocket con OkHttp como excepción documentada) y propón los cambios necesarios.
+Cubre la base de RF-02, RNF-05, RNF-06 y RNF-11.
+Entradas: §2, §3 y el código del módulo y de app-voltio.
+No inventes: nada de Android en commonMain; un único SupportChatApiRoutes y un único RetrofitSupportChatApi; URL base por variante (development: &lt;URL_DEL_PUENTE&gt;); el cliente del socket sin logging ni cabeceras de Voltio.
+Hecho cuando: me entregas la lista de cambios por capa sin tocar código, y tras aplicarlos compilan ./gradlew :feature-support-chat:assembleDebug y ./gradlew :app-voltio:assembleDevelopmentDebug.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section id="s3" aria-labelledby="h-s3">
+<h2 id="h-s3">3. Contratos</h2>
+<p>Todo sale del código del puente (<code>server.js</code>), del transporte Android y de la especificación de Android (<code>docs/specs/feature-support-chat.md</code>). Lo que el código no demuestra va marcado como <span class="b tbc">Por confirmar</span>.</p>
+
+<h3 id="s3-token">3.1 Endpoint de token (lo que llama la app)</h3>
+<div class="tw"><table>
+<tbody>
+<tr><th style="width:24%">Método y ruta</th><td><code>POST {base}/api/v1/support-chat/token</code>. <code>{base}</code> por variante: <em>development</em> → <code>&lt;URL_DEL_PUENTE&gt;</code>; <em>internal</em> y <em>production</em> → el backend de Voltio cuando exista el endpoint.</td></tr>
+<tr><th>Cabeceras</th><td><code>Authorization: token &lt;token de sesión de la app&gt;</code> (obligatoria), <code>Content-Type: application/json</code>. Además <code>lang</code>, <code>version</code> y <code>build</code>, como en el resto de llamadas de la app: el puente los reenvía al backend al validar.</td></tr>
+<tr><th>Cuerpo</th><td>JSON, máximo 4.096 bytes. Ambos campos opcionales y anulables:
+<ul>
+<li><code>origin_screen</code>: <code>home</code> | <code>voltio_rent</code> | <code>menu</code> | <code>other</code>. Pantalla desde la que se abre. Llega al workflow.</li>
+<li><code>session_id</code>: UUID. <strong>Solo al renovar</strong>: pide token nuevo para esa sesión sin crear otra.</li>
+</ul></td></tr>
+<tr><th>Respuesta 200</th><td><code>{ token, expires_at, session_id, ws_url }</code>, los cuatro obligatorios y no nulos. Cabeceras <code>Cache-Control: no-store</code> y <code>X-Content-Type-Options: nosniff</code>.</td></tr>
+<tr><th>Errores</th><td>Siempre con cuerpo <code>{ "error": "&lt;código&gt;" }</code>. Tabla abajo.</td></tr>
+</tbody></table></div>
+
+<div class="grid2">
+<div>
+<h4>Petición: sesión nueva</h4>
+<pre class="code"><code>POST /api/v1/support-chat/token
+Authorization: token &lt;TOKEN_DE_LA_APP&gt;
+Content-Type: application/json
+lang: es
+version: Android v1.18.5
+build: 11805
+
+{ "origin_screen": "menu" }</code></pre>
+</div>
+<div>
+<h4>Petición: renovación</h4>
+<pre class="code"><code>POST /api/v1/support-chat/token
+Authorization: token &lt;TOKEN_DE_LA_APP&gt;
+Content-Type: application/json
+
+{
+  "origin_screen": "menu",
+  "session_id": "3f2b8c1e-6a0d-4c7e-9b1a-2d5e7f9a0c41"
+}</code></pre>
+</div>
+</div>
+<h4>Respuesta 200</h4>
+<pre class="code"><code>{
+  "token": "&lt;TOKEN_DE_CHAT&gt;",
+  "expires_at": "2026-12-08T10:15:00.000Z",
+  "session_id": "3f2b8c1e-6a0d-4c7e-9b1a-2d5e7f9a0c41",
+  "ws_url": "wss://platform.eu.happyrobot.ai/api/v2/chat/sessions/3f2b8c1e-6a0d-4c7e-9b1a-2d5e7f9a0c41/ws"
+}</code></pre>
+<ul>
+<li><code>ws_url</code> <strong>no lleva el token</strong>: la app añade <code>?token=</code>. La app no construye la URL por su cuenta.</li>
+<li><code>expires_at</code> es ISO-8601 en UTC. La app lo acepta <strong>con y sin fracción de segundo</strong> (<code>2026-12-08T10:15:00.000Z</code> y <code>2026-12-08T10:15:00Z</code>): el puente devuelve tal cual lo que da HappyRobot (en su modo simulado lo genera con milisegundos, <code>server.js:283</code>), y el formato exacto del real está <span class="b tbc">Por confirmar</span>. Android lo lee con <code>Instant.parse</code>, que admite los dos; si no lo puede leer, sigue sin renovación proactiva (<code>SupportChatTokenMapper.kt:8-15</code>).</li>
+<li>En una renovación, <code>session_id</code> es el mismo que se envió.</li>
+</ul>
+
+<h4>Errores</h4>
+<div class="tw"><table>
+<thead><tr><th>HTTP</th><th><code>error</code></th><th>Cuándo (puente)</th><th>Qué hace la app</th></tr></thead>
+<tbody>
+<tr><td>400</td><td><code>invalid_json</code>, <code>invalid_origin_screen</code>, <code>invalid_session_id</code></td><td>Cuerpo no es JSON, pantalla fuera de la lista o <code>session_id</code> que no es UUID.</td><td>Es un fallo de la app. Android lo trata como <code>TOKEN_UNAVAILABLE</code> (error genérico con «Reintentar»).</td></tr>
+<tr><td>401</td><td><code>unauthorized</code></td><td>Sin cabecera, token de la app no válido o cuenta que no está <code>logged</code>.</td><td><code>TOKEN_UNAVAILABLE</code>. <strong>No</strong> cerrar la sesión de la app por este 401: Android usa un cliente HTTP sin el interceptor de 401 a propósito.</td></tr>
+<tr><td>403</td><td><code>not_allowed</code></td><td>Cliente fuera de <code>ALLOWED_CUSTOMER_IDS</code> (en producción: fuera del piloto).</td><td><code>NOT_ALLOWED</code>: «El chat no está disponible para tu cuenta.» Sin «Reintentar»; con «Llamar» y «Consultar web». Para la reconexión.</td></tr>
+<tr><td>404</td><td><code>session_not_found</code></td><td>Solo en una renovación (petición con <code>session_id</code>): la sesión no es de ese cliente o el puente ya no la recuerda (se reinició).</td><td><code>SESSION_NOT_FOUND</code>: se descarta la sesión y el siguiente intento abre una nueva.</td></tr>
+<tr><td>404</td><td><code>not_found</code></td><td>Ruta o método distintos.</td><td>Fallo de configuración (URL base). En la práctica solo al abrir: se trata como <code>TOKEN_UNAVAILABLE</code>.</td></tr>
+<tr><td>413</td><td><code>body_too_large</code></td><td>Cuerpo de más de 4.096 bytes.</td><td>No debería pasar.</td></tr>
+<tr><td>429</td><td><code>rate_limited</code></td><td>Más de 10 sesiones nuevas por cliente y hora, o más de 120 renovaciones por cliente y hora (cupos separados).</td><td><code>TOKEN_UNAVAILABLE</code>. No reintentar en bucle.</td></tr>
+<tr><td>502</td><td><code>upstream_unavailable</code></td><td>El backend de Voltio responde con error o no se descifra su respuesta, o HappyRobot responde con error.</td><td><code>TOKEN_UNAVAILABLE</code> con «Reintentar».</td></tr>
+<tr><td>500</td><td>texto del error</td><td><span class="b tbc">Ojo</span> Si la llamada al backend (10 s) o a HappyRobot (20 s) agota el tiempo o falla la red, el puente responde 500 con el mensaje de la excepción, no 502.</td><td><code>TOKEN_UNAVAILABLE</code>.</td></tr>
+<tr><td>—</td><td>—</td><td>Sin red en el teléfono.</td><td><code>CONNECTION_FAILED</code>.</td></tr>
+</tbody></table></div>
+<p><strong>Los dos 404 se distinguen por el contexto</strong> <span class="b ok">Comprobado</span> en el puente: <code>session_not_found</code> solo sale en una renovación, con <code>session_id</code> (<code>server.js:338-341</code>), y <code>not_found</code> solo con otra ruta o método (<code>:378</code>). Por tanto, un 404 <strong>al abrir</strong> (sin <code>session_id</code>) es un fallo de configuración de la URL base y se trata como <code>TOKEN_UNAVAILABLE</code> («No hemos podido abrir el chat en este momento.», con «Reintentar»); un 404 <strong>al renovar</strong> es <code>SESSION_NOT_FOUND</code>. Si se puede leer el cuerpo, <code>error</code> lo confirma.</p>
+<p class="small">Mapeo Android: <code>DefaultSupportChatSessionsRepository.kt:29-42</code> (403 → <code>NOT_ALLOWED</code>, 404 → <code>SESSION_NOT_FOUND</code>, otro HTTP → <code>TOKEN_UNAVAILABLE</code>, red → <code>CONNECTION_FAILED</code>). Mapea solo por código HTTP: el cuerpo <code>{error}</code> no lo lee (§7.1). Un 404 al abrir acaba en <code>Failed(SESSION_NOT_FOUND)</code>, que muestra el mismo texto y el mismo «Reintentar» que <code>TOKEN_UNAVAILABLE</code> (<code>SupportChatBanners.kt:194-202</code>), así que el resultado visible coincide.</p>
+
+<h4>Qué hace hoy el puente, paso a paso <span class="b ok">Comprobado</span></h4>
+<ol>
+<li>Lee <code>Authorization: token …</code>. Si falta, 401 (<code>server.js:316-317</code>).</li>
+<li>Valida el cuerpo: <code>origin_screen</code> en la lista, <code>session_id</code> con forma de UUID (<code>:319-327</code>).</li>
+<li>Valida el token llamando a <code>POST {VOLTIO_API_BASE}/api/reload</code> del backend de desarrollo, reenviando <code>lang</code>, <code>version</code> y <code>build</code>. Ese endpoint va cifrado (clave pública RSA en la cabecera <code>key</code>; respuesta AES-128-CBC). Si la cuenta no está <code>logged</code> o no hay <code>customer_id</code>, 401 (<code>:200-251</code>).</li>
+<li>Se queda solo con <code>customer_id</code>, <code>salesforce_id</code> y el nombre de pila (primera palabra de <code>user_full_name</code>). Descarta el resto.</li>
+<li><strong>Lista de permitidos:</strong> si <code>customer_id</code> no está en <code>ALLOWED_CUSTOMER_IDS</code>, 403. Vacía = nadie entra (<code>:334-337</code>). Para probar en iOS, Jose tiene que añadir los clientes de prueba.</li>
+<li>En una renovación, comprueba que esa sesión la creó el puente para ese mismo cliente; si no, 404. El registro vive en memoria y se pierde al reiniciar (<code>:338-341</code>).</li>
+<li><strong>Límite de peticiones:</strong> ventana deslizante de una hora por cliente: 10 sesiones nuevas y 120 renovaciones. Solo cuentan las emisiones con éxito (<code>:27-30, 128-142, 342-354</code>).</li>
+<li>Pide el token a HappyRobot con <code>data = { account_id, salesforce_id, first_name, lang, origin_screen }</code> (<code>:279-301</code>) y, si no es renovación, crea la sesión (<code>:303-306</code>).</li>
+<li>Responde con <code>ws_url</code> construida desde la base del clúster EU (<code>:308-311</code>).</li>
+<li>No guarda nada en disco y no registra tokens ni datos del perfil: solo <code>customer_id</code> y el resultado.</li>
+</ol>
+
+<h3 id="s3-backend">3.2 Endpoint definitivo en el backend de Voltio</h3>
+<p><span class="b pend">Decisión pendiente</span> Lo construye el backend. El contrato hacia la app es <strong>idéntico</strong> al de §3.1, así que la app solo cambia la URL base por variante. Requisitos para el backend:</p>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Qué debe hacer</th><th>Marca</th></tr></thead>
+<tbody>
+<tr><td>Autenticación</td><td>Valida <code>Authorization: token …</code> internamente (sin llamar a <code>/api/reload</code> como hace el puente).</td><td><span class="b ok">Contrato</span></td></tr>
+<tr><td>Quién puede</td><td>Sustituye <code>ALLOWED_CUSTOMER_IDS</code> por un campo de cuenta <code>support_chat_provider: salesforce | happyrobot</code> (nulo → <code>salesforce</code>). Fuera del piloto: 403 <code>not_allowed</code>.</td><td><span class="b pend">Pendiente</span></td></tr>
+<tr><td>Límites</td><td>Dos cupos por cliente y hora: sesiones nuevas (10) y renovaciones de una sesión propia (120). 429 <code>rate_limited</code>.</td><td><span class="b rec">Recomendación</span> (copiar el puente)</td></tr>
+<tr><td>Propiedad de la sesión</td><td>Guarda <code>session_id → customer_id</code> en almacenamiento persistente con caducidad (el puente lo tiene en memoria). Renovar una sesión ajena: 404 <code>session_not_found</code>.</td><td><span class="b rec">Recomendación</span></td></tr>
+<tr><td>Llamada a HappyRobot</td><td><code>POST https://platform.eu.happyrobot.ai/api/v2/chat/tokens</code> con <code>Authorization: Bearer &lt;clave&gt;</code> y cuerpo <code>{ workflow_id, env, ttl_seconds, data }</code> → <code>{ token, expires_at }</code>. Si no hay <code>session_id</code>: <code>POST /chat/sessions</code> con <code>Bearer &lt;token de chat&gt;</code> → <code>{ session_id }</code>.</td><td><span class="b ok">Comprobado</span> en el puente</td></tr>
+<tr><td>Clave de HappyRobot</td><td>Rol <strong>Editor</strong> (con Viewer, <code>/chat/tokens</code> responde 404). En el gestor de secretos, nunca en logs ni en la app.</td><td><span class="b ok">Comprobado</span> · <span class="b tbc">Por confirmar</span> si hay un rol menor</td></tr>
+<tr><td><code>env</code> y TTL</td><td><code>env</code> según el entorno del backend. TTL de 900 s (rango que admite HappyRobot: 60 s a 24 h; el puente lo limita a 60–3600).</td><td><span class="b rec">Recomendación</span></td></tr>
+<tr><td><code>data</code></td><td>Mínimo: <code>account_id</code>, <code>salesforce_id</code>, <code>first_name</code>, <code>lang</code>, <code>origin_screen</code>. Nada de email, teléfono ni DNI. La especificación de Android añade <code>chipi_id</code>, que el puente no envía.</td><td><span class="b tbc">Por confirmar</span> <code>chipi_id</code></td></tr>
+<tr><td>Respuesta</td><td><code>{ token, expires_at, session_id, ws_url }</code>, <code>Cache-Control: no-store</code>; errores <code>{ error }</code> con los códigos de §3.1. Usar 502 también para los tiempos agotados hacia HappyRobot (el puente da 500).</td><td><span class="b ok">Contrato</span></td></tr>
+<tr><td>Registro</td><td>Solo <code>customer_id</code>, si es renovación y el resultado. Nunca tokens. No reenviar el token de Voltio a HappyRobot.</td><td><span class="b ok">Comprobado</span> en el puente</td></tr>
+<tr><td>Cerrar sesión</td><td>Quizá un endpoint para cerrar la sesión en HappyRobot (<code>POST /chat/sessions/{id}/close</code>) al pulsar «Finalizar chat» (D3).</td><td><span class="b pend">Pendiente</span></td></tr>
+</tbody></table></div>
+<p class="small">Límites de HappyRobot según su documentación (recogidos en <code>integracion-app.md</code> §2): 300 peticiones/min por organización en la API pública y 300/min por token en las rutas de chat; 429 al pasarse.</p>
+
+<h3 id="s3-ws">3.3 WebSocket con HappyRobot</h3>
+<div class="tw"><table><tbody>
+<tr><th style="width:24%">URL</th><td><code>{ws_url}?token={token}</code>, p. ej. <code>wss://platform.eu.happyrobot.ai/api/v2/chat/sessions/{session_id}/ws?token=…</code>. El token va en la <em>query</em>: la URL completa no se puede registrar en logs.</td></tr>
+<tr><th>Cabeceras</th><td>Ninguna de Voltio. Ni <code>Authorization: token</code> ni las de la app. Android usa un <code>OkHttpClient</code> propio, sin logging (<code>FeatureSupportChatAndroidModule.kt:61-66</code>).</td></tr>
+<tr><th>Handshake</th><td>Al abrirse el socket, <strong>esperar la trama <code>connected</code></strong> antes de enviar nada: lo que se manda antes se pierde sin error. Android da un margen de 8 s; si no llega, da el socket por listo igualmente (<code>OkHttpSupportChatTransport.kt:109-117</code>), lo que incumple RF-03 en ese caso. Qué hacer si no llega es una <span class="b pend">Decisión pendiente</span> (A2, §10).</td></tr>
+<tr><th>Mantener vivo</th><td>HappyRobot manda <code>heartbeat</code> cada ~15 s. Android además manda ping cada 20 s (<code>pingInterval</code>).</td></tr>
+<tr><th>Cierre por la app</th><td>Código 1000. Android no cierra la sesión en HappyRobot al cerrar el socket (D3).</td></tr>
+<tr><th>Formato</th><td>Texto JSON, un objeto por trama, con campo <code>type</code>. Campos desconocidos y tipos desconocidos: se ignoran.</td></tr>
+<tr><th>Un mensaje a la vez</th><td>Android solo deja enviar en estado <code>Ready</code>: no se manda el siguiente hasta que termina la respuesta.</td></tr>
+</tbody></table></div>
+
+<div class="note"><strong>Comportamiento observado en <em>development</em> (08/12/2026)</strong> <span class="b ok">Comprobado</span>
+<ul>
+<li>HappyRobot <strong>no envía <code>token-refresh-required</code></strong>. Unos 60 s después de <code>expires_at</code> corta el socket sin aviso. Por eso la app renueva por su cuenta 60 s antes de <code>expires_at</code> y manda <code>token-refresh</code> por el socket abierto; HappyRobot responde <code>token-refresh-ack</code> y la conversación sigue.</li>
+<li>HappyRobot cierra la sesión con <code>session-closed</code> tras la inactividad configurada en el agente de texto (mínimo 1 minuto), aunque el token siga vigente. <span class="b tbc">Por confirmar</span> el valor configurado hoy.</li>
+<li>Hoy no hay streaming real: un único <code>response-chunk</code> con todo el texto, justo antes de <code>response-end</code>.</li>
+</ul></div>
+
+<h3 id="s3-explorer">3.4 Explorador del protocolo</h3>
+<p>Pulsa una trama para ver su JSON, cuándo llega y qué debe hacer la app. Los JSON son de ejemplo, con los campos que lee el código. <span class="small">(Con flechas arriba y abajo se cambia de trama.)</span></p>
+<div class="explorer no-print" hidden>
+  <ul role="tablist" aria-label="Tramas del WebSocket" id="frameList" aria-orientation="vertical"></ul>
+  <div class="detail" role="tabpanel" id="frameDetail" aria-live="polite" tabindex="0"></div>
+</div>
+
+<h4>Todas las tramas en una tabla</h4>
+<p class="small">Las 14 tramas, con un JSON de ejemplo en cada una. El explorador de arriba lee esta misma tabla.</p>
+<div class="tw"><table id="frameTable" class="frames">
+<thead><tr><th>Sentido</th><th><code>type</code></th><th>Campos</th><th>Cuándo</th><th>Qué hace la app</th></tr></thead>
+<tbody>
+<tr data-frame data-dir="out" data-mark="ok"><td>app → HappyRobot</td><td><code class="fx-type">message</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "message",
+  "id": "9b7f6c2e-1d4a-4f3b-8e21-5a6c7d8e9f01",
+  "content": "No puedo abrir el coche"
+}</code></pre></details></td><td class="fx-fields">type, id (UUID nuevo por mensaje; el mismo al reintentar), content (texto recortado, 1–1.000)</td><td class="fx-when">El cliente envía un texto o pulsa una respuesta rápida. Solo en Ready (después de connected).</td><td><span class="fx-act">Pintar la burbuja «Enviando…», mostrar «escribiendo» y arrancar los temporizadores de 15 y 45 s. Si el socket no acepta la trama, marcar el mensaje en error con «Reintentar».</span><p class="fx-note small">Nota: HappyRobot admite también artifacts (adjuntos), fuera de v1.</p><p class="small">Fuente: <code class="fx-src">SupportChatTransportFrameMapper.kt:19-23</code></p></td></tr>
+<tr data-frame data-dir="out" data-mark="ok"><td>app → HappyRobot</td><td><code class="fx-type">token-refresh</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "token-refresh",
+  "token": "&lt;TOKEN_DE_CHAT_NUEVO&gt;"
+}</code></pre></details></td><td class="fx-fields">type, token</td><td class="fx-when">Tras pedir token nuevo con session_id: 60 s antes de expires_at (mínimo 5 s) o al recibir token-refresh-required.</td><td><span class="fx-act">Enviar por el socket abierto y esperar token-refresh-ack. Si el socket ya no está abierto, no se envía: la caída ya ha puesto en marcha la reconexión (§4), que pide su propio token.</span><p class="small">Fuente: <code class="fx-src">SupportChatTransportFrameMapper.kt:25-28; SupportChatViewModel.kt:169-178, 225-233</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">connected</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "connected"
+}</code></pre></details></td><td class="fx-fields">type. Otros campos: por confirmar.</td><td class="fx-when">Justo después de abrir el socket (≈ 1 s en el teléfono).</td><td><span class="fx-act">Pasar a Ready y habilitar «Enviar». Lo que se envíe antes se pierde sin error. Android: si no llega en 8 s con el socket abierto, da el socket por listo; qué hacer en ese caso es una decisión pendiente (A2, §10).</span><p class="small">Fuente: <code class="fx-src">OkHttpSupportChatTransport.kt:99-129</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="tbc"><td>HappyRobot → app</td><td><code class="fx-type">message-ack</code> <span class="b tbc">Por confirmar</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "message-ack",
+  "message_id": "9b7f6c2e-1d4a-4f3b-8e21-5a6c7d8e9f01"
+}</code></pre></details></td><td class="fx-fields">type y el id del mensaje. Android acepta message_id o id; el nombre exacto del campo: por confirmar.</td><td class="fx-when">≈ 0,1 s después de cada message.</td><td><span class="fx-act">Pasar ese mensaje a enviado. Sin id: el último mensaje del cliente que se estaba enviando.</span><p class="small">Fuente: <code class="fx-src">SupportChatTransportFrameMapper.kt:8; SupportChatReducer.kt:104, 179-185</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">response-start</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "response-start"
+}</code></pre></details></td><td class="fx-fields">type</td><td class="fx-when">El agente empieza a generar la respuesta.</td><td><span class="fx-act">Mostrar «escribiendo» (ya suele estar desde el envío).</span><p class="small">Fuente: <code class="fx-src">SupportChatReducer.kt:106</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">response-chunk</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "response-chunk",
+  "content": "Para abrir el coche, acércate a menos de 2 metros…"
+}</code></pre></details></td><td class="fx-fields">type, content (trozo de texto; si falta, vacío)</td><td class="fx-when">Hoy llega uno solo, con el texto entero, justo antes de response-end. Con streaming real llegarían varios.</td><td><span class="fx-act">Añadir el trozo a la burbuja del asistente en curso (crearla si no existe). Quitar «escribiendo» y el aviso lento. Marcar como enviados los mensajes pendientes.</span><p class="fx-note small">Nota: Acumular siempre: así no hay que cambiar nada el día que HappyRobot active el streaming.</p><p class="small">Fuente: <code class="fx-src">SupportChatReducer.kt:108-122</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="tbc"><td>HappyRobot → app</td><td><code class="fx-type">response-end</code> <span class="b tbc">Por confirmar</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "response-end"
+}
+
+// o con el texto final
+{
+  "type": "response-end",
+  "content": "Texto completo de la respuesta"
+}</code></pre></details></td><td class="fx-fields">type, content opcional</td><td class="fx-when">Fin de la respuesta (≈ 2,8 s tras el envío, mediana medida).</td><td><span class="fx-act">Si content no está vacío, sustituye al texto acumulado. Cerrar la burbuja y volver a Ready. Si no hay texto, no añadir burbuja.</span><p class="fx-note small">Nota: Por confirmar si hoy trae content.</p><p class="small">Fuente: <code class="fx-src">SupportChatTransportFrameMapper.kt:11; SupportChatReducer.kt:124-141</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="tbc"><td>HappyRobot → app</td><td><code class="fx-type">message-error</code> <span class="b tbc">Por confirmar</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "message-error",
+  "message_id": "9b7f6c2e-1d4a-4f3b-8e21-5a6c7d8e9f01",
+  "error": "…"
+}</code></pre></details></td><td class="fx-fields">type, id del mensaje (message_id o id), error (texto; la web de pruebas lo lee, Android no)</td><td class="fx-when">HappyRobot no ha podido procesar el mensaje.</td><td><span class="fx-act">Mensaje en error con «Reintentar», banner «No se ha podido enviar el mensaje.», volver a Ready conservando el texto parcial.</span><p class="fx-note small">Nota: No se ha visto en las pruebas.</p><p class="small">Fuente: <code class="fx-src">SupportChatReducer.kt:143-150; landing app.js:202-207</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">token-refresh-required</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "token-refresh-required"
+}</code></pre></details></td><td class="fx-fields">type</td><td class="fx-when">Según la documentación, cuando el token va a caducar. En development NO se ha visto.</td><td><span class="fx-act">Pedir token con session_id y enviar token-refresh. Si falla, no hacer nada más.</span><p class="fx-note small">Nota: Por eso la app renueva sola 60 s antes de expires_at.</p><p class="small">Fuente: <code class="fx-src">SupportChatViewModel.kt:152, 169-178</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">token-refresh-ack</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "token-refresh-ack"
+}</code></pre></details></td><td class="fx-fields">type</td><td class="fx-when">Respuesta a token-refresh.</td><td><span class="fx-act">Nada visible.</span><p class="small">Fuente: <code class="fx-src">SupportChatEvent.kt:18 (Ignored)</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">token-expired</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "token-expired"
+}</code></pre></details></td><td class="fx-fields">type</td><td class="fx-when">El token caducó sin renovarse.</td><td><span class="fx-act">Cerrar el socket, renovar el token de la misma sesión y reabrir, como tras una caída («Reconectando…»).</span><p class="fx-note small">Nota: Observado: a veces HappyRobot solo corta el socket ~60 s después de caducar, sin esta trama.</p><p class="small">Fuente: <code class="fx-src">SupportChatViewModel.kt:155-159</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">heartbeat</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "heartbeat"
+}</code></pre></details></td><td class="fx-fields">type</td><td class="fx-when">Cada ~15 s.</td><td><span class="fx-act">Nada visible.</span><p class="small">Fuente: <code class="fx-src">SupportChatEvent.kt:18 (Ignored)</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">session-closed</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "session-closed"
+}</code></pre></details></td><td class="fx-fields">type. Si trae motivo: por confirmar.</td><td class="fx-when">Tras la inactividad configurada en el agente (mínimo 1 minuto) o cuando el servidor cierra la sesión.</td><td><span class="fx-act">Pasar a Closed: pie «Chat finalizado · hora» y «Nueva conversación». Cancelar temporizadores y olvidar la sesión.</span><p class="small">Fuente: <code class="fx-src">SupportChatReducer.kt:154; SupportChatViewModel.kt:160-163</code></p></td></tr>
+<tr data-frame data-dir="in" data-mark="ok"><td>HappyRobot → app</td><td><code class="fx-type">(desconocida)</code> <span class="b ok">Comprobado</span><details class="fx-json"><summary>Ejemplo</summary><pre class="code"><code>{
+  "type": "algo-nuevo",
+  "x": 1
+}</code></pre></details></td><td class="fx-fields">Cualquiera</td><td class="fx-when">Tipos que HappyRobot añada en el futuro, o texto que no es JSON.</td><td><span class="fx-act">Ignorar sin cambiar el estado.</span><p class="small">Fuente: <code class="fx-src">SupportChatTransportFrameMapper.kt:16; OkHttpSupportChatTransport.kt:121-122</code></p></td></tr>
+</tbody></table></div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s3-ios"><code>Lee la §3 (Contratos) de especificacion-chat-nativo.html.
+Qué construir: los tipos Codable de la petición y la respuesta del token; el mapeo de cada código HTTP de la tabla de §3.1 a un error de dominio; el tipo Codable de la trama del WebSocket con todos los campos opcionales y los tipos de §3.4; el cliente del endpoint usando el cliente HTTP de la app (cabecera Authorization: token y lang/version/build).
+Cubre RF-02, RF-20, RNF-10.
+No inventes campos. Lo marcado «Por confirmar» (campo de id del acuse, content en response-end, formato de expires_at) se lee de forma tolerante y queda aislado en un solo sitio con un comentario. Un 401 de este endpoint no cierra la sesión del usuario.
+Hecho cuando: hay tests con los JSON de ejemplo de §3 (incluidas una trama de tipo desconocido y un texto que no es JSON) y pasan; y una petición real a &lt;URL_DEL_PUENTE&gt; con una cuenta permitida devuelve los cuatro campos.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s3-android"><code>Lee la §3 de especificacion-chat-nativo.html y compara con SupportChatTokenRequest, SupportChatTokenResponse, SupportChatTransportFrame, sus mappers y DefaultSupportChatSessionsRepository.
+Qué construir: ajusta lo que no cumpla el contrato (códigos de error de §3.1, tramas de §3.4, lectura tolerante).
+Cubre RF-02, RF-20, RNF-10.
+No inventes campos. Lo «Por confirmar» queda aislado y comentado. El cliente del token sigue sin UnauthorizedInterceptor (un 401 no cierra la sesión de la app). Respeta las reglas de nullabilidad y routing del CLAUDE.md.
+Tests: dime qué tests de mapeo faltan, pero no los crees ni modifiques sin que te lo confirme en ese turno.
+Hecho cuando: compila :feature-support-chat:assembleDebug y una petición real contra &lt;URL_DEL_PUENTE&gt; con una cuenta permitida devuelve los cuatro campos.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section id="s4" aria-labelledby="h-s4">
+<h2 id="h-s4">4. Máquina de estados</h2>
+<p>Un único estado de conexión, y encima de él la conversación (mensajes, burbuja en curso, «escribiendo», aviso lento, error). En Android es un reducer puro (<code>SupportChatReducer.kt</code>) más el ViewModel, que lleva los temporizadores y la reconexión. <span class="b rec">Recomendación</span> iOS: misma separación, para poder probar el reducer sin red.</p>
+
+<div class="diagram" role="img" aria-label="Diagrama de estados. Las transiciones están en la tabla de debajo.">
+<svg viewBox="0 0 800 410" id="stSvg" aria-hidden="true" focusable="false">
+  <defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g style="color:var(--fg2)">
+  <g class="st" id="st-Idle"><rect x="20" y="40" width="130" height="40" rx="8"/><text x="85" y="65" text-anchor="middle">Idle</text></g>
+  <g class="st" id="st-Connecting"><rect x="200" y="40" width="130" height="40" rx="8"/><text x="265" y="65" text-anchor="middle">Connecting</text></g>
+  <g class="st" id="st-Ready"><rect x="400" y="40" width="130" height="40" rx="8"/><text x="465" y="65" text-anchor="middle">Ready</text></g>
+  <g class="st" id="st-AwaitingReply"><rect x="600" y="40" width="140" height="40" rx="8"/><text x="670" y="65" text-anchor="middle">AwaitingReply</text></g>
+  <g class="st" id="st-Streaming"><rect x="600" y="170" width="140" height="40" rx="8"/><text x="670" y="195" text-anchor="middle">Streaming</text></g>
+  <g class="st" id="st-Reconnecting"><rect x="400" y="170" width="140" height="40" rx="8"/><text x="470" y="195" text-anchor="middle">Reconnecting(n)</text></g>
+  <g class="st" id="st-Failed"><rect x="200" y="300" width="130" height="40" rx="8"/><text x="265" y="325" text-anchor="middle">Failed(error)</text></g>
+  <g class="st" id="st-Closed"><rect x="600" y="300" width="140" height="40" rx="8"/><text x="670" y="325" text-anchor="middle">Closed</text></g>
+
+  <line class="tr" x1="150" y1="60" x2="198" y2="60" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="174" y="34" text-anchor="middle">start()</text>
+  <line class="tr" x1="330" y1="60" x2="398" y2="60" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="364" y="52" text-anchor="middle">connected</text>
+  <line class="tr" x1="530" y1="52" x2="598" y2="52" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="564" y="44" text-anchor="middle">enviar</text>
+  <line class="tr" x1="600" y1="70" x2="532" y2="70" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="566" y="92" text-anchor="middle">error / 45 s</text>
+  <line class="tr" x1="690" y1="80" x2="690" y2="168" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="696" y="128">response-chunk</text>
+  <line class="tr" x1="610" y1="170" x2="512" y2="82" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="596" y="118" text-anchor="end">response-end</text>
+  <line class="tr" x1="440" y1="80" x2="440" y2="168" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="434" y="122" text-anchor="end">socket cae /</text><text class="tl" x="434" y="136" text-anchor="end">token-expired</text>
+  <line class="tr" x1="480" y1="170" x2="480" y2="82" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="486" y="150">connected</text>
+  <line class="tr" x1="250" y1="80" x2="250" y2="298" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="244" y="190" text-anchor="end">token rechazado</text>
+  <line class="tr" x1="290" y1="298" x2="290" y2="82" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="296" y="190">Reintentar</text>
+  <line class="tr" x1="410" y1="210" x2="322" y2="298" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="352" y="240" text-anchor="end">4 intentos / 403</text>
+  <line class="tr" x1="332" y1="312" x2="430" y2="212" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="392" y="276">primer plano</text><text class="tl" x="392" y="289">(1 intento)</text>
+  <line class="tr" x1="670" y1="210" x2="670" y2="298" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="676" y="250">session-closed /</text><text class="tl" x="676" y="263">Finalizar chat</text>
+  <path class="tr" d="M670,340 V388 H175 V72 H198" stroke="currentColor" marker-end="url(#ta)"/><text class="tl" x="430" y="382" text-anchor="middle">Nueva conversación (desde Closed)</text>
+  </g>
+</svg>
+</div>
+<p class="small">«session-closed / Finalizar chat» lleva a <code>Closed</code> desde cualquier estado activo, no solo desde <code>Streaming</code>. Los 45 s sin respuesta vuelven a <code>Ready</code> desde <code>AwaitingReply</code> o <code>Streaming</code>. «message-error» lleva a <code>Ready</code> desde un estado con el socket abierto: normalmente <code>AwaitingReply</code> o <code>Streaming</code>, y también <code>Ready</code> si llega tarde, tras el tiempo agotado. El reducer de Android no comprueba el estado de partida en estas tramas (<code>SupportChatReducer.kt:143-154</code>); no hace falta, porque fuera de un estado activo no hay socket que las traiga. «Nueva conversación» solo está en el pie de chat finalizado.</p>
+
+<h3>Tabla de transiciones <span class="b ok">Comprobado</span> en el código Android</h3>
+<div class="tw"><table>
+<thead><tr><th>Desde</th><th>Evento</th><th>Hacia</th><th>Efecto</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td><code>Idle</code></td><td>La pantalla se muestra (<code>start(origen)</code>)</td><td><code>Connecting</code></td><td>Pide token + sesión y abre el socket. Solo la primera vez.</td><td>ViewModel <code>:55-59, 123-132</code></td></tr>
+<tr><td><code>Connecting</code></td><td><code>connected</code>. El prototipo también pasa a los 8 s con el socket abierto aunque no llegue (A2, <span class="b pend">Decisión pendiente</span>).</td><td><code>Ready</code></td><td>Se habilitan «Enviar» y las respuestas rápidas.</td><td>Reducer <code>:95-102</code>; transporte <code>:99-117</code></td></tr>
+<tr><td><code>Connecting</code></td><td>Token rechazado o sin red</td><td><code>Failed(error)</code></td><td>Sin conversación: pantalla de error completa con «Reintentar», «Llamar», «Consultar web» (sin «Reintentar» si es 403).</td><td>ViewModel <code>:129</code></td></tr>
+<tr><td><code>Ready</code></td><td>Enviar (texto o respuesta rápida)</td><td><code>AwaitingReply</code></td><td>Burbuja del cliente «Enviando…», campo vacío, «escribiendo», temporizadores de 15 y 45 s.</td><td>Reducer <code>:34-47</code>; ViewModel <code>:134-146</code></td></tr>
+<tr><td><code>Ready</code></td><td>El socket no acepta la trama</td><td><code>Ready</code></td><td>Mensaje en error «No se ha enviado» con «Reintentar».</td><td>Reducer <code>:49-54</code></td></tr>
+<tr><td><code>AwaitingReply</code></td><td><code>message-ack</code></td><td>igual</td><td>Mensaje a «enviado» (por <code>message_id</code>/<code>id</code>, o el último que se estaba enviando).</td><td>Reducer <code>:104, 179-185</code></td></tr>
+<tr><td><code>AwaitingReply</code></td><td><code>response-start</code></td><td>igual</td><td>«Escribiendo».</td><td>Reducer <code>:106</code></td></tr>
+<tr><td><code>AwaitingReply</code></td><td>15 s sin primer trozo</td><td>igual</td><td>Aviso «Está tardando un poco más de lo normal…».</td><td>Reducer <code>:64-68</code>; ViewModel <code>:235-243</code></td></tr>
+<tr><td><code>AwaitingReply</code> / <code>Streaming</code></td><td>45 s sin <code>response-chunk</code>, <code>response-end</code> ni <code>message-error</code></td><td><code>Ready</code></td><td>Error <code>TIMEOUT</code> «La respuesta está tardando demasiado.» Se conserva el texto parcial. Si la respuesta llega después, se pinta igual.</td><td>Reducer <code>:70-75</code></td></tr>
+<tr><td><code>AwaitingReply</code> / <code>Streaming</code></td><td><code>response-chunk</code></td><td><code>Streaming</code></td><td>Se crea o amplía la burbuja en curso; los mensajes pendientes pasan a «enviado»; quita «escribiendo» y el aviso lento.</td><td>Reducer <code>:108-122</code></td></tr>
+<tr><td><code>AwaitingReply</code> / <code>Streaming</code></td><td><code>response-end</code></td><td><code>Ready</code></td><td>Si trae <code>content</code> no vacío, sustituye al texto acumulado. Se cierra la burbuja; si el texto es vacío no se añade nada.</td><td>Reducer <code>:124-141</code></td></tr>
+<tr><td>Socket abierto (<code>Ready</code>, <code>AwaitingReply</code>, <code>Streaming</code>)</td><td><code>message-error</code></td><td><code>Ready</code></td><td>Mensaje en error, banner «No se ha podido enviar el mensaje.», se conserva el parcial.</td><td>Reducer <code>:143-150</code></td></tr>
+<tr><td>Activo (<code>Connecting</code>, <code>Ready</code>, <code>AwaitingReply</code>, <code>Streaming</code>, <code>Reconnecting</code>)</td><td>El socket cae sin <code>session-closed</code></td><td><code>Reconnecting(1…4)</code></td><td>Espera 1, 2, 4, 8 s. En cada intento renueva el token de la misma sesión y reabre el socket (sesión nueva si ya no hay). Se conserva el parcial.</td><td>ViewModel <code>:180-221</code></td></tr>
+<tr><td><code>Reconnecting</code></td><td><code>connected</code></td><td><code>Ready</code></td><td>Sigue la conversación.</td><td>Reducer <code>:95-102</code></td></tr>
+<tr><td><code>Reconnecting</code></td><td>4 intentos fallidos</td><td><code>Failed(CONNECTION_FAILED)</code></td><td>Banner con «Reintentar», «Llamar», «Consultar web». Nunca en bucle.</td><td>ViewModel <code>:189-195</code></td></tr>
+<tr><td><code>Reconnecting</code></td><td>403 al renovar</td><td><code>Failed(NOT_ALLOWED)</code></td><td>Para los intentos.</td><td>ViewModel <code>:214-217</code></td></tr>
+<tr><td><code>Reconnecting</code></td><td>404 al renovar</td><td>igual</td><td>Se olvida la sesión; el siguiente intento abre una nueva.</td><td>ViewModel <code>:213</code></td></tr>
+<tr><td>Activo</td><td><code>token-expired</code></td><td><code>Reconnecting</code></td><td>Cierra el socket y reconecta como tras una caída.</td><td>ViewModel <code>:155-159</code></td></tr>
+<tr><td>Activo</td><td>Temporizador <code>expires_at − 60 s</code> (mínimo 5 s) o <code>token-refresh-required</code></td><td>igual</td><td>Pide token con <code>session_id</code> y manda <code>token-refresh</code>. Si la petición falla, no hace nada (llegará la caída o <code>token-expired</code>). Si el socket ya no está abierto, la trama no sale y solo se guarda el token nuevo: la caída ya ha puesto en marcha la reconexión, que pide su propio token.</td><td>ViewModel <code>:169-178, 225-233</code></td></tr>
+<tr><td>Activo con socket (<code>Connecting</code>, <code>Ready</code>, <code>AwaitingReply</code>, <code>Streaming</code>)</td><td><code>session-closed</code></td><td><code>Closed</code></td><td>Pie «Chat finalizado · hora» y «Nueva conversación».</td><td>Reducer <code>:154, 162-168</code></td></tr>
+<tr><td>Activo con mensajes</td><td>«Finalizar chat» confirmado</td><td><code>Closed</code></td><td>Cierra el socket con 1000 y cancela temporizadores. La sesión de HappyRobot no se cierra (D3).</td><td>ViewModel <code>:92-97</code></td></tr>
+<tr><td><code>Closed</code></td><td>«Nueva conversación» (pie de chat finalizado)</td><td><code>Idle</code> → <code>Connecting</code></td><td>Borra la pantalla, cierra el socket y abre sesión nueva.</td><td>ViewModel <code>:99-105</code></td></tr>
+<tr><td><code>Ready</code></td><td>«Reintentar» en la burbuja de un mensaje en error</td><td><code>AwaitingReply</code></td><td>Reenvía ese texto con el mismo <code>id</code> (RF-11).</td><td>ViewModel <code>:75-80</code>; Reducer <code>:56-62</code></td></tr>
+<tr><td><code>Failed</code></td><td>«Reintentar» del banner de error fatal</td><td><code>Connecting</code></td><td>Sesión nueva; lo que hay en pantalla se mantiene.</td><td>ViewModel <code>:83-88</code></td></tr>
+<tr><td><code>Failed(CONNECTION_FAILED)</code></td><td>La pantalla vuelve a primer plano</td><td><code>Reconnecting(1)</code></td><td>Un solo intento, si había sesión.</td><td>ViewModel <code>:108-115</code></td></tr>
+<tr><td>Con error no fatal (<code>TIMEOUT</code>, <code>SEND_FAILED</code>)</td><td>«Reintentar» del banner de error no fatal</td><td>igual</td><td>Solo oculta el banner (no reenvía nada). Si tras el tiempo agotado debería reenviar la pregunta es una <span class="b pend">Decisión pendiente</span> (A8, §10).</td><td>ViewModel <code>:83-88</code></td></tr>
+</tbody></table></div>
+<p class="small">Hay dos «Reintentar» distintos: el de la <strong>burbuja</strong> de un mensaje en error reenvía ese mensaje con el mismo <code>id</code>; el del <strong>banner</strong> abre sesión nueva si el error es fatal (<code>Failed</code>) y solo oculta el banner si no lo es (<code>SupportChatViewModel.kt:75-88</code>).</p>
+
+<h3>Temporizadores y constantes</h3>
+<div class="tw"><table>
+<thead><tr><th>Constante</th><th>Valor</th><th>Dónde</th></tr></thead>
+<tbody>
+<tr><td>Margen para <code>connected</code></td><td>8 s</td><td><code>OkHttpSupportChatTransport.kt:161</code></td></tr>
+<tr><td>Aviso de respuesta lenta</td><td>15 s</td><td><code>SupportChatViewModel.kt:261</code></td></tr>
+<tr><td>Tiempo agotado de respuesta</td><td>45 s</td><td><code>SupportChatViewModel.kt:262</code></td></tr>
+<tr><td>Reconexión</td><td>1, 2, 4, 8 s; 4 intentos</td><td><code>SupportChatViewModel.kt:259-260</code></td></tr>
+<tr><td>Renovación proactiva</td><td>60 s antes de <code>expires_at</code>, mínimo 5 s</td><td><code>SupportChatViewModel.kt:263-264</code></td></tr>
+<tr><td>Ping del socket</td><td>20 s</td><td><code>FeatureSupportChatAndroidModule.kt:25</code></td></tr>
+<tr><td>Longitud máxima del mensaje</td><td>1.000 caracteres (<span class="b tbc">por confirmar</span> con el workflow)</td><td><code>SupportChatUiState.kt:34</code></td></tr>
+<tr><td>TTL del token</td><td>900 s</td><td><code>server.js:40</code></td></tr>
+</tbody></table></div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s4-ios"><code>Lee la §4 (Máquina de estados) de especificacion-chat-nativo.html.
+Qué construir: un reducer puro reduce(estado, acción) -&gt; estado con todas las filas de la tabla de transiciones, y el modelo de vista (en el hilo principal; @MainActor recomendado si encaja con el proyecto) que lleva los temporizadores cancelables (15 s, 45 s, reconexión 1/2/4/8 s con 4 intentos, renovación expires_at − 60 s con mínimo 5 s) y conecta transporte y reducer.
+Cubre RF-03, RF-05 a RF-19.
+No repitas los huecos de Android: la reconexión solo es buena al recibir connected; un mensaje sin acuse cuando cae el socket pasa a error con «Reintentar»; token-expired tiene un único camino (renovar y reconectar). Pregúntame qué hacer si connected no llega en 8 s y si «Reintentar» tras tiempo agotado reenvía.
+Hecho cuando: hay un test XCTest por cada fila de la tabla de §4 y pasan, y los temporizadores se prueban sin esperar en tiempo real (reloj inyectable).</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s4-android"><code>Lee la §4 de especificacion-chat-nativo.html y compara con SupportChatReducer y SupportChatViewModel.
+Qué construir: corrige los huecos A1 (la reconexión solo cuenta al recibir connected y no encadena tandas), A6 (mensaje sin acuse tras caída pasa a ERROR), A7 (un único camino para token-expired en reducer y ViewModel) y, cuando los decidamos, A2 y A8.
+Cubre RF-03, RF-05 a RF-19, RNF-13.
+No cambies los tiempos de §4 sin preguntarme. Mantén el reducer puro en commonMain.
+Tests: propón los casos nuevos del reducer y un test del ViewModel con fakes y dispatcher de test, pero no los crees ni modifiques sin confirmación en ese turno.
+Hecho cuando: compila y, con el puente, una caída de red provoca como mucho 4 peticiones de token y se recupera solo al llegar connected.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section id="s5" aria-labelledby="h-s5">
+<h2 id="h-s5">5. Requisitos</h2>
+<p>Cada requisito tiene un criterio de aceptación comprobable. Marca la casilla cuando tu plataforma lo cumpla: se guarda en este navegador y se puede exportar desde el índice.</p>
+
+<h3 id="s5-rf">5.1 Funcionales</h3>
+<div id="rfList">
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-01" data-check="RF-01"><label for="c-RF-01"><span class="id">RF-01</span> Entrada al chat</label></div>
+<div class="ac">La entrada se ve solo con sesión iniciada y el flag del chat nativo encendido. Mientras no exista el campo de proveedor, es una entrada aparte «Voltio Chat (prueba)» y el chat de Salesforce no se toca. <b>Acepta:</b> sin sesión o con el flag apagado, la entrada no aparece; con ambos, abre la pantalla nueva. <span class="b ok">Android</span> <span class="b pend">regla final pendiente</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-02" data-check="RF-02"><label for="c-RF-02"><span class="id">RF-02</span> Abrir conversación</label></div>
+<div class="ac">Al mostrarse la pantalla, la app pide token con <code>origin_screen</code> y abre el socket con <code>ws_url?token=</code>. Mientras, «Conectando con Voltio Chat…». <b>Acepta:</b> una sola petición de token por apertura; «Enviar» y las respuestas rápidas no se habilitan antes de <code>connected</code> (el campo de texto puede estar editable, como en §6).</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-03" data-check="RF-03"><label for="c-RF-03"><span class="id">RF-03</span> No enviar antes de <code>connected</code></label></div>
+<div class="ac">Ningún <code>message</code> sale antes de recibir <code>connected</code>. <b>Acepta:</b> en una traza del socket, la primera trama saliente es posterior a <code>connected</code>. <span class="b pend">Decisión pendiente</span> qué hacer si no llega en 8 s (A2, §10): el prototipo Android da el socket por listo, y en ese caso este criterio no se cumple; la otra opción es cerrar el socket y contarlo como intento fallido de la reconexión.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-04" data-check="RF-04"><label for="c-RF-04"><span class="id">RF-04</span> Saludo inicial</label></div>
+<div class="ac">El cliente ve un único saludo al empezar. <b>Acepta:</b> nunca aparecen dos saludos seguidos. <span class="b tbc">Por confirmar</span> si el mensaje inicial de HappyRobot («Hola 👋, soy el asistente de Voltio. ¿En qué te puedo ayudar?») llega por el socket. Android pinta uno local con otro texto (§6).</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-05" data-check="RF-05"><label for="c-RF-05"><span class="id">RF-05</span> Enviar un mensaje</label></div>
+<div class="ac">Solo en <code>Ready</code>; texto recortado (sin espacios al principio ni al final), de 1 a 1.000 caracteres; <code>id</code> UUID nuevo por mensaje. <b>Acepta:</b> la burbuja sale al instante con «Enviando…»; el botón de enviar está desactivado con el campo vacío, en otro estado o por encima del límite; el campo no admite más de 1.000 caracteres.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-06" data-check="RF-06"><label for="c-RF-06"><span class="id">RF-06</span> Acuse</label></div>
+<div class="ac">Con <code>message-ack</code> el mensaje pasa a enviado (sin «Enviando…»). Si llega respuesta sin acuse, también. <b>Acepta:</b> en condiciones normales «Enviando…» desaparece en menos de 1 s.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-07" data-check="RF-07"><label for="c-RF-07"><span class="id">RF-07</span> «Escribiendo»</label></div>
+<div class="ac">Indicador animado desde el envío hasta el primer trozo de respuesta. <b>Acepta:</b> aparece en menos de 100 ms tras pulsar enviar y desaparece al pintarse el primer texto.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-08" data-check="RF-08"><label for="c-RF-08"><span class="id">RF-08</span> Respuesta por trozos</label></div>
+<div class="ac">Cada <code>response-chunk</code> se añade a una sola burbuja del asistente; <code>response-end</code> la cierra y, si trae <code>content</code> no vacío, lo usa como texto final. Sin efecto de máquina de escribir. <b>Acepta:</b> con una prueba de 3 trozos («Ho», «la», «!») se ve una burbuja «Hola!»; con un solo trozo (lo de hoy) igual; con <code>response-end</code> sin texto y sin trozos no aparece burbuja vacía.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-09" data-check="RF-09"><label for="c-RF-09"><span class="id">RF-09</span> Aviso de respuesta lenta</label></div>
+<div class="ac">A los 15 s sin primer trozo: «Está tardando un poco más de lo normal…», anunciado a lectores de pantalla. <b>Acepta:</b> con un servidor simulado que tarda 20 s, el aviso sale a los 15 s y se quita al llegar el texto. <span class="b tbc">Sin probar</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-10" data-check="RF-10"><label for="c-RF-10"><span class="id">RF-10</span> Tiempo agotado</label></div>
+<div class="ac">A los 45 s sin respuesta: error «La respuesta está tardando demasiado.» y vuelta a <code>Ready</code>. Si la respuesta llega más tarde, se pinta. <b>Acepta:</b> con un servidor que tarda 50 s, el error sale a los 45 s, se puede escribir y la respuesta tardía aparece. El «Reintentar» del banner solo lo oculta; si debe reenviar la pregunta es la decisión A8 (§10). <span class="b tbc">Sin probar</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-11" data-check="RF-11"><label for="c-RF-11"><span class="id">RF-11</span> Error de envío y reintento</label></div>
+<div class="ac">Con <code>message-error</code> o si el socket no acepta la trama, el mensaje queda «No se ha enviado» con «Reintentar», que reenvía el mismo texto con el mismo <code>id</code>. Es el «Reintentar» de la burbuja; el del banner es otro (§4). <b>Acepta:</b> tras reintentar con éxito solo hay una burbuja de ese mensaje.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-12" data-check="RF-12"><label for="c-RF-12"><span class="id">RF-12</span> Respuestas rápidas</label></div>
+<div class="ac">Cuatro botones fijos: «No puedo abrir el coche», «Finalizar mi viaje», «Tarifas», «Hablar con alguien». Solo en <code>Ready</code> y antes del primer mensaje del cliente; al pulsar se envía su texto visible. <b>Acepta:</b> desaparecen tras el primer envío y no vuelven en esa conversación. <span class="b pend">D4: fijas o del servidor</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-13" data-check="RF-13"><label for="c-RF-13"><span class="id">RF-13</span> Renovación del token sin cortar</label></div>
+<div class="ac">60 s antes de <code>expires_at</code> (y al recibir <code>token-refresh-required</code>) la app pide token con <code>session_id</code> y lo manda en <code>token-refresh</code>. <b>Acepta:</b> con un TTL de prueba de 120 s, una conversación de 5 minutos no se corta y llega <code>token-refresh-ack</code> en cada renovación.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-14" data-check="RF-14"><label for="c-RF-14"><span class="id">RF-14</span> Token caducado</label></div>
+<div class="ac">Con <code>token-expired</code>, o si el socket cae por caducidad, la app renueva el token de la misma sesión y reabre el socket. <b>Acepta:</b> el cliente ve «Reconectando…» y sigue en la misma conversación.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-15" data-check="RF-15"><label for="c-RF-15"><span class="id">RF-15</span> Reconexión acotada</label></div>
+<div class="ac">Si el socket cae: hasta 4 intentos con espera de 1, 2, 4 y 8 s, con «Reconectando…». Después, error con «Reintentar», «Llamar» y «Consultar web». <b>Acepta:</b> en modo avión, como mucho 4 peticiones de token en unos 15 s y ninguna más hasta que el cliente actúe.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-16" data-check="RF-16"><label for="c-RF-16"><span class="id">RF-16</span> Vuelta a primer plano</label></div>
+<div class="ac">Si al volver la conexión estaba perdida, un único intento automático. <b>Acepta:</b> tras quitar el modo avión y volver a la app, se reconecta sin pulsar nada o se queda el error con «Reintentar»; nunca más de un intento.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-17" data-check="RF-17"><label for="c-RF-17"><span class="id">RF-17</span> Finalizar chat</label></div>
+<div class="ac">Botón «Finalizar chat» en la cabecera cuando hay mensajes y la conversación no está cerrada ni en error fatal (<code>Failed</code>); con un error no fatal (tiempo agotado o envío fallido) sigue visible. Pide confirmación («¿Finalizar el chat?»). Cierra el socket con 1000 y muestra «Chat finalizado · hora». <b>Acepta:</b> cancelar no cambia nada; aceptar deja el pie con «Nueva conversación». <span class="b pend">D3: cerrar también la sesión en HappyRobot</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-18" data-check="RF-18"><label for="c-RF-18"><span class="id">RF-18</span> Cierre por el servidor</label></div>
+<div class="ac">Con <code>session-closed</code> (inactividad), la conversación queda cerrada y se conserva lo que había. <b>Acepta:</b> tras el tiempo de inactividad del agente aparece el pie y no se puede escribir.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-19" data-check="RF-19"><label for="c-RF-19"><span class="id">RF-19</span> Nueva conversación</label></div>
+<div class="ac">Borra la pantalla, cierra el socket anterior y abre sesión nueva. <b>Acepta:</b> el bot no recuerda lo anterior (nuevo <code>session_id</code>) y vuelven las respuestas rápidas.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-20" data-check="RF-20"><label for="c-RF-20"><span class="id">RF-20</span> Errores del token</label></div>
+<div class="ac">403: «El chat no está disponible para tu cuenta.», sin «Reintentar». 401, 429 y 5xx: «No hemos podido abrir el chat en este momento.» con «Reintentar». Sin red: «No hemos podido conectar con el chat.». Un 401 de este endpoint no cierra la sesión de la app. <b>Acepta:</b> cada caso forzado contra el puente muestra su texto.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-21" data-check="RF-21"><label for="c-RF-21"><span class="id">RF-21</span> Enlaces y copiar</label></div>
+<div class="ac">En las burbujas, URL, teléfonos y emails son pulsables (navegador, marcador, correo); una pulsación larga copia el texto y avisa «Texto copiado». <b>Acepta:</b> «910 488 617» abre el marcador sin llamar.</div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-22" data-check="RF-22"><label for="c-RF-22"><span class="id">RF-22</span> Cierre de sesión de la app</label></div>
+<div class="ac">Al salir de la cuenta se cierra el chat abierto, para que otro usuario no vea la conversación. <b>Acepta:</b> tras cerrar sesión y entrar con otra cuenta, el chat empieza vacío. <span class="b pend">No implementado en el prototipo Android</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-23" data-check="RF-23"><label for="c-RF-23"><span class="id">RF-23</span> Aviso de IA</label></div>
+<div class="ac">Banda fija bajo la cabecera: «Estás hablando con un asistente de IA. No compartas datos de tarjeta.» <b>Acepta:</b> visible en todos los estados. <span class="b pend">D6: texto definitivo de legal</span></div></div>
+
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RF-24" data-check="RF-24"><label for="c-RF-24"><span class="id">RF-24</span> Contacto alternativo</label></div>
+<div class="ac">En los errores fatales, «Llamar» (teléfono de soporte de la sesión o el teléfono por defecto) y «Consultar web» (web de soporte). <b>Acepta:</b> ambos funcionan sin red de datos (el marcador sí).</div></div>
+</div>
+
+<h3 id="s5-rnf">5.2 No funcionales</h3>
+<div id="rnfList">
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-01" data-check="RNF-01"><label for="c-RNF-01"><span class="id">RNF-01</span> Rendimiento de la respuesta</label></div>
+<div class="ac"><b>Acepta:</b> en 4G o wifi, con <code>fast-gpt-5.4</code>, 20 preguntas de la batería: mediana ≤ 3,5 s y p90 ≤ 5 s del envío a <code>response-end</code> (medido hoy: 2,8 / 3,5 / 4,4 s). La especificación de Android pedía menos de 6 s. <span class="b rec">Umbral recomendado</span></div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-02" data-check="RNF-02"><label for="c-RNF-02"><span class="id">RNF-02</span> Rendimiento de la apertura</label></div>
+<div class="ac"><b>Acepta:</b> de abrir la pantalla a poder escribir ≤ 3 s en wifi (token + sesión + socket; el socket hasta <code>connected</code> tarda ~1 s). Acuse ≤ 1 s. La pantalla no se bloquea mientras tanto. <span class="b rec">Umbral recomendado</span></div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-03" data-check="RNF-03"><label for="c-RNF-03"><span class="id">RNF-03</span> Accesibilidad</label></div>
+<div class="ac">Cada burbuja se lee como «Tú, 10:32: texto» o «Asistente, 10:32: texto». Estado, errores y cierre se anuncian de forma educada (sin interrumpir). Objetivos táctiles ≥ 48 dp / 44 pt. Texto escalable (tamaño de fuente del sistema / Dynamic Type). Contraste AA. El botón enviar tiene etiqueta «Enviar mensaje». <b>Acepta:</b> conversación completa con TalkBack y con VoiceOver sin mirar la pantalla.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-04" data-check="RNF-04"><label for="c-RNF-04"><span class="id">RNF-04</span> Sin conexión</label></div>
+<div class="ac">No hay cola de mensajes: sin red no se envía, se ve el estado y se ofrecen teléfono y web. <b>Acepta:</b> en modo avión nada se queda «Enviando…» indefinidamente sin explicación y no hay bucle de peticiones.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-05" data-check="RNF-05"><label for="c-RNF-05"><span class="id">RNF-05</span> Seguridad del token</label></div>
+<div class="ac">El token de chat vive solo en memoria: ni disco, ni llavero, ni preferencias, ni logs. La URL del socket (lleva el token) y la respuesta del endpoint no se registran. El socket no lleva cabeceras de Voltio. <b>Acepta:</b> con el logging de depuración activo, buscar el token en los logs no da resultados; un proxy muestra el socket sin <code>Authorization</code>.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-06" data-check="RNF-06"><label for="c-RNF-06"><span class="id">RNF-06</span> Sin secretos en la app</label></div>
+<div class="ac">La clave de HappyRobot no existe en la app ni en su configuración de compilación. <b>Acepta:</b> buscar <code>sk_</code> y <code>HAPPYROBOT</code> en el binario no da nada.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-07" data-check="RNF-07"><label for="c-RNF-07"><span class="id">RNF-07</span> Privacidad</label></div>
+<div class="ac">La app no manda a HappyRobot más que el texto que escribe el cliente; la identidad la pone el servidor en el token. Aviso de IA visible. <b>Acepta:</b> las tramas salientes solo son <code>message</code> y <code>token-refresh</code>. <span class="b pend">Retención y contrato de encargo con legal</span></div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-08" data-check="RNF-08"><label for="c-RNF-08"><span class="id">RNF-08</span> Analítica</label></div>
+<div class="ac">Eventos sin texto de mensajes: <code>support_chat_open</code> (proveedor, origen), <code>support_chat_session_started</code>, <code>support_chat_message_sent</code>, <code>support_chat_first_chunk_ms</code>, <code>support_chat_reply_ms</code>, <code>support_chat_error</code> (tipo), <code>support_chat_closed</code> (motivo). <b>Acepta:</b> los eventos llegan a la herramienta de analítica y ninguno lleva texto del cliente. <span class="b pend">No implementado en el prototipo</span></div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-09" data-check="RNF-09"><label for="c-RNF-09"><span class="id">RNF-09</span> Textos</label></div>
+<div class="ac">Todo en castellano, en ficheros de recursos (nada literal en código). <b>Acepta:</b> ningún texto en inglés (el chat de Salesforce tenía «Type a message»).</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-10" data-check="RNF-10"><label for="c-RNF-10"><span class="id">RNF-10</span> Lectura tolerante</label></div>
+<div class="ac">Tipos de trama desconocidos, campos nuevos y JSON inválido se ignoran sin romper la pantalla. <b>Acepta:</b> test con <code>{"type":"algo-nuevo","x":1}</code> y con texto no JSON: el estado no cambia.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-11" data-check="RNF-11"><label for="c-RNF-11"><span class="id">RNF-11</span> Un socket por pantalla</label></div>
+<div class="ac">Al salir de la pantalla del chat se cierra el socket y se cancelan los temporizadores. Las tramas de un socket viejo se descartan. <b>Acepta:</b> abrir y cerrar el chat 5 veces deja 0 sockets abiertos.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-12" data-check="RNF-12"><label for="c-RNF-12"><span class="id">RNF-12</span> Rotación y tamaños</label></div>
+<div class="ac">Girar el teléfono (si la app lo admite), cambiar el tamaño de letra o pasar a multiventana no reinicia la conversación. El teclado no tapa el campo y la lista baja al último mensaje. <b>Acepta:</b> un cambio de configuración a mitad de una respuesta no pierde texto. Android: la app está fijada en vertical (<code>MainActivity</code> con <code>screenOrientation="portrait"</code>), así que se prueba con tamaño de letra y multiventana. iOS: según las orientaciones que admita la app.</div></div>
+<div class="req" data-req><div class="h"><input type="checkbox" id="c-RNF-13" data-check="RNF-13"><label for="c-RNF-13"><span class="id">RNF-13</span> Consumo y límites</label></div>
+<div class="ac">La app respeta los cupos (10 sesiones/h y 120 renovaciones/h por cliente). <b>Acepta:</b> una hora de uso normal con dos caídas de red no supera 5 sesiones ni 20 renovaciones.</div></div>
+</div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s5-ios"><code>Lee la §5 (Requisitos) de especificacion-chat-nativo.html.
+Qué construir: una matriz requisito → tipo o fichero → prueba para RF-01 a RF-24 y RNF-01 a RNF-13, y después lo que falte para cumplirla.
+Entradas: §5 y lo que ya exista en el proyecto.
+No inventes umbrales distintos de los criterios de aceptación; si uno no aplica en iOS, dilo y propón el equivalente.
+Hecho cuando: cada requisito tiene su prueba (test o paso manual) con resultado, y los que dependen de una decisión abierta de §10 quedan listados con motivo.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s5-android"><code>Lee la §5 de especificacion-chat-nativo.html y audita feature-support-chat y su cableado en app-voltio.
+Qué construir: primero una matriz RF-01…RF-24 y RNF-01…RNF-13 con «cumple / no cumple / no se sabe» y fichero:línea; después un plan de commits pequeños para cerrar lo que falte, como mínimo RF-22 (cerrar el chat al cerrar sesión) y RNF-08 (analítica sin texto de mensajes, vía core-analytics).
+No inventes umbrales distintos de los criterios de aceptación.
+Tests: no crear ni modificar sin confirmación en ese turno.
+Hecho cuando: la matriz está completa, los commits propuestos compilan (:feature-support-chat:assembleDebug, :app-voltio:assembleDevelopmentDebug) y los requisitos pendientes quedan listados con motivo.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section id="s6" aria-labelledby="h-s6">
+<h2 id="h-s6">6. Interfaz</h2>
+<p>Lo que hace la versión Android y cómo era el chat de Salesforce que sustituye (visto el 08/12/2026 en el emulador, variante <em>development</em>). Colores con los tokens de <code>core-ui</code>: <code>Brand80</code> #003893, <code>Brand40</code> #00A5D1, <code>Brand30</code> #71C4E5, fondo <code>Neutral10</code> #F2F3F7.</p>
+<div class="tw"><table>
+<thead><tr><th>Componente</th><th>Prototipo Android</th><th>Chat de Salesforce (hoy)</th></tr></thead>
+<tbody>
+<tr><td>Cabecera</td><td>Flecha atrás <code>Brand40</code> («Volver»), icono de chat en círculo, título «Voltio Chat» en <code>Brand80</code> (marcado como encabezado). A la derecha, «Finalizar chat» con borde, solo si hay mensajes y no está cerrado ni en error fatal (con un error no fatal sí aparece).</td><td>Igual de aspecto (<code>ChatbotTitleBackHeader</code>) y «Finalizar chat», que fallaba con 412 sin avisar.</td></tr>
+<tr><td>Aviso de IA</td><td>Banda fija gris bajo la cabecera, texto pequeño centrado.</td><td>No había.</td></tr>
+<tr><td>Saludo</td><td>Burbuja del asistente local: «¡Hola! Soy el asistente de Voltio. ¿En qué puedo ayudarte?», con la hora de apertura.</td><td>Separador «Hoy · hora», saludo fijo de Voltio y saludo del agente.</td></tr>
+<tr><td>Burbuja del cliente</td><td>A la derecha, fondo <code>Brand80</code>, texto blanco, esquina inferior derecha recta, ancho máximo 78 %. Debajo, hora <code>Neutral60</code> y «Enviando…» o «No se ha enviado» + «Reintentar» en <code>ErrorDark</code>.</td><td>Igual, con doble check.</td></tr>
+<tr><td>Burbuja del asistente</td><td>A la izquierda, fondo blanco, borde <code>Brand30</code>, esquina inferior izquierda recta, avatar circular con icono <code>Brand40</code>. Enlaces, teléfonos y emails pulsables; pulsación larga copia.</td><td>Igual, pero con efecto de máquina de escribir (el mensaje llegaba entero y se animaba).</td></tr>
+<tr><td>«Escribiendo»</td><td>Animación Lottie (<code>support_chat_typing.lottie</code>) con avatar, desde el envío hasta el primer trozo.</td><td>Existía, pero en la prueba no apareció durante los 10 s de espera.</td></tr>
+<tr><td>Respuestas rápidas</td><td>Cuatro botones con borde <code>Brand30</code>, en filas que se ajustan.</td><td>Desactivadas.</td></tr>
+<tr><td>Línea de estado</td><td>Texto gris centrado al final de la lista: «Conectando con Voltio Chat…», «Reconectando…» o «Está tardando un poco más de lo normal…», anunciado de forma educada.</td><td>«Conectando con el chat» con carrusel; se quedaba ahí si nadie atendía la cola.</td></tr>
+<tr><td>Banner de error</td><td>Tarjeta con borde <code>ErrorDark</code>: mensaje y «Reintentar» (salvo en 403). Si es fatal, además «También puedes llamarnos o consultar la web.» con «Llamar» y «Consultar web». Este «Reintentar» abre sesión nueva si el error es fatal y solo oculta el banner si no lo es (A8, §10); no es el de la burbuja de un mensaje en error, que reenvía ese mensaje (RF-11).</td><td>No avisaba de errores.</td></tr>
+<tr><td>Barra de entrada</td><td>Campo con contorno, placeholder «Escribe tu mensaje», hasta 4 líneas, mayúscula inicial, acción «Enviar» del teclado. Botón circular (48 dp) <code>Brand80</code> activo / <code>Neutral30</code> inactivo.</td><td>Del SDK, en inglés («Type a message»).</td></tr>
+<tr><td>Pie de chat finalizado</td><td>«Chat finalizado · 10:45» y botón ancho «Nueva conversación». Sustituye a la barra de entrada.</td><td>«Iniciar nuevo chat» y valoración (no se vio porque el cierre falló).</td></tr>
+<tr><td>Pantalla completa de carga / error</td><td>Solo antes del primer mensaje: «Conectando…» centrado, o el banner de error centrado.</td><td>Pantalla de espera propia.</td></tr>
+</tbody></table></div>
+
+<h3>Estados visibles</h3>
+<div class="tw"><table>
+<thead><tr><th>Estado</th><th>Lista</th><th>Barra inferior</th><th>Cabecera</th></tr></thead>
+<tbody>
+<tr><td>Conectando (sin mensajes)</td><td>Pantalla «Conectando con Voltio Chat…»</td><td>—</td><td>Sin «Finalizar»</td></tr>
+<tr><td>Listo, sin mensajes del cliente</td><td>Saludo + respuestas rápidas</td><td>Campo activo</td><td>Sin «Finalizar» (aún no hay mensajes)</td></tr>
+<tr><td>Esperando respuesta</td><td>… + burbuja «Enviando…» + «escribiendo»</td><td>Campo editable, enviar inactivo</td><td>«Finalizar»</td></tr>
+<tr><td>Respondiendo</td><td>Burbuja del asistente creciendo</td><td>Enviar inactivo</td><td>«Finalizar»</td></tr>
+<tr><td>Lento</td><td>+ línea «Está tardando…»</td><td>Enviar inactivo</td><td>«Finalizar»</td></tr>
+<tr><td>Reconectando</td><td>+ línea «Reconectando…»</td><td>Enviar inactivo</td><td>«Finalizar»</td></tr>
+<tr><td>Error no fatal (tiempo agotado, envío)</td><td>+ banner sin contacto</td><td>Campo activo</td><td>«Finalizar»</td></tr>
+<tr><td>Error fatal con conversación</td><td>+ banner con contacto</td><td>Campo desactivado</td><td>Sin «Finalizar»</td></tr>
+<tr><td>Cerrado</td><td>Conversación</td><td>Pie «Chat finalizado · hora» + «Nueva conversación»</td><td>Sin «Finalizar»</td></tr>
+</tbody></table></div>
+
+<h3>Textos (castellano, tal cual están en Android)</h3>
+<p class="small">Fichero: <code>feature-support-chat/src/main/res/values/strings.xml</code>. iOS debe usar los mismos.</p>
+<div class="tw"><table>
+<thead><tr><th>Clave Android</th><th>Texto</th></tr></thead>
+<tbody>
+<tr><td><code>support_chat_title</code></td><td>Voltio Chat <span class="b pend">D5</span></td></tr>
+<tr><td><code>support_chat_end_chat</code></td><td>Finalizar chat</td></tr>
+<tr><td><code>support_chat_back_description</code></td><td>Volver</td></tr>
+<tr><td><code>support_chat_ai_notice</code></td><td>Estás hablando con un asistente de IA. No compartas datos de tarjeta. <span class="b pend">D6</span></td></tr>
+<tr><td><code>support_chat_greeting</code></td><td>¡Hola! Soy el asistente de Voltio. ¿En qué puedo ayudarte? <span class="b tbc">difiere del mensaje inicial de HappyRobot</span></td></tr>
+<tr><td><code>support_chat_quick_reply_*</code></td><td>No puedo abrir el coche · Finalizar mi viaje · Tarifas · Hablar con alguien</td></tr>
+<tr><td><code>support_chat_input_placeholder</code></td><td>Escribe tu mensaje</td></tr>
+<tr><td><code>support_chat_send_description</code></td><td>Enviar mensaje</td></tr>
+<tr><td><code>support_chat_author_user</code> / <code>_assistant</code></td><td>Tú / Asistente</td></tr>
+<tr><td><code>support_chat_bubble_description</code></td><td>%1$s, %2$s: %3$s (autor, hora: texto)</td></tr>
+<tr><td><code>support_chat_status_sending</code> / <code>_error</code></td><td>Enviando… / No se ha enviado</td></tr>
+<tr><td><code>support_chat_retry</code></td><td>Reintentar</td></tr>
+<tr><td><code>support_chat_text_copied</code></td><td>Texto copiado</td></tr>
+<tr><td><code>support_chat_typing_description</code></td><td>El asistente está escribiendo</td></tr>
+<tr><td><code>support_chat_connecting</code> / <code>_reconnecting</code></td><td>Conectando con Voltio Chat… / Reconectando…</td></tr>
+<tr><td><code>support_chat_slow_reply</code></td><td>Está tardando un poco más de lo normal…</td></tr>
+<tr><td><code>support_chat_error_connection</code></td><td>No hemos podido conectar con el chat.</td></tr>
+<tr><td><code>support_chat_error_token</code></td><td>No hemos podido abrir el chat en este momento.</td></tr>
+<tr><td><code>support_chat_error_not_allowed</code></td><td>El chat no está disponible para tu cuenta.</td></tr>
+<tr><td><code>support_chat_error_timeout</code></td><td>La respuesta está tardando demasiado.</td></tr>
+<tr><td><code>support_chat_error_send</code></td><td>No se ha podido enviar el mensaje.</td></tr>
+<tr><td><code>support_chat_error_contact</code></td><td>También puedes llamarnos o consultar la web.</td></tr>
+<tr><td><code>support_chat_call</code> / <code>_open_web</code></td><td>Llamar / Consultar web</td></tr>
+<tr><td><code>support_chat_closed</code></td><td>Chat finalizado · %1$s (hora)</td></tr>
+<tr><td><code>support_chat_new_conversation</code></td><td>Nueva conversación</td></tr>
+<tr><td><code>support_chat_end_confirm_*</code></td><td>¿Finalizar el chat? · Se cerrará la conversación con el asistente. · Finalizar · Cancelar</td></tr>
+<tr><td><code>menu_support_chat_test</code> (app)</td><td>Voltio Chat (prueba)</td></tr>
+</tbody></table></div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s6-ios"><code>Lee la §6 (Interfaz) de especificacion-chat-nativo.html.
+Qué construir: la pantalla con sus componentes (cabecera con «Finalizar chat», aviso de IA, burbujas, «escribiendo», respuestas rápidas, línea de estado, banner de error, barra de entrada, pie de chat finalizado) y los estados visibles de la tabla, con los textos exactos en el fichero de localización.
+Cubre RF-04, RF-07, RF-12, RF-17, RF-21, RF-23, RF-24, RNF-03, RNF-09, RNF-12.
+No inventes textos ni colores fuera de §6 y del sistema de diseño del proyecto. Un solo saludo (RF-04; pregúntame si local o el de HappyRobot). Sin efecto máquina de escribir.
+Hecho cuando: hay una vista previa por estado de la tabla, VoiceOver lee «Tú, hora: texto» y «Asistente, hora: texto», Dynamic Type al máximo no rompe la pantalla y ningún texto está escrito en el código.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s6-android"><code>Lee la §6 de especificacion-chat-nativo.html y compara con SupportChatScreen y component/*.
+Qué construir: alinea la pantalla Compose con los componentes, estados y textos de §6.
+Cubre RF-04, RF-07, RF-12, RF-17, RF-21, RF-23, RF-24, RNF-03, RNF-09, RNF-12.
+Reglas del CLAUDE.md: componentes y tokens de core-ui, dimensionResource (dimen nuevo en su bloque de dimens.xml), textos en strings.xml, modifier como primer parámetro opcional, Screen → Body(UiStateContent) → SuccessContent, previews por estado con SupportChatPreviewData.
+No inventes textos. Resuelve conmigo el saludo duplicado (RF-04).
+Hecho cuando: compila, hay preview de cada estado de la tabla de §6 y TalkBack recorre una conversación completa.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section id="s7" aria-labelledby="h-s7">
+<h2 id="h-s7">7. Guía por plataforma</h2>
+<p>Lo común: contrato de §3, estados de §4, requisitos de §5 e interfaz de §6. Aquí va lo propio de cada plataforma. Usa el selector de arriba para ver solo la tuya.</p>
+
+<div data-platform="android">
+<h3 id="s7-android">7.1 Android <span class="b and">Android</span></h3>
+<p><span class="b ok">Comprobado</span> El prototipo está en la rama <code>app-voltio/prototype-support-chat-happyrobot</code> de <code>mutuamad-motor-android</code> (un commit sobre <code>develop</code>, sin los tests y sin la URL del puente): módulo <code>feature-support-chat/</code>, integración en <code>app-voltio/.../features/supportchat/SupportChatFragment.kt</code> y cambios en flag, navegación, menú, DI, Gradle y textos. La especificación de partida es <code>docs/specs/feature-support-chat.md</code>.</p>
+
+<h4>Capas del módulo (paquete <code>com.mutuamadmotor.featuresupportchat</code>)</h4>
+<div class="tw"><table>
+<thead><tr><th>Capa</th><th>Ficheros</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><code>commonMain/domain</code></td><td><code>model/*</code> (<code>SupportChatConnectionState</code>, <code>SupportChatEvent</code>, <code>SupportChatError</code>, <code>SupportChatMessage</code>, <code>SupportChatSession</code>, <code>SupportChatOriginScreen</code>, <code>SupportChatOutcome</code>), <code>transport/SupportChatTransport</code>, <code>repository/SupportChatSessionsRepository</code>, <code>config/SupportChatConfig</code>, <code>usecase/*</code> (Start, Send, Refresh, Close, Observe), <code>preview/SupportChatPreviewData</code></td><td>Kotlin puro. Interfaz del transporte (<code>connect</code>, <code>send</code>, <code>refreshToken</code>, <code>close</code>, <code>events</code>).</td></tr>
+<tr><td><code>commonMain/data</code></td><td><code>remote/model</code> (DTO del token y de la trama), <code>remote/mapper</code>, <code>remote/routing/SupportChatApiRoutes</code>, <code>remote/datasource</code>, <code>repository/DefaultSupportChatSessionsRepository</code></td><td>Contrato y mapeo de errores HTTP.</td></tr>
+<tr><td><code>commonMain/presentation</code></td><td><code>state/SupportChatUiState</code>, <code>model/*Ui</code>, <code>reducer/SupportChatReducer</code> + <code>SupportChatAction</code>, <code>mapper</code></td><td>Máquina de estados pura y estado agregado.</td></tr>
+<tr><td><code>androidMain/data</code></td><td><code>transport/OkHttpSupportChatTransport</code>, <code>retrofit/RetrofitSupportChatApi</code>, <code>service/SupportChatTokensApiService</code></td><td>WebSocket con OkHttp; token por Retrofit + <code>NetworkCallExecutor</code>.</td></tr>
+<tr><td><code>androidMain/presentation</code></td><td><code>viewmodel/SupportChatViewModel</code>, <code>ui/SupportChatScreen</code>, <code>ui/component/*</code> (cabecera, burbujas, barra de entrada, banners)</td><td>Temporizadores, reconexión, renovación. Pantalla <code>Screen → Body(UiStateContent) → SuccessContent</code> con previews.</td></tr>
+<tr><td><code>androidMain/di</code> y <code>commonMain/di</code></td><td>Módulos de Koin</td><td>Un transporte por ViewModel (<code>factory</code>); cliente HTTP del token con la cabecera de Voltio y <strong>sin</strong> el interceptor de 401; cliente del socket sin logging.</td></tr>
+</tbody></table></div>
+
+<h4>Reglas del <code>CLAUDE.md</code> del repo que aplican</h4>
+<ul>
+<li><strong>KMP:</strong> nada de Android, OkHttp ni Retrofit en <code>commonMain</code>.</li>
+<li><strong>Red:</strong> toda llamada REST por <code>NetworkCallExecutor</code>; rutas en <code>data/remote/routing</code>; un único <code>SupportChatApiRoutes</code> y un único <code>RetrofitSupportChatApi</code>. El WebSocket es una excepción documentada (el executor solo cubre <code>Response&lt;T&gt;</code>).</li>
+<li><strong>Contrato:</strong> cuando backend lo acepte, el endpoint va a <code>docs/backend-api/api_voltio_apps.yaml</code>; la respuesta del token es no nula (todos sus campos son obligatorios).</li>
+<li><strong>Errores HTTP:</strong> <code>NetworkCallExecutor</code> lee el cuerpo de error como <code>ApiErrorResponse {errorCode, errorMessage}</code> de <code>core-network</code>, así que el <code>{ "error": … }</code> del contrato se pierde. Por eso el prototipo mapea solo por código HTTP y por contexto (§3.1). No tocar <code>core-network</code> sin acordarlo.</li>
+<li><strong>Estado:</strong> un único <code>SupportChatUiState</code>; <code>*UiState</code> en <code>presentation/state</code>, <code>*Ui</code> en <code>presentation/model</code>.</li>
+<li><strong>Compose:</strong> componentes y tokens de <code>core-ui</code> (<code>TextRegular</code>, <code>ButtonNormal</code>, <code>ButtonBorder</code>, <code>TextFieldOutlined</code>, <code>DialogNormal</code>…), medidas con <code>dimensionResource</code>, textos en <code>strings.xml</code>, <code>modifier</code> como primer opcional, previews por estado.</li>
+<li><strong>Legacy:</strong> en <code>app-voltio</code> solo cableado (DI, destino de navegación, entrada de menú).</li>
+<li><strong>Tests:</strong> no crear ni modificar tests sin confirmación explícita en ese turno; y no commitearlos hasta que el usuario los revise.</li>
+<li><strong>Commits y MR:</strong> en inglés, sin referencias a Claude; título de MR con el ticket Jira (<code>VOL-…:</code>) y las secciones obligatorias.</li>
+</ul>
+
+<h4>Cableado en <code>app-voltio</code> (en la rama del prototipo)</h4>
+<ul>
+<li>Flag <code>FEATURE_FLAG_SUPPORT_CHAT_NATIVE_ENABLED</code>: <code>false</code> por defecto, <code>true</code> solo en <em>development</em>. La especificación pedía también <em>internal</em>. <span class="b pend">Decidir</span></li>
+<li><code>SUPPORT_CHAT_TOKEN_BASE_URL</code>: <em>development</em> → el puente; resto → <code>BASE_URL</code> (el endpoint aún no existe allí).</li>
+<li>Entrada «Voltio Chat (prueba)» en el menú; fragmento fino que monta la pantalla con <code>SOFT_INPUT_ADJUST_RESIZE</code>.</li>
+<li>La ruta del token está en las rutas silenciosas del log HTTP (su respuesta lleva el token).</li>
+</ul>
+
+<h4>Huecos encontrados al revisar el prototipo</h4>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Hallazgo</th><th>Propuesta</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>La reconexión da por buena la vuelta cuando consigue token y llama a <code>connect()</code>, no cuando llega <code>connected</code> (<code>SupportChatViewModel.kt:198-211</code>). Si el socket vuelve a caer, empieza otra tanda de 4 intentos: sin red estable puede encadenar tandas (cada una gasta cupo de renovaciones).</td><td><span class="b rec">Recomendación</span> Contar el intento como bueno solo con <code>connected</code>; limitar tandas por sesión.</td></tr>
+<tr><td>A2</td><td>Sin <code>connected</code> en 8 s, el transporte da el socket por listo (como la landing). Incumple RF-03 si <code>connected</code> no llega. La especificación de Android decía <code>Failed(ConnectionFailed)</code>.</td><td><span class="b pend">Decisión pendiente</span> (§10) y alinear con iOS.</td></tr>
+<tr><td>A3</td><td>Al cerrar sesión de usuario no se cierra el chat (spec §8.7; <code>MainActivity</code> no cambia).</td><td>Implementar (RF-22).</td></tr>
+<tr><td>A4</td><td>No hay analítica (spec §10).</td><td>Implementar (RNF-08).</td></tr>
+<tr><td>A5</td><td>«Finalizar chat» solo cierra el socket; la sesión de HappyRobot queda abierta hasta la inactividad.</td><td>D3.</td></tr>
+<tr><td>A6</td><td>Si el socket cae después de enviar y antes del acuse, el mensaje se queda «Enviando…» tras reconectar y no se reenvía.</td><td><span class="b rec">Recomendación</span> Pasarlo a error con «Reintentar» al reconectar.</td></tr>
+<tr><td>A7</td><td>El reducer convierte <code>token-expired</code> en <code>Failed(TOKEN_UNAVAILABLE)</code> (y hay un test de eso), pero el ViewModel intercepta el evento antes y reconecta: esa rama del reducer no se usa.</td><td>Alinear reducer, ViewModel y test.</td></tr>
+<tr><td>A8</td><td>El «Reintentar» del banner de tiempo agotado solo oculta el banner.</td><td><span class="b pend">Decisión pendiente</span> (§10): si reenvía la pregunta.</td></tr>
+<tr><td>A9</td><td>El <code>Json</code> compartido de <code>core-network</code> tiene <code>prettyPrint = true</code>: las tramas salen con saltos de línea. Funciona, pero ocupa más.</td><td>Opcional: un <code>Json</code> compacto para el socket.</td></tr>
+<tr><td>A10</td><td>Tests en <code>src/test</code> (reducer, mapeos, use cases, repositorio, UiState) y un <code>androidTest</code> del transporte con MockWebServer, sin revisar y fuera de la rama compartida; los tiene Jose. Falta test del ViewModel (temporizadores, reconexión) y de UI.</td><td>Revisión del equipo antes de commitear.</td></tr>
+</tbody></table></div>
+</div>
+
+<div data-platform="ios">
+<h3 id="s7-ios">7.2 iOS <span class="b ios">iOS</span></h3>
+<div class="note warn"><strong>No conocemos el proyecto iOS.</strong> No se ha visto su código, su arquitectura, su versión mínima de iOS, su capa de red ni cómo abre hoy el chat de Salesforce. Lo que sigue son <span class="b rec">Recomendaciones</span> de equivalentes al prototipo Android; la arquitectura la decide el equipo de iOS según su proyecto. HappyRobot no tiene SDK nativo de iOS (solo TypeScript), según su documentación.</div>
+<div class="tw"><table>
+<thead><tr><th>Pieza</th><th>Android (referencia)</th><th>Equivalente recomendado en iOS</th></tr></thead>
+<tbody>
+<tr><td>Transporte</td><td><code>OkHttpSupportChatTransport</code></td><td><code>URLSessionWebSocketTask</code>. URL con <code>URLComponents</code> a partir de <code>ws_url</code> + <code>token</code>. Bucle de lectura con <code>try await task.receive()</code>. Ping con <code>sendPing</code> cada 20 s (o confiar en <code>heartbeat</code>). Cierre con <code>.normalClosure</code> (1000). Sin dependencias nuevas.</td></tr>
+<tr><td>Tramas</td><td><code>SupportChatTransportFrame</code> (todos los campos opcionales)</td><td>Un <code>struct</code> <code>Codable</code> con <code>type</code>, <code>id</code>, <code>content</code>, <code>token</code>, <code>message_id</code> opcionales. <code>Codable</code> ya ignora claves desconocidas; tipo desconocido → evento «ignorado»; JSON inválido → descartar. Al codificar, los opcionales nulos no se envían.</td></tr>
+<tr><td>Sockets viejos</td><td>Se compara cada callback con el socket actual (<code>isCurrent</code>)</td><td>Igual: guardar la tarea actual y descartar mensajes y cierres de tareas anteriores. Los cierres que inicia la app no se notifican como caída.</td></tr>
+<tr><td>Concurrencia</td><td>Corrutinas + <code>SharedFlow</code></td><td><code>async/await</code>. Transporte como <code>actor</code> que publica eventos con <code>AsyncStream</code>. Modelo de vista en <code>@MainActor</code>.</td></tr>
+<tr><td>Estado</td><td><code>SupportChatReducer</code> puro + <code>SupportChatUiState</code></td><td>Función pura <code>reduce(state, action) -&gt; state</code> sobre un <code>struct</code> de estado, probada con XCTest. Portar los casos de <code>SupportChatReducerTest.kt</code> como especificación de pruebas.</td></tr>
+<tr><td>Temporizadores</td><td><code>delay</code> en <code>viewModelScope</code></td><td><code>Task.sleep</code> en tareas cancelables (15 s, 45 s, reconexión 1/2/4/8 s, renovación <code>expires_at − 60 s</code>). Cancelar todas al salir.</td></tr>
+<tr><td>Pantalla</td><td>Compose</td><td>SwiftUI si el proyecto lo usa (<code>ScrollViewReader</code> para bajar al último mensaje; teclado con <code>safeAreaInset</code>). Si el proyecto es UIKit, una vista que siga su patrón.</td></tr>
+<tr><td>Token</td><td>Retrofit con la cabecera de Voltio y sin interceptor de 401</td><td>El cliente HTTP de la app, que ya añade <code>Authorization: token …</code> y las cabeceras de idioma y versión. <strong>Un 401 de este endpoint no debe cerrar la sesión de la app.</strong> <span class="b tbc">Por confirmar</span> que iOS usa el mismo formato de token que Android contra el mismo backend.</td></tr>
+<tr><td>Segundo plano</td><td>El socket sigue mientras vive el proceso; al volver, un intento si estaba perdido</td><td>iOS suspende la app y el socket deja de servir en segundo plano. Al volver (<code>scenePhase == .active</code>), comprobar el socket y hacer como mucho un intento de reconexión (RF-16). No pedir tiempo extra en segundo plano.</td></tr>
+<tr><td>Sin red</td><td>Error de red al pedir token o caída del socket</td><td>Lo mismo; <code>NWPathMonitor</code> es opcional para mostrar antes el aviso.</td></tr>
+<tr><td>«Escribiendo»</td><td>Lottie</td><td>Si el proyecto ya tiene Lottie, el mismo fichero; si no, tres puntos animados (sin dependencia nueva).</td></tr>
+<tr><td>Enlaces y copiar</td><td><code>ClickableText</code> del core-ui</td><td><code>NSDataDetector</code> o <code>AttributedString</code> con enlaces; menú contextual «Copiar».</td></tr>
+<tr><td>Accesibilidad</td><td>Descripción por burbuja, <code>liveRegion</code> educada</td><td><code>accessibilityLabel</code> «Tú, 10:32: texto»; anuncios con <code>UIAccessibility.post(notification: .announcement, …)</code>; Dynamic Type; objetivos de 44 pt.</td></tr>
+<tr><td>Secretos y logs</td><td>Cliente del socket sin logging</td><td>No registrar la URL del socket ni la respuesta del endpoint; token solo en memoria (nada de llavero).</td></tr>
+<tr><td>Configuración</td><td><code>BuildConfig</code> por variante</td><td>URL base del token por esquema o configuración: desarrollo → <code>&lt;URL_DEL_PUENTE&gt;</code>. Flag remoto si el proyecto lo tiene.</td></tr>
+</tbody></table></div>
+<p><strong>Para probar contra el puente:</strong> pedir a Jose la URL y que añada los <code>customer_id</code> de las cuentas de prueba a la lista de permitidos. El puente reenvía las cabeceras <code>lang</code>, <code>version</code> y <code>build</code> al backend de desarrollo; si faltan, usa valores por defecto.</p>
+</div>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section id="s8" aria-labelledby="h-s8">
+<h2 id="h-s8">8. Casos límite y errores</h2>
+<div class="tw"><table>
+<thead><tr><th>Situación</th><th>Qué pasa (prototipo Android)</th><th>Qué debe hacer la app</th></tr></thead>
+<tbody>
+<tr><td>Sin red al abrir</td><td>Error de red al pedir token → <code>Failed(CONNECTION_FAILED)</code>, pantalla de error.</td><td>«No hemos podido conectar con el chat.» con «Reintentar», «Llamar», «Consultar web». Sin reintentos automáticos.</td></tr>
+<tr><td>Se va la red a mitad</td><td>El socket cae → <code>Reconnecting</code> 1–4 → <code>Failed</code>.</td><td>RF-15. Al volver a primer plano, un intento (RF-16).</td></tr>
+<tr><td>401 del token</td><td><code>TOKEN_UNAVAILABLE</code>; no cierra la sesión de la app.</td><td>Mensaje genérico con «Reintentar». <span class="b tbc">Por confirmar</span> si conviene que la app renueve antes su propio token de sesión.</td></tr>
+<tr><td>403 del token</td><td><code>NOT_ALLOWED</code>, sin «Reintentar»; para la reconexión.</td><td>«El chat no está disponible para tu cuenta.» y contacto alternativo.</td></tr>
+<tr><td>404 al abrir</td><td><code>Failed(SESSION_NOT_FOUND)</code>, con el mismo texto que un token no disponible.</td><td>Es un fallo de configuración de la URL base (§3.1): «No hemos podido abrir el chat en este momento.» con «Reintentar».</td></tr>
+<tr><td>404 al renovar</td><td>Olvida la sesión y abre otra en el siguiente intento.</td><td>Seguir, pero el bot no recuerda lo anterior. <span class="b rec">Recomendación</span> Avisar con una línea «Hemos empezado una conversación nueva».</td></tr>
+<tr><td>429 del token</td><td><code>TOKEN_UNAVAILABLE</code>.</td><td>No reintentar automáticamente más allá de la tanda de reconexión.</td></tr>
+<tr><td>502 / 500 del token</td><td><code>TOKEN_UNAVAILABLE</code>.</td><td>«Reintentar».</td></tr>
+<tr><td><code>connected</code> no llega</td><td>A los 8 s da el socket por listo.</td><td><span class="b pend">Decisión pendiente</span> (A2, §10): (a) darlo por listo, como hoy (riesgo de perder el primer mensaje; incumple RF-03), o (b) cerrar el socket y contarlo como intento fallido de la reconexión.</td></tr>
+<tr><td>Socket caído a mitad de respuesta</td><td>El texto parcial se guarda como burbuja; la respuesta no se reanuda.</td><td><span class="b rec">Recomendación</span> Marcarla como incompleta. <span class="b tbc">Por confirmar</span> si HappyRobot reenvía algo al reconectar (hay <code>GET /chat/sessions/{id}/history</code>). <span class="b tbc">Sin probar</span></td></tr>
+<tr><td>Socket caído tras enviar y antes del acuse</td><td>El mensaje se queda «Enviando…».</td><td>Pasarlo a error con «Reintentar» (A6).</td></tr>
+<tr><td>Token caducado</td><td>Renovación proactiva a <code>expires_at − 60 s</code>. Si falla: HappyRobot corta ~60 s después de caducar, o manda <code>token-expired</code> → reconexión con token nuevo.</td><td>RF-13 y RF-14.</td></tr>
+<tr><td>App en segundo plano</td><td>Android: el socket sigue mientras vive el proceso (ping 20 s). Al volver, un intento si estaba en error de conexión.</td><td>iOS: ver §7.2. En ambos, si en segundo plano llega <code>session-closed</code>, al volver se ve el pie de cerrado.</td></tr>
+<tr><td>Mensaje duplicado</td><td>Solo se envía en <code>Ready</code>, y el botón y la tecla «Enviar» del teclado se desactivan al enviar. El reintento reutiliza el mismo <code>id</code>.</td><td><span class="b tbc">Por confirmar</span> si HappyRobot descarta duplicados por <code>id</code>. No reenviar nunca por cuenta propia sin acción del cliente.</td></tr>
+<tr><td>Respuesta lenta</td><td>Aviso a los 15 s; error a los 45 s; la respuesta tardía se pinta.</td><td>RF-09 y RF-10. <span class="b tbc">Sin probar en el teléfono</span></td></tr>
+<tr><td>Sesión cerrada por el servidor</td><td><code>session-closed</code> → <code>Closed</code>.</td><td>RF-18.</td></tr>
+<tr><td>Respuesta vacía</td><td><code>response-end</code> sin texto y sin trozos: no se añade burbuja.</td><td>Igual.</td></tr>
+<tr><td>Trama desconocida o JSON inválido</td><td>Se ignora.</td><td>RNF-10.</td></tr>
+<tr><td>Texto de más de 1.000 caracteres</td><td>El campo corta en 1.000.</td><td>Igual (o avisar). <span class="b tbc">Por confirmar</span> el límite del workflow.</td></tr>
+<tr><td>El cliente cierra sesión con el chat abierto</td><td>No se cierra el chat.</td><td>RF-22.</td></tr>
+<tr><td>Rotación y cambios de configuración</td><td>La app está fijada en vertical; ante otros cambios (tamaño de letra, multiventana) el ViewModel sobrevive y la conversación sigue.</td><td>RNF-12.</td></tr>
+<tr><td>Reinicio del puente</td><td>Pierde el registro de sesiones: la siguiente renovación da 404 y se abre sesión nueva.</td><td>Igual que el 404.</td></tr>
+<tr><td>Varias pantallas de chat</td><td>Un transporte por ViewModel.</td><td>Un solo socket por pantalla (RNF-11).</td></tr>
+</tbody></table></div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s8-ios"><code>Lee la §8 (Casos límite) de especificacion-chat-nativo.html.
+Qué construir: el comportamiento de cada fila de la tabla en la columna «Qué debe hacer la app», incluidas la vuelta desde segundo plano (iOS suspende el socket: al volver a activo, como mucho un intento), la sesión nueva tras un 404 y el mensaje sin acuse tras una caída.
+Cubre RF-14 a RF-16, RF-20, RF-22, RNF-04, RNF-13.
+No supongas lo marcado «Por confirmar» (duplicados por id, reenvío al reconectar): aíslalo y pregúntame.
+Hecho cuando: cada fila tiene un test del reducer o un paso manual reproducible (modo avión, servidor simulado lento, reinicio del puente) con resultado.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s8-android"><code>Lee la §8 de especificacion-chat-nativo.html y recorre su tabla contra el prototipo.
+Qué construir: lo que falte en la columna «Qué debe hacer la app»: mensaje sin acuse tras caída (A6), cierre del chat al cerrar sesión (RF-22), aviso de conversación nueva tras 404 si lo aprobamos, y el comportamiento acordado si connected no llega.
+Cubre RF-14 a RF-16, RF-20, RF-22, RNF-04, RNF-13.
+No supongas lo «Por confirmar»: aíslalo y pregúntame.
+Tests: propón los casos, sin crearlos ni modificarlos hasta que lo confirme en ese turno.
+Hecho cuando: cada fila tiene un paso manual reproducible en el teléfono con resultado y el módulo compila.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section id="s9" aria-labelledby="h-s9">
+<h2 id="h-s9">9. Plan de pruebas</h2>
+<h3>Ya probado en Android</h3>
+<div class="tw"><table>
+<thead><tr><th>Qué</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Punta a punta en Galaxy A34 real, variante <em>development</em>: token real de la app → 200 del puente → socket conectado → respuesta del agente.</td><td><span class="b ok">Comprobado</span></td></tr>
+<tr><td>Latencia: 3 sesiones × 8 preguntas con <code>fast-gpt-5.4</code>.</td><td>Mediana 2,8 s, p90 3,5 s, máximo 4,4 s. Acuse ≈ 0,1 s; socket ≈ 1 s.</td></tr>
+<tr><td>Forma de la respuesta.</td><td>Un solo <code>response-chunk</code> antes de <code>response-end</code>.</td></tr>
+<tr><td>Renovación del token por el socket abierto.</td><td><code>token-refresh</code> → <code>token-refresh-ack</code>; HappyRobot no manda <code>token-refresh-required</code> y corta ~60 s tras caducar.</td></tr>
+<tr><td><code>heartbeat</code>.</td><td>Cada ~15 s.</td></tr>
+<tr><td>Tests unitarios y de integración (sin revisar y fuera de la rama compartida; los tiene Jose).</td><td>Reducer (17 casos), mapeo de tramas (6), mapeo del token (2), repositorio (4), casos de uso (7), <code>UiState</code> (3); transporte con MockWebServer (6). <span class="b tbc">No consta que se hayan ejecutado en CI</span></td></tr>
+</tbody></table></div>
+<p class="small">La especificación de Android lista más pruebas manuales (sin red, segundo plano, cierres, 403, rotación, TalkBack); no hay registro de sus resultados, así que van como pendientes abajo.</p>
+
+<h3>Lista de comprobación</h3>
+<p>Marca cada prueba cuando pase en tu plataforma. Las marcadas «Pendiente» no se han hecho todavía en ninguna.</p>
+<div id="testList">
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-01" data-check="T-01"><label for="c-T-01"><span class="id">T-01</span> Conversación de 3 turnos de punta a punta contra development</label></div><div class="ac"><span class="b ok">Probado en Android</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-02" data-check="T-02"><label for="c-T-02"><span class="id">T-02</span> Medir latencia: 20 preguntas, mediana y p90 del envío a response-end (RNF-01)</label></div><div class="ac"><span class="b ok">Probado en Android</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-03" data-check="T-03"><label for="c-T-03"><span class="id">T-03</span> Acumulación de varios response-chunk con un servidor simulado (RF-08)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-04" data-check="T-04"><label for="c-T-04"><span class="id">T-04</span> response-end con content sustituye al texto acumulado (RF-08)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-05" data-check="T-05"><label for="c-T-05"><span class="id">T-05</span> Renovación con TTL corto (120 s): 5 minutos sin corte (RF-13)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-06" data-check="T-06"><label for="c-T-06"><span class="id">T-06</span> token-expired y caída por caducidad: reconecta en la misma sesión (RF-14)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-07" data-check="T-07"><label for="c-T-07"><span class="id">T-07</span> Respuesta lenta (20 s): aviso a los 15 s (RF-09)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-08" data-check="T-08"><label for="c-T-08"><span class="id">T-08</span> Tiempo agotado (50 s): error a los 45 s y la respuesta tardía se pinta (RF-10)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-09" data-check="T-09"><label for="c-T-09"><span class="id">T-09</span> Modo avión a mitad de conversación: 4 intentos y error con contacto (RF-15)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-10" data-check="T-10"><label for="c-T-10"><span class="id">T-10</span> Vuelta a primer plano tras perder la conexión: un solo intento (RF-16)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-11" data-check="T-11"><label for="c-T-11"><span class="id">T-11</span> Segundo plano 2 minutos durante una respuesta y volver</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-12" data-check="T-12"><label for="c-T-12"><span class="id">T-12</span> Cuenta fuera de la lista de permitidos: 403 y texto correcto (RF-20)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-13" data-check="T-13"><label for="c-T-13"><span class="id">T-13</span> Token de la app no válido: 401 sin cerrar la sesión de la app (RF-20)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-14" data-check="T-14"><label for="c-T-14"><span class="id">T-14</span> Superar el cupo: 11 sesiones nuevas en una hora dan 429 (RF-20)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-15" data-check="T-15"><label for="c-T-15"><span class="id">T-15</span> Reiniciar el puente con un chat abierto: 404 al renovar y sesión nueva</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-16" data-check="T-16"><label for="c-T-16"><span class="id">T-16</span> Finalizar chat con confirmación y Nueva conversación (RF-17, RF-19)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-17" data-check="T-17"><label for="c-T-17"><span class="id">T-17</span> Cierre por inactividad del agente (RF-18)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-18" data-check="T-18"><label for="c-T-18"><span class="id">T-18</span> message-error y Reintentar sin burbujas duplicadas (RF-11)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-19" data-check="T-19"><label for="c-T-19"><span class="id">T-19</span> Socket caído tras enviar y antes del acuse: estado del mensaje</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-20" data-check="T-20"><label for="c-T-20"><span class="id">T-20</span> Mensaje de 1.000 caracteres y uno de 1.001 (RF-05)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-21" data-check="T-21"><label for="c-T-21"><span class="id">T-21</span> Enlaces, teléfono, email y copiar en una burbuja (RF-21)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-22" data-check="T-22"><label for="c-T-22"><span class="id">T-22</span> Cerrar sesión de usuario con el chat abierto (RF-22)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-23" data-check="T-23"><label for="c-T-23"><span class="id">T-23</span> Cambio de configuración a mitad de respuesta: rotación si la app la admite, tamaño de letra o multiventana (RNF-12)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-24" data-check="T-24"><label for="c-T-24"><span class="id">T-24</span> TalkBack / VoiceOver: conversación completa (RNF-03)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-25" data-check="T-25"><label for="c-T-25"><span class="id">T-25</span> Tamaño de letra máximo del sistema</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-26" data-check="T-26"><label for="c-T-26"><span class="id">T-26</span> Tema oscuro del sistema, si la app lo soporta</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-27" data-check="T-27"><label for="c-T-27"><span class="id">T-27</span> Logs de depuración sin el token ni la URL del socket (RNF-05)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-28" data-check="T-28"><label for="c-T-28"><span class="id">T-28</span> Trama desconocida y texto no JSON: sin efecto (RNF-10)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-29" data-check="T-29"><label for="c-T-29"><span class="id">T-29</span> Doble pulsación rápida en Enviar: un solo mensaje</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-30" data-check="T-30"><label for="c-T-30"><span class="id">T-30</span> Saludo: nunca aparecen dos saludos seguidos (RF-04)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-31" data-check="T-31"><label for="c-T-31"><span class="id">T-31</span> Tests unitarios del reducer y del mapeo de tramas en verde y revisados</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+<div class="req" data-test><div class="h"><input type="checkbox" id="c-T-32" data-check="T-32"><label for="c-T-32"><span class="id">T-32</span> Abrir y cerrar el chat 5 veces: 0 sockets abiertos (RNF-11)</label></div><div class="ac"><span class="b pend">Pendiente</span></div></div>
+</div>
+
+<details class="build">
+<summary>Prompt para construir esta parte</summary>
+<p class="small">Adjunta este fichero a la sesión de Claude. Con «Ambas» se ven las dos variantes.</p>
+<div data-platform="ios"><h4>iOS</h4>
+<pre class="code prompt" id="p-s9-ios"><code>Lee la §9 (Plan de pruebas) de especificacion-chat-nativo.html.
+Qué construir: tests XCTest del reducer (una prueba por transición de §4) y de las tramas (§3.4), un doble del transporte para probar el modelo de vista sin red, y la ejecución de T-01 a T-32 en simulador o dispositivo.
+Cubre la verificación de todos los RF y RNF.
+No marques una prueba como pasada sin haberla ejecutado; si no se puede hacer en iOS, explica por qué.
+Hecho cuando: los tests pasan con el comando de pruebas del proyecto y me entregas la lista T-01…T-32 con resultado (pasa / falla / no aplica) para exportarla desde la especificación.</code></pre>
+</div>
+<div data-platform="android"><h4>Android</h4>
+<pre class="code prompt" id="p-s9-android"><code>Lee la §9 de especificacion-chat-nativo.html.
+Qué construir: primero, pide a Jose los tests del prototipo de feature-support-chat (src/test y src/androidTest; no están en la rama compartida) y revísalos y dime qué cubren, qué falta (ViewModel con fakes, UI Compose) y qué no está alineado con el código (por ejemplo, token-expired). No los cambies ni crees nuevos sin mi confirmación en ese turno, y no los commitees hasta que los revise.
+Después, ejecuta ./gradlew :feature-support-chat:testDebugUnitTest y las pruebas manuales T-01…T-32 que se puedan hacer en el teléfono.
+Cubre la verificación de todos los RF y RNF.
+Hecho cuando: me entregas el resultado de los tests y la lista T-01…T-32 con pasa / falla / no aplica.</code></pre>
+</div>
+</details>
+</section>
+
+<!-- ============================ 10 ============================ -->
+<section id="s10" aria-labelledby="h-s10">
+<h2 id="h-s10">10. Qué está abierto</h2>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Estado</th><th>Quién decide</th></tr></thead>
+<tbody>
+<tr><td><strong>Streaming real</strong></td><td>Hoy un solo trozo. La documentación de HappyRobot no explica cómo activarlo. La app ya acumula trozos, así que no hay que cambiarla.</td><td>HappyRobot (pregunta de Jose)</td></tr>
+<tr><td><strong>Traspaso a una persona</strong></td><td>No implementado. Análisis: opción recomendada Bring Your Own Channel for Messaging de Salesforce + escalado «Generic Webhook» de HappyRobot; 4–7 semanas. Primero hay que saber quién atiende, en qué horario y con qué herramienta (en Omni-Channel no trabaja nadie con chats desde mayo de 2026). <span class="b tbc">Por confirmar</span> cómo llegan al socket los mensajes de la persona y si se distinguen del bot.</td><td>Voltio (negocio), luego Salesforce y HappyRobot</td></tr>
+<tr><td><strong>Endpoint de token en el backend</strong></td><td>Contrato listo (§3.2). Bloquea <em>internal</em> y producción.</td><td>Backend de Voltio</td></tr>
+<tr><td><strong>Quién ve el chat</strong></td><td>Campo <code>support_chat_provider</code> + flag remoto; documentar también <code>chat_enabled</code>, que no está en el contrato.</td><td>Backend y producto</td></tr>
+<tr><td><strong>Producción</strong></td><td>Nada en producción. Falta: workflow desplegado en staging y producción, endpoint, aviso legal, retención y contrato de encargo con HappyRobot.</td><td>Jose / Voltio, legal</td></tr>
+<tr><td><strong>Tests de Android</strong></td><td>Escritos, sin revisar y fuera de la rama compartida; los tiene Jose. Faltan ViewModel y UI.</td><td>Equipo Android</td></tr>
+<tr><td><strong>Historial entre sesiones</strong></td><td>No hay. HappyRobot solo da el historial de una sesión (<code>GET /chat/sessions/{id}/history</code>); entre sesiones haría falta guardarlo en el backend.</td><td>Producto</td></tr>
+<tr><td><strong>Adjuntos</strong></td><td>Fuera de v1 (el chat de Salesforce tampoco los permite). HappyRobot los admite como <code>artifacts</code> con subida previa.</td><td>Producto</td></tr>
+<tr><td>D3 · Cerrar la sesión en HappyRobot al finalizar</td><td>Hoy solo se cierra el socket. ¿Desde la app con el token o desde el backend?</td><td>Jose + backend</td></tr>
+<tr><td>D4 · Respuestas rápidas</td><td>Fijas en la app en v1.</td><td>Producto</td></tr>
+<tr><td>D5 · Nombre visible</td><td>«Voltio Chat».</td><td>Producto</td></tr>
+<tr><td>D6 · Aviso de IA y privacidad</td><td>Texto provisional.</td><td>Legal</td></tr>
+<tr><td>Saludo (RF-04)</td><td><span class="b pend">Decisión pendiente</span> ¿Saludo local o el mensaje inicial de HappyRobot? Hoy los textos no coinciden y no se sabe si el de HappyRobot llega por el socket.</td><td>Jose (puede verlo en el workflow)</td></tr>
+<tr><td>A2 · <code>connected</code> que no llega en 8 s</td><td><span class="b pend">Decisión pendiente</span> (a) Darlo por listo, como hace hoy el prototipo Android: puede perderse el primer mensaje e incumple RF-03. (b) Cerrar el socket y contarlo como intento fallido de la reconexión (RF-15). Afecta a §3.3, §4, RF-03 y §8.</td><td>Jose con los equipos de app</td></tr>
+<tr><td>A8 · «Reintentar» tras el tiempo agotado</td><td><span class="b pend">Decisión pendiente</span> Hoy el «Reintentar» del banner de error no fatal solo oculta el banner. (a) Dejarlo así: el cliente vuelve a escribir. (b) Reenviar la última pregunta. No afecta al «Reintentar» de la burbuja, que siempre reenvía su mensaje (RF-11).</td><td>Jose (producto)</td></tr>
+<tr><td>Tope de tandas de reconexión</td><td><span class="b pend">Decisión pendiente</span> RF-15 fija 4 intentos por caída, pero no cuántas tandas seguidas puede haber si el socket vuelve a caer tras reconectar (A1, RNF-13). Falta el número.</td><td>Jose</td></tr>
+<tr><td>Vuelta a primer plano en iOS</td><td><span class="b pend">Decisión pendiente</span> iOS suele volver en <code>Ready</code> con el socket muerto. ¿Un solo intento (RF-16) o la tanda de 4 de una caída (RF-15)? En Android, el intento único solo se hace desde <code>Failed(CONNECTION_FAILED)</code> y si había sesión.</td><td>Jose con el equipo iOS</td></tr>
+<tr><td>Flag por entorno</td><td><span class="b pend">Decisión pendiente</span> Android lo enciende solo en <em>development</em>; su especificación pedía también <em>internal</em>; en iOS no está definido. Con el flag remoto encendido en <em>production</em>, la entrada apuntaría a un endpoint que aún no existe.</td><td>Jose</td></tr>
+<tr><td>Parámetros de la analítica (RNF-08)</td><td>Faltan los nombres y valores permitidos de los parámetros de cada evento y la herramienta de cada plataforma.</td><td>Producto o analítica</td></tr>
+<tr><td>Avisos de §8 sin texto</td><td>§8 recomienda avisar de «conversación nueva» tras un 404 y marcar una respuesta incompleta, pero §6 no tiene esos textos. O se dan los textos o pasan a «fuera de v1».</td><td>Producto</td></tr>
+<tr><td>Valoración al cerrar</td><td>Existía con Salesforce; con el chat nuevo depende de que <code>/api/v1/chat-rating/*</code> sepa el proveedor.</td><td>Backend y producto</td></tr>
+<tr><td>Apps nativas en HappyRobot</td><td>¿Exige el socket un <code>Origin</code> o dominio registrado? En la prueba Android funcionó; <span class="b tbc">por confirmar</span> que vale también para iOS y para producción.</td><td>HappyRobot</td></tr>
+<tr><td>Inactividad y límite de mensaje</td><td>Valor del tiempo de inactividad del agente y longitud máxima que acepta.</td><td>Jose (workflow)</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================ 11 ============================ -->
+<section id="s11" aria-labelledby="h-s11">
+<h2 id="h-s11">11. Para empezar con Claude</h2>
+<p>Prompt maestro por plataforma: con él, en teoría, Claude construye toda la funcionalidad de principio a fin, por fases y con un punto de control al final de cada una. Copia el de tu plataforma y adjunta este fichero (<code>especificacion-chat-nativo.html</code>) al empezar la sesión. Para trabajar solo una parte, usa el «Prompt para construir esta parte» del final de cada sección.</p>
+<div data-platform="ios">
+<h3>iOS: prompt maestro</h3>
+<pre class="code prompt" id="promptIos"><code>Papel y objetivo
+Eres el desarrollador iOS que construye, de principio a fin, el chat de soporte nativo de Voltio conectado a HappyRobot. Trabajas conmigo en este repositorio y yo reviso cada fase. El resultado es una pantalla nativa en una entrada aparte «Voltio Chat (prueba)» detrás de un flag; el chat de Salesforce no se toca (RF-01).
+
+Antes de escribir código
+1. Lee entera especificacion-chat-nativo.html (v1.3), adjunta. Es la fuente de verdad: §3 contratos, §4 estados, §5 requisitos RF-01…RF-24 y RNF-01…RNF-13, §6 interfaz y textos, §8 casos límite, §9 pruebas. El prototipo Android que cita es referencia de comportamiento, no código para traducir.
+2. Explora este proyecto y lee sus reglas (README, CONTRIBUTING, CLAUDE.md o equivalente). Resúmeme: versión mínima de iOS, UIKit o SwiftUI, patrón de arquitectura e inyección de dependencias, cliente HTTP y cómo añade «Authorization: token …» y lang/version/build, qué hace hoy con un 401, flags remotos, analítica, localización, navegación, cómo se abre el chat de Salesforce actual, dependencias disponibles y cómo se ejecutan los tests.
+3. Propón la arquitectura del chat dentro de ese proyecto (tipos, ficheros, dónde vive cada cosa) y espera mi visto bueno. No impongas una arquitectura distinta de la del proyecto.
+
+Contratos que no puedes inventar
+- POST {base}/api/v1/support-chat/token con cuerpo {origin_screen, session_id} y respuesta {token, expires_at, session_id, ws_url}; errores {error} con los códigos de §3.1.
+- WebSocket {ws_url}?token=…, sin cabeceras de Voltio; no enviar nada antes de connected; salientes message y token-refresh; entrantes las de §3.4; tipos y campos desconocidos se ignoran.
+- Lo marcado «Por confirmar» en la especificación: nunca lo supongas. Pregúntame o aíslalo en un único tipo o constante con nombre y un comentario «por confirmar», para que cambiarlo toque un solo sitio.
+
+Fases (al final de cada una para: enséñame qué has hecho, qué RF/RNF cubre, cómo lo has comprobado, y espera mi OK)
+0. Plan: ficheros, tipos, dependencias (ninguna nueva sin preguntarme) y riesgos.
+1. Dominio y contratos: modelos, errores, Codable del token y de las tramas, mapeo de códigos HTTP. Tests del mapeo.
+2. Transporte y token: cliente del endpoint con el cliente HTTP de la app (un 401 aquí no cierra la sesión del usuario). Transporte con URLSessionWebSocketTask (recomendado: un actor que publica eventos con AsyncStream; si el proyecto usa otro patrón, como Combine, RxSwift o TCA, propón el equivalente y espera mi OK) que descarta eventos de sockets viejos, no notifica cierres propios, ping cada 20 s, cierre 1000.
+3. Estado: reducer puro con todas las transiciones de §4 y sus tests; modelo de vista en el hilo principal (recomendado: @MainActor; si el proyecto usa otro patrón, propón el equivalente) con temporizadores cancelables y reloj inyectable (15 s, 45 s, reconexión 1/2/4/8 s con 4 intentos, renovación expires_at − 60 s con mínimo 5 s).
+4. Interfaz: componentes y estados de §6 con los textos exactos en el fichero de localización; accesibilidad de RNF-03; vistas previas por estado.
+5. Integración y flag: entrada «Voltio Chat (prueba)» solo con sesión iniciada y flag encendido (RF-01); URL base del token por configuración (desarrollo: &lt;URL_DEL_PUENTE&gt;, la da Jose); cerrar el chat al cerrar sesión (RF-22); analítica de RNF-08 sin texto de mensajes.
+6. Casos límite: cada fila de §8 demostrada (incluida la vuelta desde segundo plano: como mucho un intento).
+7. Pruebas: tests del reducer y de las tramas en verde; T-01…T-32 de §9 ejecutadas con resultado.
+
+Huecos del prototipo Android que no debes repetir
+- Saludo duplicado: un solo saludo (RF-04); pregúntame si local o el mensaje inicial de HappyRobot.
+- «Finalizar chat» que solo cierra el socket: deja el cierre de la sesión en HappyRobot detrás de una interfaz (D3) para activarlo cuando se decida.
+- Mensaje sin reenviar tras caída: si el socket cae antes del acuse, el mensaje pasa a error con «Reintentar».
+- Reconexión que no espera a connected: un intento solo es bueno al recibir connected, y no se encadenan tandas sin fin (RNF-13).
+- Cerrar sesión que no cierra el chat (RF-22) y ausencia de analítica (RNF-08).
+- token-expired con dos caminos: uno solo, renovar y reconectar.
+- Decide conmigo qué hacer si connected no llega en 8 s y si «Reintentar» tras tiempo agotado reenvía la pregunta.
+
+Terminado cuando
+- RF-01…RF-24 y RNF-01…RNF-13 cumplidos, o pendientes con motivo (las decisiones abiertas de §10).
+- T-01…T-32 de §9 con resultado; los tests del proyecto pasan.
+- El token de chat solo en memoria y fuera de logs; ninguna clave de HappyRobot en el proyecto; ningún texto visible escrito en el código; compila sin avisos nuevos.
+
+Reglas de trabajo
+- No hagas commits, ramas ni push sin que te lo pida.
+- No añadas dependencias sin preguntarme.
+- Textos en castellano y en recursos de localización.
+- Sin secretos ni URL reales en el código: &lt;URL_DEL_PUENTE&gt; va en configuración.
+- Si algo de la especificación choca con el proyecto, para y pregúntame.</code></pre>
+</div>
+<div data-platform="android">
+<h3>Android: prompt maestro</h3>
+<pre class="code prompt" id="promptAndroid"><code>Papel y objetivo
+Eres el desarrollador Android que deja terminado el chat de soporte nativo de Voltio conectado a HappyRobot en mutuamad-motor-android. Trabajas conmigo y yo reviso cada fase. El resultado es feature-support-chat listo para revisión, en una entrada aparte «Voltio Chat (prueba)» detrás del flag; el chat de Salesforce no se toca (RF-01).
+
+Antes de escribir código
+1. Lee entera especificacion-chat-nativo.html (v1.3), adjunta. Es la fuente de verdad: §3 contratos, §4 estados, §5 requisitos RF-01…RF-24 y RNF-01…RNF-13, §6 interfaz y textos, §7.1 huecos A1–A10, §8 casos límite, §9 pruebas.
+2. Lee el CLAUDE.md del repo, los skills que importa (docs/skills/) y docs/specs/feature-support-chat.md.
+3. Trae la rama app-voltio/prototype-support-chat-happyrobot (git fetch) y lee el prototipo: feature-support-chat/ y su cableado en app-voltio (flag, navegación, menú, DI, strings). Si esta especificación y docs/specs/feature-support-chat.md no coinciden, manda esta especificación. La URL del puente no está en el repo: va en la propiedad de Gradle supportChatBridgeUrl (en ~/.gradle/gradle.properties) y la facilita Jose. Los tests del prototipo no están en la rama. Es una referencia a mejorar, no a copiar: dime qué conservarías, qué cambiarías y por qué, y espera mi visto bueno.
+
+Contratos que no puedes inventar
+- POST {base}/api/v1/support-chat/token con cuerpo {origin_screen, session_id} y respuesta {token, expires_at, session_id, ws_url} (todos no nulos); errores {error} con los códigos de §3.1.
+- WebSocket {ws_url}?token=…, sin cabeceras de Voltio; no enviar antes de connected; salientes message y token-refresh; entrantes las de §3.4; desconocidos se ignoran.
+- Lo marcado «Por confirmar»: nunca lo supongas. Pregúntame o aíslalo en una constante o tipo con nombre y un comentario, para que cambiarlo toque un solo sitio.
+
+Fases (al final de cada una para: qué has hecho, qué RF/RNF cubre, cómo lo has comprobado; espera mi OK)
+0. Plan: matriz RF/RNF contra el prototipo con fichero:línea, y lista de commits pequeños.
+1. Dominio y contratos (commonMain): modelos, errores, DTO, mappers con nullabilidad del contrato.
+2. Transporte y token: Retrofit + NetworkCallExecutor para el token (cliente sin UnauthorizedInterceptor: un 401 no cierra la sesión de la app); OkHttp WebSocket como excepción documentada, sin logging ni cabeceras de Voltio, ping 20 s, cierre 1000, descarta eventos de sockets viejos.
+3. Estado: reducer puro en commonMain con todas las transiciones de §4; ViewModel con los temporizadores (15 s, 45 s, reconexión 1/2/4/8 s, renovación expires_at − 60 s).
+4. Interfaz: pantalla de §6 con core-ui, previews por estado.
+5. Integración y flag (cambios mínimos en app-voltio, regla de legacy): entrada «Voltio Chat (prueba)» con sesión y FEATURE_FLAG_SUPPORT_CHAT_NATIVE_ENABLED; SUPPORT_CHAT_TOKEN_BASE_URL por variante (development: &lt;URL_DEL_PUENTE&gt;); cerrar el chat al cerrar sesión (RF-22); analítica de RNF-08 con core-analytics, sin texto de mensajes.
+6. Casos límite: cada fila de §8 con un paso reproducible en el teléfono.
+7. Pruebas: propón los tests que faltan (ViewModel con fakes, UI Compose) y la revisión de los existentes; ejecuta T-01…T-32 de §9.
+
+Huecos del prototipo que no debes repetir (§7.1)
+- A1 reconexión que no espera a connected y puede encadenar tandas.
+- A3 cerrar sesión no cierra el chat; A4 sin analítica.
+- A5 «Finalizar chat» que no cierra la sesión en HappyRobot: déjalo detrás de una interfaz hasta decidir D3.
+- A6 mensaje sin acuse que se queda «Enviando…» tras una caída y no se puede reenviar.
+- A7 token-expired con dos caminos (reducer y ViewModel).
+- Saludo duplicado (RF-04): pregúntame si local o el mensaje inicial de HappyRobot.
+- Decide conmigo A2 (connected que no llega en 8 s), A8 («Reintentar» tras tiempo agotado) y si internal lleva el flag encendido.
+
+Reglas del CLAUDE.md que aplican siempre
+- KMP: nada de Android, OkHttp ni Retrofit en commonMain.
+- Rutas en data/remote/routing; un único SupportChatApiRoutes y un único RetrofitSupportChatApi.
+- Un único SupportChatUiState; *Ui en presentation/model y *UiState en presentation/state.
+- Compose con core-ui (TextRegular, ButtonNormal, ButtonBorder, TextFieldOutlined, DialogNormal…), dimensionResource y dimen en su bloque, colores del tema, textos en strings.xml, modifier como primer parámetro opcional, Screen → Body(UiStateContent) → SuccessContent, previews en el mismo fichero.
+- Sin imports sin uso; comentarios con «// ».
+- Tests: no crear ni modificar tests (test o androidTest) sin mi confirmación explícita en ese turno; si los creo o cambio, no se commitean hasta que los revise.
+- Commits solo cuando te lo pida: en inglés, uno por unidad lógica, sin referencias a Claude. No crees ramas ni MR por tu cuenta.
+
+Terminado cuando
+- RF-01…RF-24 y RNF-01…RNF-13 cumplidos, o pendientes con motivo (las decisiones abiertas de §10).
+- Compilan ./gradlew :feature-support-chat:assembleDebug y ./gradlew :app-voltio:assembleDevelopmentDebug; con tests aprobados, pasa ./gradlew :feature-support-chat:testDebugUnitTest.
+- T-01…T-32 de §9 con resultado en el teléfono.
+- El token de chat solo en memoria y fuera de logs; ninguna clave de HappyRobot ni URL real en el código; ningún texto visible literal.</code></pre>
+</div>
+</section>
+
+<!-- ============================ Anexo ============================ -->
+<section id="anexo" aria-labelledby="h-anexo">
+<h2 id="h-anexo">A. Fuentes y constantes</h2>
+<div class="tw"><table>
+<thead><tr><th>Contrato o dato</th><th>Fuente (fichero y líneas)</th></tr></thead>
+<tbody>
+<tr><td>Ruta, cuerpo, validaciones y errores del endpoint de token</td><td>Puente <code>server.js:25-31</code> (pantallas, UUID, cupos, 4 KB), <code>:123-126</code> (cabecera), <code>:315-367</code> (manejador), <code>:369-386</code> (rutas y 500/502); <code>README.md:19-28</code></td></tr>
+<tr><td>Validación contra el backend y datos que se quedan</td><td><code>server.js:156-251</code></td></tr>
+<tr><td>Llamadas a HappyRobot y <code>ws_url</code></td><td><code>server.js:255-311</code>; <code>.env.example</code> (TTL 900, entorno development, clúster EU)</td></tr>
+<tr><td>Contrato propuesto para backend</td><td><code>mutuamad-motor-android/docs/specs/feature-support-chat.md</code> §5.1–5.3 (líneas 189-301)</td></tr>
+<tr><td>DTO del token y petición</td><td><code>SupportChatTokenRequest.kt:6-12</code>, <code>SupportChatTokenResponse.kt:6-17</code>, <code>SupportChatApiRoutes.kt:3-5</code></td></tr>
+<tr><td>Tramas y tipos</td><td><code>SupportChatTransportFrame.kt:10-35</code>, <code>SupportChatTransportFrameMapper.kt:6-28</code></td></tr>
+<tr><td>Handshake, margen de 8 s, caídas</td><td><code>OkHttpSupportChatTransport.kt:45-57, 93-152, 154-164</code></td></tr>
+<tr><td>Máquina de estados</td><td><code>SupportChatReducer.kt:16-197</code>, <code>SupportChatUiState.kt:9-36</code>, <code>SupportChatConnectionState.kt</code></td></tr>
+<tr><td>Temporizadores, reconexión, renovación</td><td><code>SupportChatViewModel.kt:148-265</code></td></tr>
+<tr><td>Errores HTTP → dominio</td><td><code>DefaultSupportChatSessionsRepository.kt:29-47</code></td></tr>
+<tr><td>Clientes HTTP y socket</td><td><code>FeatureSupportChatAndroidModule.kt:22-71</code>; cabeceras de la app en <code>core-network/.../AuthHeadersInterceptor.kt:15-27</code></td></tr>
+<tr><td>Interfaz y textos</td><td><code>SupportChatScreen.kt</code>, <code>component/*.kt</code>, <code>res/values/strings.xml</code></td></tr>
+<tr><td>Protocolo comprobado antes en la web de pruebas</td><td><code>datos/voltio-chat-landing/public/app.js:140-232</code>, <code>README.md:92-106</code></td></tr>
+<tr><td>Latencia y modelo</td><td><code>datos/voltio-conocimiento-2026-12-07/comparacion-modelos.md</code> §7 (líneas 260-292)</td></tr>
+<tr><td>Mensaje inicial de HappyRobot</td><td><code>ronda-4-emojis.md</code> (líneas 59 y 89-96)</td></tr>
+<tr><td>Chat de Salesforce actual</td><td><code>datos/voltio-app-2026-12-07/fase1-chat-salesforce-actual.md</code> §2–3</td></tr>
+<tr><td>Opciones de integración, HappyRobot, riesgos</td><td><code>integracion-app.md</code> §2, §3.2, §5</td></tr>
+<tr><td>Traspaso a persona</td><td><code>traspaso-omnichannel.md</code></td></tr>
+<tr><td>Sixt</td><td><code>datos/chats-referencia-2026-12-07/norauto-sixt.md</code> §1 y §3</td></tr>
+</tbody></table></div>
+<p class="small">Datos que no están en ningún fichero y vienen de la prueba en el teléfono: acuse ≈ 0,1 s y conexión del socket ≈ 1 s.</p>
+</section>
+
+<footer>
+<p>Especificación técnica del chat de soporte nativo de Voltio · v1.3 · 08/12/2026 · Sin claves, tokens ni datos de clientes. La URL del puente la facilita Jose Zerpa.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Almacenamiento con alternativa en memoria ---------- */
+  var KEY = "voltio-chat-spec-v1";
+  var mem = {};
+  var canStore = (function () {
+    try { var t = "__t"; window.localStorage.setItem(t, t); window.localStorage.removeItem(t); return true; }
+    catch (e) { return false; }
+  })();
+  function load() {
+    if (!canStore) return mem;
+    try { return JSON.parse(window.localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function save(obj) {
+    mem = obj;
+    if (!canStore) return;
+    try { window.localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) { /* sin espacio */ }
+  }
+  var state = load();
+  state.checks = state.checks || {};
+  if (!canStore) {
+    document.getElementById("storageNote").textContent = "Este navegador no deja guardar: las casillas se perderán al cerrar. Usa «Exportar estado».";
+  }
+
+  /* ---------- Tema ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    themeBtn.textContent = t === "dark" ? "Tema claro" : "Tema oscuro";
+  }
+  applyTheme(state.theme || (mq && mq.matches ? "dark" : "light"));
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    state.theme = next; save(state); applyTheme(next);
+  });
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", function (e) { if (!state.theme) applyTheme(e.matches ? "dark" : "light"); });
+  }
+
+  /* ---------- Plataforma ---------- */
+  var platBtns = document.querySelectorAll("[data-plat]");
+  function applyPlat(p) {
+    document.body.classList.remove("plat-only-ios", "plat-only-android");
+    if (p === "ios") document.body.classList.add("plat-only-ios");
+    if (p === "android") document.body.classList.add("plat-only-android");
+    for (var i = 0; i < platBtns.length; i++) {
+      platBtns[i].setAttribute("aria-pressed", platBtns[i].getAttribute("data-plat") === p ? "true" : "false");
+    }
+    state.plat = p; save(state);
+    if (typeof runSearch === "function") runSearch();
+  }
+  for (var pb = 0; pb < platBtns.length; pb++) {
+    platBtns[pb].addEventListener("click", function () { applyPlat(this.getAttribute("data-plat")); });
+  }
+
+  /* ---------- Índice en móvil y sección activa ---------- */
+  var nav = document.getElementById("indice");
+  var navToggle = document.getElementById("navToggle");
+  navToggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a") && nav.classList.contains("open")) {
+      nav.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); navToggle.focus();
+    }
+  });
+  if ("IntersectionObserver" in window) {
+    var links = nav.querySelectorAll("a[href^='#']");
+    var byId = {};
+    for (var li = 0; li < links.length; li++) byId[links[li].getAttribute("href").slice(1)] = links[li];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && byId[en.target.id]) {
+          for (var k in byId) byId[k].classList.remove("active");
+          byId[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-60px 0px -70% 0px" });
+    document.querySelectorAll("main section, main h3[id]").forEach(function (s) { if (s.id) io.observe(s); });
+  }
+
+  /* ---------- Tramas: se leen de la tabla estática #frameTable ---------- */
+  function txt(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
+  var FRAMES = [].map.call(document.querySelectorAll("#frameTable tbody tr[data-frame]"), function (r) {
+    var code = r.querySelector(".fx-json code");
+    return { t: txt(r, ".fx-type"), dir: r.getAttribute("data-dir"), json: code ? code.textContent : "",
+      fields: txt(r, ".fx-fields"), when: txt(r, ".fx-when"), action: txt(r, ".fx-act"),
+      note: txt(r, ".fx-note").replace(/^Nota:\s*/, ""), src: txt(r, ".fx-src"), mark: r.getAttribute("data-mark") };
+  });
+  var MARKS = { ok: ["ok", "Comprobado en el prototipo"], tbc: ["tbc", "Hay campos por confirmar"] };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  var list = document.getElementById("frameList");
+  var detail = document.getElementById("frameDetail");
+  list.parentNode.hidden = false;
+  FRAMES.forEach(function (f, i) {
+    var li = document.createElement("li");
+    li.setAttribute("role", "presentation");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.id = "ftab-" + i;
+    b.setAttribute("aria-controls", "frameDetail");
+    b.setAttribute("aria-selected", "false");
+    b.tabIndex = -1;
+    b.innerHTML = "<span><code>" + esc(f.t) + "</code></span><span class='dir'>" + (f.dir === "out" ? "app → HR" : "HR → app") + "</span>";
+    b.addEventListener("click", function () { selectFrame(i, false); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var n = (i + (e.key === "ArrowDown" ? 1 : -1) + FRAMES.length) % FRAMES.length;
+        selectFrame(n, true);
+      }
+    });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+  function selectFrame(i, focus) {
+    var f = FRAMES[i];
+    var btns = list.querySelectorAll("button");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute("aria-selected", k === i ? "true" : "false");
+      btns[k].tabIndex = k === i ? 0 : -1;
+    }
+    if (focus) btns[i].focus();
+    detail.setAttribute("aria-labelledby", "ftab-" + i);
+    var m = MARKS[f.mark];
+    detail.innerHTML =
+      "<h4 style='margin-top:0'><code>" + esc(f.t) + "</code> <span class='small'>" + (f.dir === "out" ? "sale de la app hacia HappyRobot" : "llega de HappyRobot a la app") + "</span> <span class='b " + m[0] + "'>" + m[1] + "</span></h4>" +
+      "<pre class='code'><code>" + esc(f.json) + "</code></pre>" +
+      "<p><strong>Campos:</strong> " + esc(f.fields) + "</p>" +
+      "<p><strong>Cuándo:</strong> " + esc(f.when) + "</p>" +
+      "<p><strong>Qué debe hacer la app:</strong> " + esc(f.action) + "</p>" +
+      (f.note ? "<p class='note'>" + esc(f.note) + "</p>" : "") +
+      "<p class='small'>Fuente: <code>" + esc(f.src) + "</code></p>";
+    addCopyButtons(detail);
+  }
+  selectFrame(0, false);
+
+  /* ---------- Simulador ---------- */
+  /* Los pasos se leen de la lista estática #seqList */
+  var STEPS = [].map.call(document.querySelectorAll("#seqList li"), function (li) {
+    var code = li.querySelector(".sq-fr code");
+    return { txt: txt(li, ".sq-txt"), fr: code ? code.textContent : "", st: li.getAttribute("data-st"), ui: txt(li, ".sq-ui") };
+  });
+  var cur = -1;
+  var simText = document.getElementById("simText"), simFrame = document.getElementById("simFrame"),
+      simState = document.getElementById("simState"), simUi = document.getElementById("simUi"), simPos = document.getElementById("simPos");
+  function renderSim() {
+    var groups = document.querySelectorAll("#seqSvg .seq-step");
+    for (var g = 0; g < groups.length; g++) groups[g].classList.toggle("on", Number(groups[g].getAttribute("data-step")) === cur);
+    var sts = document.querySelectorAll("#stSvg .st");
+    var stName = cur < 0 ? "Idle" : STEPS[cur].st;
+    for (var s = 0; s < sts.length; s++) sts[s].classList.toggle("on", sts[s].id === "st-" + stName);
+    simPos.textContent = "Paso " + (cur + 1) + " de " + STEPS.length;
+    if (cur < 0) {
+      simText.textContent = "Pulsa «Paso siguiente».";
+      simFrame.textContent = "—";
+      simState.innerHTML = "<code>Idle</code>";
+      simUi.textContent = "Nada todavía.";
+    } else {
+      var st = STEPS[cur];
+      simText.textContent = (cur + 1) + ". " + st.txt;
+      simFrame.textContent = st.fr;
+      simState.innerHTML = "<code>" + esc(st.st) + "</code> <span class='small'>(resaltado en el diagrama de §4)</span>";
+      simUi.textContent = st.ui;
+    }
+    document.getElementById("simPrev").disabled = cur < 0;
+    document.getElementById("simNext").disabled = cur >= STEPS.length - 1;
+  }
+  document.getElementById("simNext").addEventListener("click", function () { if (cur < STEPS.length - 1) { cur++; renderSim(); } });
+  document.getElementById("simPrev").addEventListener("click", function () { if (cur >= 0) { cur--; renderSim(); } });
+  document.getElementById("simReset").addEventListener("click", function () { cur = -1; renderSim(); });
+  renderSim();
+
+  /* ---------- Lista de pruebas: estática en #testList ---------- */
+
+  /* ---------- Casillas y progreso ---------- */
+  var checks = document.querySelectorAll("input[data-check]");
+  function updateProgress() {
+    var rq = 0, rd = 0, tq = 0, td = 0;
+    for (var i = 0; i < checks.length; i++) {
+      var c = checks[i], isTest = /^T-/.test(c.getAttribute("data-check"));
+      if (isTest) { tq++; if (c.checked) td++; } else { rq++; if (c.checked) rd++; }
+      var box = c.closest(".req"); if (box) box.classList.toggle("done", c.checked);
+    }
+    document.getElementById("pReq").textContent = rd + "/" + rq;
+    document.getElementById("pTest").textContent = td + "/" + tq;
+    document.getElementById("pReqBar").style.width = (rq ? Math.round(rd * 100 / rq) : 0) + "%";
+    document.getElementById("pTestBar").style.width = (tq ? Math.round(td * 100 / tq) : 0) + "%";
+  }
+  for (var ci = 0; ci < checks.length; ci++) {
+    checks[ci].checked = !!state.checks[checks[ci].getAttribute("data-check")];
+    checks[ci].addEventListener("change", function () {
+      state.checks[this.getAttribute("data-check")] = this.checked; save(state); updateProgress();
+    });
+  }
+  updateProgress();
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("¿Desmarcar todas las casillas de este navegador?")) return;
+    state.checks = {}; save(state);
+    for (var i = 0; i < checks.length; i++) checks[i].checked = false;
+    updateProgress();
+  });
+  document.getElementById("exportBtn").addEventListener("click", function () {
+    var lines = ["Especificación del chat nativo de Voltio v1.3 · estado exportado el " + new Date().toLocaleString("es-ES"),
+                 "Plataforma seleccionada: " + (state.plat || "both"), ""];
+    for (var i = 0; i < checks.length; i++) {
+      var c = checks[i], lab = document.querySelector("label[for='" + c.id + "']");
+      lines.push((c.checked ? "[x] " : "[ ] ") + (lab ? lab.textContent.replace(/\s+/g, " ").trim() : c.getAttribute("data-check")));
+    }
+    lines.push("", "Requisitos: " + document.getElementById("pReq").textContent + " · Pruebas: " + document.getElementById("pTest").textContent);
+    var text = lines.join("\n");
+    copyText(text, document.getElementById("exportBtn"));
+    try {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+      a.download = "estado-chat-nativo.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    } catch (e) { /* solo copiado */ }
+  });
+
+  /* ---------- Copiar ---------- */
+  function copyText(text, btn) {
+    function done(ok) {
+      if (!btn) return;
+      var old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = ok ? "Copiado" : "No se pudo copiar";
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); return ok;
+    }
+  }
+  function addCopyButtons(scope) {
+    var pres = (scope || document).querySelectorAll("pre.code");
+    for (var i = 0; i < pres.length; i++) {
+      if (pres[i].id === "simFrame" || pres[i].classList.contains("sq-fr") || pres[i].querySelector(".copy")) continue;
+      (function (pre) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn copy"; b.textContent = "Copiar";
+        b.setAttribute("aria-label", "Copiar este bloque");
+        b.addEventListener("click", function () {
+          var code = pre.querySelector("code");
+          copyText((code || pre).textContent, b);
+        });
+        pre.appendChild(b);
+      })(pres[i]);
+    }
+  }
+  addCopyButtons(document);
+
+  /* ---------- Búsqueda ---------- */
+  var q = document.getElementById("q"), qCount = document.getElementById("qCount");
+  var hits = [], hitIdx = -1, timer = null;
+  function clearMarks() {
+    var ms = document.querySelectorAll("mark.hit");
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], p = m.parentNode;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    }
+    hits = []; hitIdx = -1;
+  }
+  function hiddenByPlatform(el) {
+    var p = el.closest ? el.closest("[data-platform]") : null;
+    if (!p) return false;
+    var cur = state.plat || "both";
+    return cur !== "both" && p.getAttribute("data-platform") !== cur;
+  }
+  function runSearch() {
+    clearMarks();
+    var term = (q.value || "").trim();
+    if (term.length < 2) { qCount.textContent = term ? "Escribe al menos 2 letras." : ""; return; }
+    var lower = term.toLowerCase();
+    var main = document.getElementById("contenido");
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var el = n.parentNode;
+        if (!el || el.closest("svg, script, style, button, mark")) return NodeFilter.FILTER_REJECT;
+        if (hiddenByPlatform(el)) return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.toLowerCase().indexOf(lower) >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, low = text.toLowerCase(), pos = 0, idx, frag = document.createDocumentFragment();
+      while ((idx = low.indexOf(lower, pos)) >= 0) {
+        if (idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+        var m = document.createElement("mark");
+        m.className = "hit"; m.textContent = text.slice(idx, idx + term.length);
+        frag.appendChild(m); hits.push(m);
+        pos = idx + term.length;
+      }
+      if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    qCount.textContent = hits.length ? hits.length + " coincidencias. Intro o ↓ para la siguiente." : "Sin coincidencias.";
+    if (hits.length) goHit(0);
+  }
+  window.runSearch = runSearch;
+  function goHit(i) {
+    if (!hits.length) return;
+    if (hitIdx >= 0 && hits[hitIdx]) hits[hitIdx].classList.remove("cur");
+    hitIdx = (i + hits.length) % hits.length;
+    var h = hits[hitIdx];
+    var d = h.closest("details"); if (d) d.open = true;
+    h.classList.add("cur");
+    h.scrollIntoView({ block: "center" });
+    qCount.textContent = (hitIdx + 1) + " de " + hits.length + " coincidencias.";
+  }
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(runSearch, 250); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); if (hits.length) goHit(hitIdx + (e.shiftKey ? -1 : 1)); else runSearch(); }
+  });
+  document.getElementById("qNext").addEventListener("click", function () { if (hits.length) goHit(hitIdx + 1); else runSearch(); });
+
+  /* ---------- Plataforma guardada (después de definir la búsqueda) ---------- */
+  applyPlat(state.plat || "both");
+
+  /* ---------- Impresión: desplegar todo ---------- */
+  var reopened = [];
+  window.addEventListener("beforeprint", function () {
+    reopened = [];
+    document.querySelectorAll("details").forEach(function (d) { if (!d.open) { d.open = true; reopened.push(d); } });
+  });
+  window.addEventListener("afterprint", function () { reopened.forEach(function (d) { d.open = false; }); reopened = []; });
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

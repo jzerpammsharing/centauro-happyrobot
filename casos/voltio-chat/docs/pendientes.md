@@ -1,6 +1,6 @@
 # Pendientes del caso Voltio Chat
 
-Estado a 08/12/2026. Lo que está resuelto se marca con [x] y fecha.
+Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 
 ## Con Voltio (validar el contenido)
 - [ ] **Las 21 dudas** de `conocimiento/pendiente-de-validar.md`: precios (sí o no), parkings, zonas y Boadilla, blog
@@ -18,7 +18,8 @@ Estado a 08/12/2026. Lo que está resuelto se marca con [x] y fecha.
       clientes reales; `docs/informes/app/integracion-app.md`, pregunta 13).
 
 ## Prompt
-- [ ] **Regla de emojis y emoji en el saludo (D-014):** sin desplegar; revisar las regresiones R3-08 y MT25 antes de
+- [ ] **Regla de emojis y emoji en el saludo (D-014):** estado sin cerrar por escrito. El 09/12 el árbol de la rama
+      tenía el saludo con 👋 y ninguna regla de emojis en el prompt, que no había cambiado desde la ronda 3. Antes: sin desplegar; revisar las regresiones R3-08 y MT25 antes de
       decidir. Al cerrarla, copiar la v3 en `prompts/voltio-chat/v3/` y actualizar `workflows.md`.
 - [ ] Pruebas que `fast-gpt-5.4` no pasa siempre: R3-15 (confirma un paso de pantalla no documentado: «pulsa el
       lápiz»), R3-14, R3-09, R3-17, MT06 y MT14 (`docs/pruebas/comparacion-modelos.md`, §7).
@@ -41,14 +42,42 @@ Estado a 08/12/2026. Lo que está resuelto se marca con [x] y fecha.
 - [ ] **Endpoint del backend de Voltio** `POST /api/v1/support-chat/token` (bloquea el prototipo en la app). Cuando
       exista, apagar el puente de Railway (`servicios/puente/`).
 - [ ] Que la API de chat acepte el WebSocket desde la app (pregunta 7 de `integracion-app.md`).
-- [ ] **Chat nativo** (`feature-support-chat`, repo `mutuamad-motor-android`): está sin commitear. Faltan sus tests
+- [ ] **Chat nativo** (`feature-support-chat`, repo `mutuamad-motor-android`): subido a GitLab el 09/12 en las ramas
+      `app-voltio/prototype-support-chat-happyrobot` (texto) y `app-voltio/prototype-support-chat-voice` (texto y
+      voz con Vera), sin merge request. Faltan sus tests
       (`src/test` y `src/androidTest`), que en ese repo solo se escriben con confirmación expresa, y el ticket de
       Jira (`VOL`).
-- [ ] `ALLOWED_CUSTOMER_IDS` del puente está vacío: todo devuelve 403 hasta que se rellene en Railway.
+- [ ] `ALLOWED_CUSTOMER_IDS` del puente: añadir en Railway los `customer_id` de los usuarios de prueba del equipo
+      de la app; quien no esté en la lista recibe 403 (lista actual sin revisar el 09/12).
+- [ ] **Quién cierra la sesión** al pulsar «Finalizar chat» (D3 de la especificación, D-016): sin decidir.
+- [ ] Actualizar la especificación (`docs/spec-app/`) con los puntos del protocolo ya confirmados (D-016) y ver en el
+      cable `response-end` y el formato de `expires_at`.
+- [ ] Decisiones A2 y A8 de la especificación.
+- [ ] Voz en el puente desplegado: comprobar que tiene `HAPPYROBOT_VOICE_WORKFLOW_ID` y el código de voz.
 - [ ] El APK del emulador sigue apuntando al deployment `VoltioChatIAAgent` del sandbox hasta que se reinstale
       (`docs/informes/app/fase1-chat-salesforce-actual.md`).
 - [ ] Landing: si el agente también saluda en su primera respuesta, el saludo sale dos veces (quitar `GREETING` de
       `servicios/landing/public/app.js`).
+
+## Voz (D-017, D-018)
+- [ ] **Medir la latencia de voz** con `fast-gpt-5.4` con una llamada real desde la app. Con `gpt-4.1` se vieron unos
+      22 s entre pregunta y respuesta en un run de Vera · Voz.
+- [ ] MT18 en voz (0/3): no aprovecha los datos que el cliente ya dio y sugiere adjuntar una captura; el chat hace
+      2/3. MT14 (0/3) falla igual en el chat: hueco de contenido (Voltio Rent, Lleno/Lleno).
+- [ ] Juego completo de pruebas de voz: hoy solo hay 10 de las 54, creadas en la rama y fuera de commit.
+- [ ] **Una sola fuente de conocimiento:** cambiar el `<conocimiento>` escrito dentro del prompt de chat por el
+      componente «Conocimiento Voltio» y repetir las 54 pruebas.
+- [ ] Si el chat de texto se presenta como Vera: la tarjeta de la app dice «Hola, soy Vera» y el prompt de chat
+      sigue siendo «el asistente», sin nombre; el agente del nodo se llama «Paul».
+- [ ] Inactividad y duración de la sesión de chat: valores por defecto (una sesión se cerró a los 2 min el 08/12).
+- [ ] Quitar «(prototipo)» de los nombres de los dos flujos que se quedan.
+- [ ] La web de demostración de Vera (`personaje2d/hr`) no está en ningún repositorio.
+
+## Web pública (D-019)
+- [ ] Prueba del widget contra development: poner la clave de HappyRobot en el `.env` local de `servicios/widget/`.
+- [ ] Decidir D1–D10 de `servicios/widget/diseno.md` (widget propio u oficial, canal web en el prompt, alojamiento,
+      clave propia, límites, textos legales, voz en la web).
+- [ ] Publicar el servidor del widget, pedir a la agencia sus dominios y darle la guía con la URL real.
 
 ## Salesforce (solo si se quieren herramientas o traspaso a persona)
 - [ ] **Usuario de integración** y External Client App en la org de Voltio (quedan 2 licencias Salesforce Integration

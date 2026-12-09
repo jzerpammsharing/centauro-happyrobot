@@ -1,0 +1,15 @@
+{
+  "name": "voltio-chat-widget-voz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Módulo de voz del widget (Vera en Rive + llamada de HappyRobot). Se compila a ../public/voz.js",
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "devDependencies": {
+    "@happyrobot-ai/sdk": "0.3.1",
+    "@rive-app/webgl2": "2.58.0",
+    "livekit-client": "2.26.2",
+    "vite": "8.4.2"
+  },
+  "license": "UNLICENSED"
+}

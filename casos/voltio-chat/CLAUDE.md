@@ -19,6 +19,11 @@ teléfono o a cliente@voltio.com (desde el chat no se abren casos).
 |---|---|---|---|
 | Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **Solo en development, nada en producción.** Deployment `dbd0763`: prompt v2 (ronda 3) + `fast-gpt-5.4` (D-010). En curso y sin desplegar: regla de emojis y emoji en el saludo (D-014) |
 
+| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **Solo en development.** Deployment `bf3afee` (09/12/2026): prompt de voz v1 + `fast-gpt-5.4` (D-018). Personaje «Vera» |
+
+Son la única pareja que se usa en iOS, Android y web (D-017). Los flujos «Vera · Chat» y «Vera · Voz» están
+archivados. **Quien recoge el trabajo empieza por `docs/traspaso.md`.**
+
 Nodo que importa: «Prompt» (`01a2518b-303f-7614-b7b2-60d011c8f1c2`, agente de texto). Detalle de despliegues, modelo y
 versiones del prompt: `docs/workflows.md`.
 
@@ -36,6 +41,11 @@ versiones del prompt: `docs/workflows.md`.
 | `docs/informes/` | Agentforce (conexión, agente paralelo, plataformas, brechas), app (integración, traspaso a Omni-Channel, chat actual), herramientas de Salesforce, consolidado de casos de correo y chats de referencia (Norauto, Sixt) |
 | `docs/explicacion-prompt/`, `docs/web-validacion/` | Página que explica el prompt y web con las dudas para Voltio |
 | `scripts/impacto.py` | Estimación de cuánto subiría la resolución con cada herramienta (lee los `.json` de `docs/pruebas/`) |
+| `prompts/voltio-voz/<versión>/` | Prompt del flujo de voz (v0: bloque de voz sobre el prompt de chat; v1: el actual) |
+| `docs/informes/voz/` | Comparación de Vera con Voltio, diferencias del prompt de voz con el de chat y pruebas de voz |
+| `docs/spec-app/` | Especificación del chat nativo para los equipos de iOS y Android (v1.3) y su prueba de plan |
+| `docs/traspaso.md` | Mapa para quien continúe: qué hay, dónde está y qué sigue |
+| `servicios/widget/` | Widget de una etiqueta para la web pública y su servidor de tokens (D-019; sin desplegar) |
 | `servicios/landing/` | Landing de pruebas internas (Node, Railway), con contraseña, contra el entorno development |
 | `servicios/puente/` | Puente provisional que emite tokens de chat para la app de Voltio (Node, Railway) |
 
@@ -64,7 +74,10 @@ veces esas rutas: son del crudo de `datos/`.
   (pendientes).
 - **Servicios de Railway:** el código vive aquí; los secretos (`APP_PASSWORD`, `HAPPYROBOT_API_KEY`,
   `ALLOWED_CUSTOMER_IDS`) solo en las variables de Railway o en un `.env` local, nunca en el repo.
-- **Chat nativo de la app:** módulo `feature-support-chat` en el repo `mutuamad-motor-android` (sin commitear; spec
+- **Voz:** el prompt de voz tiene que decir lo mismo que el de chat; solo se admiten las adaptaciones que exige la
+  voz (D-018). Al cambiar una regla de contenido en uno, se cambia en el otro.
+- **Chat nativo de la app:** módulo `feature-support-chat` en el repo `mutuamad-motor-android` (ramas
+  `app-voltio/prototype-support-chat-happyrobot` y `app-voltio/prototype-support-chat-voice`, sin merge request; spec
   en `docs/specs/feature-support-chat.md` de ese repo). Allí rigen sus propias reglas (commits en inglés, tests solo
   con confirmación).
 - **Salesforce de Voltio:** solo lectura. La credencial de Salesforce del espacio de HappyRobot es la de Centauro y

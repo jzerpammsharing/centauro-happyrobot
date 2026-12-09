@@ -1,7 +1,9 @@
 // Puente provisional para el chat nativo de Voltio (feature-support-chat).
 //
 // Implementa el mismo contrato que tendrá el backend de Voltio:
-//   POST /api/v1/support-chat/token  (Authorization: token <token de la app>)
+//   POST /api/v1/support-chat/token        (Authorization: token <token de la app>)
+//   POST /api/v1/support-chat/voice-token  (igual, para la llamada de voz con Vera; solo si hay
+//                                           HAPPYROBOT_VOICE_WORKFLOW_ID)
 // 1. Valida el token de la app contra el backend de Voltio (POST /api/reload).
 // 2. Comprueba que el cliente está en la lista de permitidos y no se pasa del límite.
 // 3. Con la clave de HappyRobot crea el token de chat (con la identidad en `data`) y, si hace falta, la sesión.
@@ -28,6 +30,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // expires_at y tras cada reconexión) llevan su propio cupo, más amplio.
 const RATE_LIMIT_PER_HOUR = 10;
 const RENEWAL_LIMIT_PER_HOUR = 120;
+// Llamadas de voz por cliente y hora (cada una abre una sala de LiveKit con el agente).
+const VOICE_LIMIT_PER_HOUR = 6;
 const MAX_BODY_BYTES = 4096;
 
 const config = {
@@ -38,6 +42,9 @@ const config = {
   env: process.env.HAPPYROBOT_ENV || "development",
   apiBase: CLUSTERS[(process.env.HAPPYROBOT_CLUSTER || "eu").toLowerCase()] || CLUSTERS.eu,
   tokenTtl: Math.min(Math.max(Number(process.env.TOKEN_TTL) || 900, 60), 3600),
+  voiceWorkflowId: process.env.HAPPYROBOT_VOICE_WORKFLOW_ID || "",
+  // LiveKit no renueva el token: es la duración máxima de una llamada.
+  voiceTokenTtl: Math.min(Math.max(Number(process.env.VOICE_TOKEN_TTL) || 600, 60), 3600),
   voltioApiBase: (process.env.VOLTIO_API_BASE || "").replace(/\/+$/, ""),
   allowedCustomerIds: new Set(
     (process.env.ALLOWED_CUSTOMER_IDS || "")
@@ -125,16 +132,19 @@ function appToken(req) {
   return match ? match[1] : null;
 }
 
-function rateKey(customerId, renewal) {
-  return `${customerId}:${renewal ? "renewal" : "session"}`;
+// kind: "session" (chat nuevo), "renewal" (renovación de chat) o "voice" (llamada).
+const LIMITS = { session: RATE_LIMIT_PER_HOUR, renewal: RENEWAL_LIMIT_PER_HOUR, voice: VOICE_LIMIT_PER_HOUR };
+
+function rateKey(customerId, kind) {
+  return `${customerId}:${kind === true ? "renewal" : kind === false ? "session" : kind}`;
 }
 
-function isRateLimited(customerId, renewal) {
-  const key = rateKey(customerId, renewal);
+function isRateLimited(customerId, kind) {
+  const key = rateKey(customerId, kind);
   const hourAgo = Date.now() - 60 * 60 * 1000;
   const recent = (issuedTokens.get(key) || []).filter((t) => t > hourAgo);
   issuedTokens.set(key, recent);
-  return recent.length >= (renewal ? RENEWAL_LIMIT_PER_HOUR : RATE_LIMIT_PER_HOUR);
+  return recent.length >= LIMITS[key.slice(key.lastIndexOf(":") + 1)];
 }
 
 function noteIssued(customerId, renewal) {
@@ -305,6 +315,27 @@ async function createSession(chatToken) {
   return happyRobot("POST", "/chat/sessions", { bearer: chatToken });
 }
 
+async function issueVoiceToken(identity, originScreen) {
+  if (config.mockHappyRobot) {
+    return { url: "wss://mock.livekit.invalid", token: `mock-voice-${crypto.randomUUID()}`, room_name: "mock", run_id: crypto.randomUUID() };
+  }
+  return happyRobot("POST", "/voice/tokens", {
+    bearer: config.apiKey,
+    body: {
+      workflow_id: config.voiceWorkflowId,
+      env: config.env,
+      ttl_seconds: config.voiceTokenTtl,
+      data: {
+        account_id: identity.customerId,
+        salesforce_id: identity.salesforceId,
+        first_name: identity.firstName,
+        lang: identity.lang,
+        origin_screen: originScreen,
+      },
+    },
+  });
+}
+
 function wsUrl(sessionId) {
   const wsBase = config.apiBase.replace(/^https:/, "wss:");
   return `${wsBase}/chat/sessions/${encodeURIComponent(sessionId)}/ws`;
@@ -366,14 +397,56 @@ async function handleToken(req, res) {
   });
 }
 
+// Token de voz: misma validación que el chat, cupo propio, sin sesiones que renovar.
+async function handleVoiceToken(req, res) {
+  if (!config.voiceWorkflowId && !config.mockHappyRobot) return sendJson(res, 503, { error: "voice_not_configured" });
+  const token = appToken(req);
+  if (!token) return sendJson(res, 401, { error: "unauthorized" });
+
+  const body = await readJsonBody(req);
+  const originScreen = body.origin_screen == null ? null : String(body.origin_screen);
+  if (originScreen !== null && !ORIGIN_SCREENS.has(originScreen)) {
+    return sendJson(res, 400, { error: "invalid_origin_screen" });
+  }
+
+  const identity = await voltioIdentity(token, req);
+  if (!identity) {
+    log("voice.denied", { reason: "unauthorized" });
+    return sendJson(res, 401, { error: "unauthorized" });
+  }
+  if (!config.allowedCustomerIds.has(identity.customerId)) {
+    log("voice.denied", { customer_id: identity.customerId, reason: "not_allowed" });
+    return sendJson(res, 403, { error: "not_allowed" });
+  }
+  if (isRateLimited(identity.customerId, "voice")) {
+    log("voice.denied", { customer_id: identity.customerId, reason: "rate_limited" });
+    return sendJson(res, 429, { error: "rate_limited" });
+  }
+
+  const voice = await issueVoiceToken(identity, originScreen);
+  noteIssued(identity.customerId, "voice");
+  log("voice.issued", { customer_id: identity.customerId, run_id: voice.run_id ?? null, mock: config.mockHappyRobot });
+
+  return sendJson(res, 200, {
+    url: voice.url,
+    token: voice.token,
+    room_name: voice.room_name,
+    run_id: voice.run_id,
+    expires_at: new Date(Date.now() + config.voiceTokenTtl * 1000).toISOString(),
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   const route = `${req.method} ${req.url.split("?")[0]}`;
   try {
     if (route === "GET /healthz") {
-      return sendJson(res, 200, { ok: true, env: config.env, mock: config.mockHappyRobot });
+      return sendJson(res, 200, { ok: true, env: config.env, mock: config.mockHappyRobot, voice: Boolean(config.voiceWorkflowId) });
     }
     if (route === "POST /api/v1/support-chat/token") {
       return await handleToken(req, res);
+    }
+    if (route === "POST /api/v1/support-chat/voice-token") {
+      return await handleVoiceToken(req, res);
     }
     return sendJson(res, 404, { error: "not_found" });
   } catch (err) {

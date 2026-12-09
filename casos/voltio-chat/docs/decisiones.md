@@ -20,6 +20,82 @@ Plantilla:
 
 ---
 
+## D-019 · 2026-12-09 · Widget para la web pública de Voltio (propuesta)
+- **Qué:** un widget propio que la agencia de la web nueva integra con una etiqueta `<script>` (botón flotante, panel
+  en Shadow DOM, sin dependencias) y un servidor de tokens para visitantes anónimos (lista de orígenes, límites por
+  IP y globales, tokens cortos). Incluye voz opcional con Vera, con el mismo diseño que el chat de la app. Código en
+  `servicios/widget/`; diseño y decisiones abiertas (D1–D10) en `servicios/widget/diseno.md`; guía de una página
+  para la agencia en `servicios/widget/integracion-agencia.md`.
+- **Por qué:** Jose quiere el mismo chat en la web y que la agencia lo integre «como algo de Zendesk». HappyRobot
+  tiene un widget oficial de una etiqueta, pero no deja poner aviso de IA y privacidad ni límites por IP, carga
+  Pusher y su aspecto no se controla (`diseno.md`, §1).
+- **Datos:** probado en el navegador solo con HappyRobot **simulado** (`npm run mock`). Sin probar contra development
+  (no había clave en local). Con token de API el chat funciona desde un origen no registrado en el nodo (comprobado
+  el 09/12 con la web de Vera).
+- **Afecta a:** nada desplegado. El prompt dice «dentro de la app», que en la web es falso (decisión D2 del diseño).
+- **Quién:** jzerpa (encargo); las decisiones D1–D10 del diseño están sin tomar.
+- **Estado:** propuesta; sin publicar ni entregar a la agencia.
+
+## D-018 · 2026-12-09 · El prompt de voz es el de chat con las adaptaciones mínimas de voz; `fast-gpt-5.4`
+- **Qué:** el prompt de «Voltio · Voz» se reescribe partiendo del prompt de chat: mismas reglas, límites,
+  derivaciones y conocimiento, y solo cambia lo que la voz obliga (canal hablado, Vera en femenino, sin listas ni
+  símbolos, frases literales dichas con naturalidad, teléfono y correo en voz alta, pedir que repita, despedirse y
+  colgar, contar la base sin leerla). Se añade la frase «Si te preguntan quién eres, dices que eres Vera, la
+  asistente virtual de Voltio» y el modelo del nodo pasa de `gpt-4.1` a `fast-gpt-5.4`.
+- **Por qué:** «debería responder a nivel de contenido lo mismo que el de texto, por lo cual solo debe tener
+  adaptaciones necesarias para la voz» (Jose). El prompt anterior era un bloque de voz pegado encima del prompt de
+  chat y se contradecía (masculino y femenino, listas, «te escribe»).
+- **Datos:** 10 de las 54 pruebas de la ronda 3 adaptadas a voz («VOZ …», en la rama `main`, fuera de commit).
+  Con `gpt-4.1` ×1: 7/10. Con `fast-gpt-5.4` ×3: 25/30 ejecuciones; 7 pruebas en 3/3, MT01 1/3, MT14 y MT18 0/3.
+  Detalle en `docs/informes/voz/voltio-voz-pruebas.md`; tabla de diferencias con el chat en
+  `docs/informes/voz/voltio-voz-diferencias-con-chat.md`. **Latencia de voz sin medir.**
+- **Afecta a:** «Voltio · Voz» v1 (`prompts/voltio-voz/v1/`); el anterior queda en `prompts/voltio-voz/v0/`.
+- **Quién:** jzerpa.
+- **Estado:** aplicada. Desplegada en development el 09/12/2026 («Deployment bf3afee», commit `01a25ca1-6949…`).
+  Vuelta atrás: reactivar «Deployment 6658675».
+
+## D-017 · 2026-12-09 · Una sola pareja de flujos para iOS, Android y web; los de Vera se archivan
+- **Qué:** se quedan «Voltio Chat (prototipo)» (texto) y «Voltio · Voz (prototipo, personaje animado)» (voz). Los
+  flujos «Vera · Chat» y «Vera · Voz» (demo web del personaje) se archivan: despliegue de development desactivado y
+  prefijo «[Archivado]» en el nombre (HappyRobot no tiene «archivar»; se deshace volviendo a desplegar). La web de
+  demostración de Vera pasa a usar los dos flujos que se quedan (solo cambian dos variables de su servidor).
+- **Por qué:** había cuatro flujos que hacían casi lo mismo. La comparación
+  (`docs/informes/voz/comparacion-vera-voltio.md`) dice que los cuatro llevan el mismo conocimiento del 07/12, sin
+  contradicciones; que el chat de Voltio es mejor para la app (da por hecho que el cliente la tiene) y es el único
+  con pruebas; y que el de Vera · Voz estaba mejor escrito para voz pero hablaba de una web de demostración.
+- **Datos:** el conocimiento de Voltio Chat va dentro del prompt; Voltio · Voz usa el componente de prompt
+  «Conocimiento Voltio» v1 (copia literal salvo 17 espacios duros). Si se actualiza uno, el otro no se entera.
+- **Afecta a:** los cuatro flujos; el componente «Conocimiento Voltio» no se toca y no se puede borrar mientras lo
+  use Voltio · Voz.
+- **Quién:** jzerpa.
+- **Estado:** aplicada el 09/12/2026.
+
+## D-016 · 2026-12-09 · Puntos del protocolo confirmados al equipo de la app
+- **Qué:** respuestas a las dudas del equipo que hace la app Android integrada, sacadas del SDK público
+  `@happyrobot-ai/sdk` 0.3.1 (tipos de `chat.types.d.ts`) y del código del puente:
+  - `message-ack` devuelve el id del cliente en `id` (no hay `message_id`) y el id del servidor en `message.id`.
+  - `response-end.content` es el texto final completo: se sustituye la burbuja si no viene vacío; nunca se añade.
+  - `expires_at` es una cadena ISO-8601 que el puente pasa tal cual desde HappyRobot: se lee de forma tolerante.
+  - No hay longitud máxima documentada; los 1.000 caracteres son decisión nuestra.
+  - Cerrar la sesión: hoy nadie la cierra en HappyRobot. Recomendación: la app llama a
+    `POST /chat/sessions/{id}/close` con el token de chat como Bearer y luego cierra el socket con 1000, ignorando
+    fallos.
+- **Por qué:** la especificación v1.3 los dejaba como «por confirmar».
+- **Datos:** `response-end` y el formato exacto de `expires_at` **no se han visto en el cable**, solo en el SDK.
+  El puente está arriba, en development y no simulado (`/healthz`, 09/12); valida contra el backend `mutua-dev`.
+- **Afecta a:** `docs/spec-app/especificacion-chat-nativo.html` (sin actualizar todavía con estos puntos).
+- **Quién:** jzerpa. Quién cierra la sesión (D3 de la especificación) lo decide «Jose + backend»: sin decidir.
+- **Estado:** comunicada al equipo; especificación pendiente de actualizar.
+
+## D-015 · 2026-12-08 · Especificación para los equipos de iOS y Android
+- **Qué:** una web interactiva (`docs/spec-app/especificacion-chat-nativo.html`, v1.3) con los requisitos del chat
+  nativo y un prompt tipo por plataforma para que cada equipo lo construya con Claude. La comprobación de que el
+  prompt da el resultado esperado está en `docs/spec-app/prueba-de-plan.md`.
+- **Por qué:** los equipos de app programan ellos la integración; el prototipo de Android solo es la referencia.
+- **Afecta a:** las apps. En los documentos que salen a terceros la URL del puente va como `<URL_DEL_PUENTE>`.
+- **Quién:** jzerpa.
+- **Estado:** entregada a los equipos. Decisiones abiertas de la especificación: A2, A8 y D3.
+
 ## D-014 · 2026-12-08 · Regla de emojis y emoji en el saludo inicial (en curso)
 - **Qué:** añadir al prompt una regla sobre el uso de emojis y un emoji en el saludo inicial. Pruebas `EMOJI-01` a
   `EMOJI-03` creadas en la rama.
