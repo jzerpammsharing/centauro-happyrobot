@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera · asistente de Voltio (HappyRobot)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="main">
+  <section class="stage">
+    <canvas id="vera" width="1000" height="1000" aria-label="Vera, asistente de Voltio"></canvas>
+    <div class="modes" role="tablist" aria-label="Cómo hablar con Vera">
+      <button id="m-chat" role="tab" class="sel" aria-selected="true">Chat</button>
+      <button id="m-voz" role="tab" aria-selected="false">Voz</button>
+    </div>
+    <p id="status" class="status" role="status">Cargando…</p>
+
+    <div id="p-chat" class="panel">
+      <ol id="chatlog" class="chatlog" aria-live="polite"></ol>
+      <form id="chatform" class="textform">
+        <input id="chatinput" type="text" placeholder="Escribe a Vera…" autocomplete="off" maxlength="1000">
+        <button class="primary small">Enviar</button>
+      </form>
+      <button id="chatend" class="link" hidden>Terminar chat</button>
+    </div>
+
+    <div id="p-voz" class="panel" hidden>
+      <div class="actions">
+        <button id="call" class="primary">Llamar a Vera</button>
+        <button id="mute" hidden>Silenciar micro</button>
+      </div>
+      <ol id="voicelog" class="log"></ol>
+    </div>
+  </section>
+
+  <details class="debug" id="debug" open>
+    <summary>Depuración</summary>
+    <dl class="readout">
+      <dt>modo</dt><dd id="r-mode">chat</dd>
+      <dt>visema</dt><dd id="r-viseme">0 X</dd>
+      <dt>estado</dt><dd id="r-state">0 reposo</dd>
+      <dt>boca</dt><dd id="r-source">—</dd>
+      <dt>agente</dt><dd><meter id="r-vol" min="0" max="1" value="0"></meter></dd>
+      <dt>micro</dt><dd><meter id="r-mic" min="0" max="1" value="0"></meter></dd>
+      <dt>fps</dt><dd id="r-fps">—</dd>
+      <dt>texto</dt><dd id="r-text">—</dd>
+      <dt>latencias</dt><dd id="r-lat">—</dd>
+      <dt>llegó</dt><dd id="r-seen">—</dd>
+    </dl>
+
+    <h3>Lip sync en voz</h3>
+    <div class="row" id="f-lip"></div>
+    <h3>Forzar visema</h3>
+    <div class="row" id="f-viseme"></div>
+    <h3>Forzar estado</h3>
+    <div class="row" id="f-state"></div>
+    <h3>Emoción</h3>
+    <div class="row" id="f-emotion"></div>
+    <h3>Mirada</h3>
+    <label>lookX <input id="f-lookx" type="range" min="-1" max="1" step="0.01" value="-0.65"></label>
+    <label>lookY <input id="f-looky" type="range" min="-1" max="1" step="0.01" value="0"></label>
+    <label class="check"><input id="f-autolook" type="checkbox" checked> automática según el estado</label>
+
+    <h3>Pruebas sin red</h3>
+    <div class="row">
+      <button id="t-phrase">Frase de prueba</button>
+      <button id="t-audio">Audio local (a + b)</button>
+      <button id="t-bursts">Ráfagas (latencia)</button>
+    </div>
+    <pre id="t-out" class="out"></pre>
+  </details>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

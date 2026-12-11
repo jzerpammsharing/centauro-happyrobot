@@ -24,7 +24,7 @@ correo de atención. **Nada está en producción: todo corre en el entorno devel
 | Landing de pruebas | `servicios/landing/`; Railway, proyecto `voltio-chat-pruebas`, servicio `chat` | Publicada, con contraseña |
 | Puente para las apps | `servicios/puente/`; mismo proyecto, servicio `support-chat-bridge` | Publicado; solo atiende a los `customer_id` de su lista |
 | Widget para la web | `servicios/widget/` | Sin publicar; probado con HappyRobot simulado (D-019) |
-| Web de demostración de Vera | Carpeta `personaje2d/hr` en el equipo de Jose (**no es un repositorio**); Railway, servicio `vera` | Publicada; usa los dos flujos de Voltio |
+| Web de demostración de Vera | `servicios/vera-demo/` (desde el 11/12/2026); Railway, servicio `vera`. Aprendizajes para reutilizarla: `docs/aprendizajes-personaje-chat-voz.md` | Publicada; usa los dos flujos de Voltio |
 | Chat nativo de Android (prototipo) | Repo `mutuamad-motor-android` en GitLab, módulo `feature-support-chat`; ramas `app-voltio/prototype-support-chat-happyrobot` (texto) y `app-voltio/prototype-support-chat-voice` (texto y voz con Vera) | Subidas, sin merge request; sin tests |
 | Especificación para iOS y Android | `docs/spec-app/` | v1.3 entregada; faltan por volcar los puntos de D-016 |
 | Informes de Agentforce, app, Salesforce, Sixt y Norauto | `docs/informes/` | Cerrados |

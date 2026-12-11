@@ -71,7 +71,10 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       sigue siendo «el asistente», sin nombre; el agente del nodo se llama «Paul».
 - [ ] Inactividad y duración de la sesión de chat: valores por defecto (una sesión se cerró a los 2 min el 08/12).
 - [ ] Quitar «(prototipo)» de los nombres de los dos flujos que se quedan.
-- [ ] La web de demostración de Vera (`personaje2d/hr`) no está en ningún repositorio.
+- [x] La web de demostración de Vera está en `servicios/vera-demo/` desde el 11/12/2026. Lo publicado en Railway
+      salió de la carpeta local `personaje2d/hr`; el siguiente despliegue debe hacerse desde el repo.
+- [ ] El proyecto que genera el `.riv` de Vera (`personaje2d`) sigue sin repositorio; aquí solo está el archivo
+      compilado.
 
 ## Web pública (D-019)
 - [ ] Prueba del widget contra development: poner la clave de HappyRobot en el `.env` local de `servicios/widget/`.

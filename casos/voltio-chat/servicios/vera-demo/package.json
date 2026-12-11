@@ -1,0 +1,27 @@
+{
+  "name": "vera-happyrobot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vera (personaje 2D de Rive) conversando por chat y voz con HappyRobot",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "server": "node server/index.mjs",
+    "build": "tsc && vite build --config vite.config.ts",
+    "typecheck": "tsc",
+    "start": "node server/index.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=20.12" },
+  "dependencies": {
+    "@happyrobot-ai/sdk": "0.3.1"
+  },
+  "devDependencies": {
+    "@rive-app/webgl2": "^2.57.1",
+    "livekit-client": "^2.26.2",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "license": "UNLICENSED"
+}

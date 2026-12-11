@@ -45,6 +45,8 @@ versiones del prompt: `docs/workflows.md`.
 | `docs/informes/voz/` | Comparación de Vera con Voltio, diferencias del prompt de voz con el de chat y pruebas de voz |
 | `docs/spec-app/` | Especificación del chat nativo para los equipos de iOS y Android (v1.3) y su prueba de plan |
 | `docs/traspaso.md` | Mapa para quien continúe: qué hay, dónde está y qué sigue |
+| `servicios/vera-demo/` | Web de demostración de Vera: personaje animado con chat y voz y su servidor de tokens (Node, Railway, servicio `vera`; sin contraseña) |
+| `docs/aprendizajes-personaje-chat-voz.md` | Lo aprendido al montar chat y voz con personaje sobre HappyRobot, para reutilizarlo |
 | `servicios/widget/` | Widget de una etiqueta para la web pública y su servidor de tokens (D-019; sin desplegar) |
 | `servicios/landing/` | Landing de pruebas internas (Node, Railway), con contraseña, contra el entorno development |
 | `servicios/puente/` | Puente provisional que emite tokens de chat para la app de Voltio (Node, Railway) |

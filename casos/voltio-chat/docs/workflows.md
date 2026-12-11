@@ -84,7 +84,7 @@ Las 10 pruebas «VOZ …» están creadas en la rama `main`, fuera de cualquier 
 | Landing de pruebas | `servicios/landing/` | Railway, proyecto `voltio-chat-pruebas`, servicio `chat` | Entorno development del workflow | Desplegada el 07/12/2026; con contraseña; modo real |
 | Puente de la app (`support-chat-bridge`) | `servicios/puente/` | Railway, mismo proyecto, servicio `support-chat-bridge` | Backend de Voltio de desarrollo (valida el token de la app) y development del workflow | Desplegado; responde 403 a todo mientras `ALLOWED_CUSTOMER_IDS` esté vacío. Se apaga cuando el backend de Voltio publique `POST /api/v1/support-chat/token` |
 
-| Web de demostración de Vera | **Fuera de este repo**: carpeta `personaje2d/hr` en el equipo de Jose, que no es un repositorio git | Railway, mismo proyecto, servicio `vera` | Development de «Voltio Chat» y «Voltio · Voz» desde el 09/12/2026 | Publicada, sin contraseña |
+| Web de demostración de Vera | `servicios/vera-demo/` (copiada el 11/12/2026 de `personaje2d/hr`) | Railway, mismo proyecto, servicio `vera` | Development de «Voltio Chat» y «Voltio · Voz» desde el 09/12/2026 | Publicada, sin contraseña |
 | Widget para la web (D-019) | `servicios/widget/` | Sin desplegar | — | Probado en local con HappyRobot simulado |
 
 Desde el 09/12/2026 el puente también tiene `POST /api/v1/support-chat/voice-token` (503 `voice_not_configured` si
