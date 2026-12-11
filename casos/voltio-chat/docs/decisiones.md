@@ -20,6 +20,23 @@ Plantilla:
 
 ---
 
+## D-020 · 2026-12-10 · Clave propia de HappyRobot para el backend de Voltio, con un rol de dos acciones
+- **Qué:** el backend de Voltio pide los tokens de chat y de voz con una clave de organización propia, «Backend
+  Voltio · chat», en vez de la clave con rol Editor del puente. La clave lleva un rol a medida del mismo nombre con
+  solo dos acciones: ver workflows (`workflow.view`) y lanzar workflows (`workflow.trigger`). El rol se hizo
+  duplicando el rol «trigger_workflows» que ya existía (seis acciones) y quitándole las cuatro de solo lectura. No se
+  tocó ningún rol, miembro ni clave existente. La clave la creó y la copió Jose; su valor no está en el repo.
+- **Por qué:** una clave Editor en un servidor de terceros puede editar y publicar flujos de todo el espacio, incluidos
+  los de Centauro en producción. Probado el 10/12/2026 con la clave nueva contra development: `POST /chat/tokens`
+  200, `POST /chat/sessions` 200 y `POST /voice/tokens` 200. En el editor de roles no hay ninguna acción específica
+  de chat, sesiones ni tokens.
+- **Límite conocido:** «Tags as access scopes» está desactivado en el espacio, así que el rol vale para todos los
+  workflows: la clave puede lanzar cualquiera, también los de Centauro. Activarlo cambia cómo funciona el acceso de
+  todo el espacio y no se ha hecho.
+- **Afecta a:** integración de la app (endpoint del backend), no a los prompts.
+- **Quién:** jzerpa.
+- **Estado:** aplicada (rol y clave creados; entregar la clave a backend por un canal seguro es cosa de Jose).
+
 ## D-019 · 2026-12-09 · Widget para la web pública de Voltio (propuesta)
 - **Qué:** un widget propio que la agencia de la web nueva integra con una etiqueta `<script>` (botón flotante, panel
   en Shadow DOM, sin dependencias) y un servidor de tokens para visitantes anónimos (lista de orígenes, límites por

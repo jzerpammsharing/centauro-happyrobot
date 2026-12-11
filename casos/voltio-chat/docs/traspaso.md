@@ -53,16 +53,19 @@ de Railway. Los conectores de HappyRobot, Salesforce y Railway se autorizan en l
 
 1. Medir la latencia de voz con una llamada real desde la app (rama de voz de Android) contra development.
 2. Añadir al puente los `customer_id` de prueba del equipo de la app y comprobar que el puente desplegado sirve voz.
-3. Decidir quién cierra la sesión en «Finalizar chat» y volcar D-016 en la especificación.
-4. Probar el widget contra development y decidir D1–D10 de su diseño antes de hablar con la agencia.
-5. Unificar el conocimiento en el componente y arreglar MT14 y MT18 a la vez en texto y voz.
-6. Con Voltio: las 21 dudas del contenido y la aprobación de legal. Sin eso no se abre a clientes.
+3. Dar soporte a backend con su endpoint de tokens (`docs/integracion-backend.md`, D-020).
+4. Decidir quién cierra la sesión en «Finalizar chat» y volcar D-016 en la especificación.
+5. Probar el widget contra development y decidir D1–D10 de su diseño antes de hablar con la agencia.
+6. Unificar el conocimiento en el componente y arreglar MT14 y MT18 a la vez en texto y voz.
+7. Con Voltio: las 21 dudas del contenido y la aprobación de legal. Sin eso no se abre a clientes.
 
 La lista completa está en `docs/pendientes.md`.
 
 ## Avisos
 
 - Publicar o desplegar lo decide una persona; las herramientas de HappyRobot que escriben piden confirmación.
+- Las claves de HappyRobot nunca se escriben en el repo ni en un chat: las crea y las copia una persona, y las
+  pruebas las leen del `.env` local sin mostrarlas.
 - La org de Salesforce de Voltio es producción: solo lectura.
 - Las 10 pruebas de voz están en la rama `main` del flujo, fuera de commit: un descarte de cambios las borraría.
 - En el repo de Android rigen sus reglas: commits en inglés, sin tests sin confirmación, sin ramas nuevas sin pedirlo.

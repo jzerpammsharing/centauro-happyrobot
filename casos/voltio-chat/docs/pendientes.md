@@ -41,6 +41,15 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 ## Integración
 - [ ] **Endpoint del backend de Voltio** `POST /api/v1/support-chat/token` (bloquea el prototipo en la app). Cuando
       exista, apagar el puente de Railway (`servicios/puente/`).
+- [ ] **Datos para backend** (dados el 11/12/2026; detalle en `docs/integracion-backend.md`): clave «Backend Voltio ·
+      chat» (D-020), los dos `workflow_id` y `env: "development"`.
+- [ ] `POST /chat/sessions/{id}/close` devolvió 404 el 10/12 sobre una sesión recién creada y sin mensajes: comprobar
+      con una sesión con conversación antes de darlo por bueno para «Finalizar chat».
+- [ ] Preguntar a HappyRobot: si la identidad del usuario en la sala de voz seguirá siendo `browser`, si pueden entrar
+      grabadores, cuánto espera el agente si el usuario no entra y si esa sala se factura.
+- [ ] Decidir si se activa «Tags as access scopes» para limitar la clave del backend a los flujos de Voltio (D-020).
+- [ ] Cuando backend publique su endpoint, el puente se apaga, pero la clave de HappyRobot sigue haciendo falta en
+      Railway para lo que no es la app (landing, web de Vera, widget); valorar pasarlos también al rol de D-020.
 - [ ] Que la API de chat acepte el WebSocket desde la app (pregunta 7 de `integracion-app.md`).
 - [ ] **Chat nativo** (`feature-support-chat`, repo `mutuamad-motor-android`): subido a GitLab el 09/12 en las ramas
       `app-voltio/prototype-support-chat-happyrobot` (texto) y `app-voltio/prototype-support-chat-voice` (texto y

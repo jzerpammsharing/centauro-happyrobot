@@ -92,3 +92,4 @@ falta `HAPPYROBOT_VOICE_WORKFLOW_ID`). El 09/12 el `/healthz` del puente despleg
 despliegue sea anterior a ese código.
 
 Los dos primeros usan la misma clave de API de HappyRobot (rol Editor), guardada solo en las variables de Railway.
+El backend de Voltio usa otra clave, «Backend Voltio · chat», con un rol de solo ver y lanzar workflows (D-020).
