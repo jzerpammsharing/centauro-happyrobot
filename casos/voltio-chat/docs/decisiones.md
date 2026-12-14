@@ -74,7 +74,11 @@ Plantilla:
   falta o considera de más. En la pasada siguiente esas mismas pruebas pasan. Con un solo intento por prueba, la
   puerta no da el 100 % de forma estable. Jose decide retirar las LLAMADA genéricas, commitear y reintentar.
   Commits: chat `01a254e5-ce5b-7058-b865-db133c90b7a9` (`development-branch`) y voz
-  `01a25ca6-d346-7932-8d06-eba9b0cfc711` (`main`). Puerta sobre el commit: voz 10/10 (pasa). Chat: RESULTADO_CHAT
+  `01a25ca6-d346-7932-8d06-eba9b0cfc711` (`main`). Puerta sobre el commit: voz 10/10 (pasa). Chat: 57/60 (fallan L64, MT06
+  y R3-02) y 58/60 (MT06 y R3-02). Jose decide poner el «Full test gate» de los dos despliegues de producción en
+  «Warn only»: un fallo avisa y no bloquea. El cambio se hace en la configuración del pipeline de HappyRobot (no hay
+  herramienta para hacerlo desde el conector). MT06 (menciona la edad o la antigüedad sin que se las pidan) y R3-02
+  (no dice que el teléfono es 24 horas y vuelve a ofrecer el chat) fallan en las dos pasadas: quedan en pendientes.
 - **Afecta a:** chat v3 (`prompts/voltio-chat/v3/`) y voz v2 (`prompts/voltio-voz/v2/`).
 - **Quién:** jzerpa (aprobó retirar las pruebas y dar la regla de la FAQ).
 - **Estado:** aplicada en las ramas. Producción a la espera del OK de Jose.
