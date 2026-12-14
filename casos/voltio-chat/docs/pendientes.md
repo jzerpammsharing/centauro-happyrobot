@@ -41,10 +41,10 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 - [x] ~~Las LLAMADA con criterio genérico~~: las 62 retiradas el 14/12/2026, con copia en
       `docs/pruebas/puerta/pruebas-retiradas-chat-llamada-2026-12-14.json` (D-020). Si se quieren recuperar, hay que
       escribirles un criterio propio antes de volver a meterlas en la puerta.
-- [ ] **Puerta en «Warn only»** (decisión de Jose del 14/12/2026, D-020): ponerla en los despliegues de producción
-      del chat y de la voz desde la configuración del pipeline en HappyRobot y desplegar los commits `01a254e5` (chat)
-      y `01a25ca6` (voz) con el OK de Jose. Con la puerta avisando, revisar a mano cada aviso.
-- [ ] MT06 y R3-02 fallan en las dos pasadas sobre el commit del chat: MT06 menciona edad o antigüedad sin que se
+- [x] ~~Puerta en «Warn only» y despliegue a producción~~: hecho el 14/12/2026 (D-020). Chat `c90b7a9`, voz `0cfc711`.
+      Revisar a mano los avisos de la puerta en cada despliegue. En la voz, la puerta seguía en «Passing required» al
+      desplegar (pasó 10/10): confirmar si también se quiere en «Warn only».
+- [ ] R3-02 falla en las tres pasadas y MT06 en dos sobre el commit del chat: MT06 menciona edad o antigüedad sin que se
       pregunte; R3-02 no dice que el teléfono es 24 horas y vuelve a ofrecer ayuda por el chat. Corregir en la siguiente
       versión del prompt (chat y voz).
 - [ ] La puerta de producción corre cada prueba **una sola vez** y la puntúa un juez. En cada pasada del 14/12

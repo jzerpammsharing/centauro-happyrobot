@@ -79,6 +79,10 @@ Plantilla:
   «Warn only»: un fallo avisa y no bloquea. El cambio se hace en la configuración del pipeline de HappyRobot (no hay
   herramienta para hacerlo desde el conector). MT06 (menciona la edad o la antigüedad sin que se las pidan) y R3-02
   (no dice que el teléfono es 24 horas y vuelve a ofrecer el chat) fallan en las dos pasadas: quedan en pendientes.
+- **Despliegue a producción (14/12/2026, con el OK de Jose):** se cierran los despliegues fallidos `fd336fa` y `bf3afee`
+  y se publican chat `c90b7a9` (commit `01a254e5`) y voz `0cfc711` (commit `01a25ca6`), los dos al 100 % del tráfico de
+  producción. Puerta al desplegar: voz 10/10; chat 56/60 como aviso (L29, MT03, Piloto 3 y R3-02). R3-02 falla en
+  las tres pasadas sobre el commit; los demás cambian de una pasada a otra.
 - **Afecta a:** chat v3 (`prompts/voltio-chat/v3/`) y voz v2 (`prompts/voltio-voz/v2/`).
 - **Quién:** jzerpa (aprobó retirar las pruebas y dar la regla de la FAQ).
 - **Estado:** aplicada en las ramas. Producción a la espera del OK de Jose.

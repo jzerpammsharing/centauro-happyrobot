@@ -34,7 +34,8 @@ la punta de la rama (la herramienta solo despliega la punta).
 | `cb99445` | — | `fast-gpt-4.1` (con el prompt v2, se supone: el informe no lo dice) | Sustituido (08/12/2026) |
 | `34bd2a5` | `01a2520e` | Prompt v2 + `fast-gpt-5.4` (el commit que se probó) | Sustituido (08/12/2026) |
 | `dbd0763` | `01a254c2-033d` | Prompt v2 (ronda 3) + `fast-gpt-5.4` | Sustituido |
-| **`fd336fa`** | `01a254ca-a95c-7775-aa05-6ad5bfd336fa` | **Prompt v2 + `fast-gpt-5.4`** (lo que había en development el 14/12/2026; el intento de llevarlo a producción acabó en `checks_failed`) | **Activo en development** |
+| **`c90b7a9`** | `01a254e5-ce5b-7058-b865-db133c90b7a9` | **Prompt v3 + `fast-gpt-5.4`** (D-020). Puerta «Warn only»: 56/60 al desplegar (avisos en L29, MT03, Piloto 3 y R3-02) | **Activo en producción desde el 14/12/2026** |
+| **`fd336fa`** | `01a254ca-a95c-7775-aa05-6ad5bfd336fa` | **Prompt v2 + `fast-gpt-5.4`** (lo que había en development el 14/12/2026; el intento de llevarlo a producción acabó en `checks_failed`; ese despliegue de producción se cerró el 14/12/2026) | **Activo en development** |
 
 Los ids de deployment y de commit son los que dan los informes (`comparacion-modelos.md`, §6 y §7); no se han vuelto a
 comprobar en HappyRobot al versionar.
@@ -68,6 +69,7 @@ v2 salvo la cabecera, así que no se copia aparte.
 | Deployment | Commit de `main` | Contenido | Estado |
 |---|---|---|---|
 | `6658675` | `01a25aa7-affc…` | Bloque de voz + prompt v2 del chat, `gpt-4.1` (`prompts/voltio-voz/v0/`) | Sustituido el 09/12/2026 |
+| **`0cfc711`** | `01a25ca6-d346-7932-8d06-eba9b0cfc711` | **Prompt de voz v2 + `fast-gpt-5.4`** (D-020). Puerta 10/10 | **Activo en producción desde el 14/12/2026** |
 | **`bf3afee`** | `01a25ca1-6949…` | **Prompt de voz v1 (D-018) + `fast-gpt-5.4`** (`prompts/voltio-voz/v1/`) | **Activo en development desde el 09/12/2026** |
 | — | `01a25ca6-d346-7932-8d06-eba9b0cfc711` | Prompt de voz v2: mismas reglas que el chat v3, adaptadas a la voz (D-020) (`prompts/voltio-voz/v2/`) | En la rama `main`; producción a la espera del OK de Jose |
 
