@@ -47,7 +47,7 @@ comprobar en HappyRobot al versionar.
 | v1 | 108.443 | v0 + segunda ronda de las pruebas multiturno: lista cerrada de rutas (F1), puntos sin regla confirmada (F2), mapa (F3), derivación provisional al SAC sin casos (F4 + F5), objetos perdidos, saludo en español (F6). Commit `01a2518b-316a-7261-aad8-3f33865a54c0` | `prompts/voltio-chat/v1/prompt.md` | Desplegado en development (`8f6111a`); sustituido |
 | **v2** | 108.900 | v1 + ronda 3: P24 (la urgencia primero), P26 (no negar oficinas ni modelos), P11 (no decir que toma nota). P12 aplicada y revertida. sha256 `cf1e9bb0943d5b51…` | `prompts/voltio-chat/v2/prompt.md` (+ configuración del nodo antes de cada cambio de modelo) | **Desplegada en development** (`dbd0763`, con `fast-gpt-5.4`) |
 | (emojis) | — | v2 + regla de emojis + emoji en el saludo inicial (D-014) | Sin copia | No se llegó a aplicar en la rama; dos regresiones en revisión (R3-08 y MT25). El saludo con 👋 sí está en el nodo |
-| **v3** | ver fichero | v2 + reglas para la puerta de pruebas de producción (D-020): una pregunta por mensaje, sin «sí/no» ni «no puedo confirmarte», no volver a pedir datos, Rent o carsharing, canales inventados, autonomía, seguridad, edad y permisos con la regla de la FAQ; base 5.1, 5.2, 5.3 y 5.7 | `prompts/voltio-chat/v3/prompt.md` | En la rama `development-branch`; producción a la espera del OK de Jose |
+| **v3** | ver fichero | v2 + reglas para la puerta de pruebas de producción (D-020): una pregunta por mensaje, sin «sí/no» ni «no puedo confirmarte», no volver a pedir datos, Rent o carsharing, canales inventados, autonomía, seguridad, edad y permisos con la regla de la FAQ; base 5.1, 5.2, 5.3 y 5.7 | `prompts/voltio-chat/v3/prompt.md` | Commit `01a254e5-ce5b-7058-b865-db133c90b7a9` en `development-branch`, sin desplegar; producción a la espera del OK de Jose |
 
 `datos/voltio-conocimiento-2026-12-07/prompts/v2-antes-de-emojis.md` (08/12/2026) es idéntico carácter a carácter a la
 v2 salvo la cabecera, así que no se copia aparte.
@@ -69,7 +69,7 @@ v2 salvo la cabecera, así que no se copia aparte.
 |---|---|---|---|
 | `6658675` | `01a25aa7-affc…` | Bloque de voz + prompt v2 del chat, `gpt-4.1` (`prompts/voltio-voz/v0/`) | Sustituido el 09/12/2026 |
 | **`bf3afee`** | `01a25ca1-6949…` | **Prompt de voz v1 (D-018) + `fast-gpt-5.4`** (`prompts/voltio-voz/v1/`) | **Activo en development desde el 09/12/2026** |
-| — | (por commitear) | Prompt de voz v2: mismas reglas que el chat v3, adaptadas a la voz (D-020) (`prompts/voltio-voz/v2/`) | En la rama `main`; producción a la espera del OK de Jose |
+| — | `01a25ca6-d346-7932-8d06-eba9b0cfc711` | Prompt de voz v2: mismas reglas que el chat v3, adaptadas a la voz (D-020) (`prompts/voltio-voz/v2/`) | En la rama `main`; producción a la espera del OK de Jose |
 
 Las 10 pruebas «VOZ …» están creadas en la rama `main`. El componente «Conocimiento Voltio» sigue en v1: no lleva los cambios de la base de D-020, que el prompt de voz da como reglas que prevalecen.
 

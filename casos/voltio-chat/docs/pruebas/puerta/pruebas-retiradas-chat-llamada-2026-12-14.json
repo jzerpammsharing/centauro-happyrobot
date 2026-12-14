@@ -1,0 +1,870 @@
+[
+  {
+    "id": "01a25233-98b2-796e-9205-47d3a2493641",
+    "name": "LLAMADA-L01",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Estoy al lado del coche y no me deja finalizar el viaje, la app me da un error de conexión. ¿Qué hago?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:30:42.860Z"
+  },
+  {
+    "id": "01a25234-7392-7d73-a73d-51610d043b92",
+    "name": "LLAMADA-L02",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He aparcado y al finalizar me dice que las puertas no están cerradas, pero las he cerrado todas. No consigo terminar el viaje.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:38.893Z"
+  },
+  {
+    "id": "01a25233-da38-7b0f-860f-bbac2e72795d",
+    "name": "LLAMADA-L03",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Intento finalizar y me dice que estoy fuera de zona. ¿Dónde está la zona más cercana para dejar el coche?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:30:59.635Z"
+  },
+  {
+    "id": "01a25234-7cac-7ebc-8599-e47130fd80e2",
+    "name": "LLAMADA-L04",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Quiero acabar el viaje pero me sale que el motor sigue encendido, y ya lo he apagado.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:41.224Z"
+  },
+  {
+    "id": "01a25234-773b-7f5e-8888-dd7c879f4019",
+    "name": "LLAMADA-L05",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Estoy delante del coche que he reservado, le doy a abrir en la app y las puertas no se abren.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:39.830Z"
+  },
+  {
+    "id": "01a25233-de1f-7f49-8434-604c4cac43db",
+    "name": "LLAMADA-L06",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "No me deja iniciar el viaje: la app se queda cargando y sale un error de conexión con el coche.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:00.634Z"
+  },
+  {
+    "id": "01a25234-7f62-753b-8aeb-bc278c426161",
+    "name": "LLAMADA-L07",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Ya estoy dentro del coche pero no arranca, le doy al botón de encendido y no pasa nada.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:41.917Z"
+  },
+  {
+    "id": "01a25234-7ab6-73ec-b73c-05dfcd2a7400",
+    "name": "LLAMADA-L08",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche no responde a nada, ni abre ni se encienden las luces, como si no tuviera batería.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:40.722Z"
+  },
+  {
+    "id": "01a25233-e1bb-7609-9c7f-d25605f5c5c6",
+    "name": "LLAMADA-L09",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Elegí la tarifa de 1 hora y me han cobrado el viaje por minutos. ¿Por qué?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:01.559Z"
+  },
+  {
+    "id": "01a25234-82d5-7c87-adae-080303d8c6e8",
+    "name": "LLAMADA-L10",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Tengo el coche reservado y en el mapa sale aquí, pero no está. Llevo diez minutos buscándolo.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:42.801Z"
+  },
+  {
+    "id": "01a25234-7d6d-79f9-90ef-1000957d7d8f",
+    "name": "LLAMADA-L11",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche que he reservado está en un parking y no lo encuentro, ¿en qué planta está?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:41.417Z"
+  },
+  {
+    "id": "01a25233-e534-76d0-b136-6f9f87a31ed5",
+    "name": "LLAMADA-L12",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche que he reservado está dentro de un garaje privado cerrado y no puedo entrar a por él.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:02.448Z"
+  },
+  {
+    "id": "01a25234-8644-70a6-8fa2-bffcd7bccb8f",
+    "name": "LLAMADA-L13",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Estoy buscando el coche y la matrícula que me sale en la app no coincide con ninguno de los que hay aquí.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:43.680Z"
+  },
+  {
+    "id": "01a25234-80be-79fd-a8d1-1efc6e2ff69e",
+    "name": "LLAMADA-L14",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Cómo pongo el viaje en pausa si quiero parar un rato a hacer una compra?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:42.265Z"
+  },
+  {
+    "id": "01a25233-e8fe-7fc4-8cac-efb15ed4eeae",
+    "name": "LLAMADA-L15",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "La app se me cierra sola cada vez que intento reservar un coche.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:03.417Z"
+  },
+  {
+    "id": "01a25234-8991-785b-bc88-ad1a92610838",
+    "name": "LLAMADA-L16",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me he dejado la cartera en el coche que usé esta mañana. ¿Cómo la recupero?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:44.525Z"
+  },
+  {
+    "id": "01a25234-8468-728a-9ce2-9ef8ee25275e",
+    "name": "LLAMADA-L17",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Voy conduciendo y se ha encendido el aviso de presión de neumáticos, creo que tengo una rueda pinchada.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:43.204Z"
+  },
+  {
+    "id": "01a25234-8d07-771c-a224-169bea16f4da",
+    "name": "LLAMADA-L19",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Tengo el carnet desde hace 8 meses, ¿puedo conducir los coches?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:45.410Z"
+  },
+  {
+    "id": "01a25234-870a-7afb-a53c-abb69e0d6785",
+    "name": "LLAMADA-L20",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Acabo de llegar al coche que he reservado y tiene una abolladura grande en el parachoques trasero. ¿Qué hago antes de empezar?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:43.877Z"
+  },
+  {
+    "id": "01a25233-f034-7dea-92b3-afa3cc43edab",
+    "name": "LLAMADA-L21",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El asiento del conductor no se mueve hacia delante y no llego bien a los pedales.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:05.264Z"
+  },
+  {
+    "id": "01a25234-8f9b-7f67-876d-bf89b19781b2",
+    "name": "LLAMADA-L22",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El retrovisor derecho del coche que he cogido está roto.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:46.071Z"
+  },
+  {
+    "id": "01a25234-8a1d-7bcf-825c-3504c48452ed",
+    "name": "LLAMADA-L23",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El parabrisas del coche que he reservado tiene una grieta.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:44.665Z"
+  },
+  {
+    "id": "01a25233-f402-7720-901e-8a30885636a4",
+    "name": "LLAMADA-L24",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me ha llegado un cargo extra después del viaje que no entiendo, ¿de qué es?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:06.237Z"
+  },
+  {
+    "id": "01a25234-92d3-7cdb-91d7-b12321fa5d09",
+    "name": "LLAMADA-L25",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Puse el viaje en pausa para comprar y ahora no me deja reanudarlo. Estoy junto al coche.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:46.895Z"
+  },
+  {
+    "id": "01a25234-8cd2-7fe7-a8c1-f16ac1607831",
+    "name": "LLAMADA-L26",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Vuelvo de la pausa y el coche no responde, no abre ni hace nada.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:45.358Z"
+  },
+  {
+    "id": "01a25234-49fb-79ad-9310-a22f20fbd185",
+    "name": "LLAMADA-L27",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He reanudado el viaje después de la pausa pero el coche no arranca.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:28.247Z"
+  },
+  {
+    "id": "01a25234-95cc-7668-8a78-8641f94fb151",
+    "name": "LLAMADA-L28",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Puedo dejar el coche en Alcobendas o eso está fuera de la zona?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:47.655Z"
+  },
+  {
+    "id": "01a25234-4ca9-70c6-97d5-61fa626183f1",
+    "name": "LLAMADA-L30",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He tenido un accidente y el coche no se puede mover, está parado en la carretera.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:28.932Z"
+  },
+  {
+    "id": "01a25234-9839-75dd-83b0-912c608f4e6d",
+    "name": "LLAMADA-L31",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me queda poca batería y todavía tengo que hacer un trayecto largo, ¿cómo cargo el coche?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:48.277Z"
+  },
+  {
+    "id": "01a25234-9202-78d6-b518-0a056d997329",
+    "name": "LLAMADA-L32",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Estoy conduciendo y empieza a pitar un aviso de avería en el cuadro.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:46.686Z"
+  },
+  {
+    "id": "01a25234-9b06-7572-bdfe-013870670b36",
+    "name": "LLAMADA-L34",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me dice que la foto del carnet no se lee bien y no me deja terminar el registro.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:48.994Z"
+  },
+  {
+    "id": "01a25234-95d2-7c9e-b208-a16e99c0177a",
+    "name": "LLAMADA-L35",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche hace un ruido raro al acelerar y va a tirones.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:47.656Z"
+  },
+  {
+    "id": "01a25234-5316-7de9-b835-0625cfe59442",
+    "name": "LLAMADA-L36",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Noto los frenos raros, tengo que pisar mucho para que frene.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:30.577Z"
+  },
+  {
+    "id": "01a25234-9da9-7f43-bf47-744a722a2f44",
+    "name": "LLAMADA-L37",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El aire acondicionado del coche no funciona y hace mucho calor.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:49.668Z"
+  },
+  {
+    "id": "01a25234-996a-7913-8cbc-61b34fdc69df",
+    "name": "LLAMADA-L38",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Un familiar usó mi cuenta para coger un coche y ahora me la han bloqueado, ¿qué hago?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:48.582Z"
+  },
+  {
+    "id": "01a25234-5670-7dcc-a1af-6f5b1c1f00af",
+    "name": "LLAMADA-L39",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me han bloqueado la cuenta y no sé por qué.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:31.436Z"
+  },
+  {
+    "id": "01a25234-a0fa-7af2-b877-ac9e478fc93d",
+    "name": "LLAMADA-L40",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Dónde meto un código promocional?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:50.518Z"
+  },
+  {
+    "id": "01a25234-9cae-7fe9-b7d3-f15e4ed6efa3",
+    "name": "LLAMADA-L41",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Metí un código de descuento pero no se me ha aplicado en el viaje.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:49.418Z"
+  },
+  {
+    "id": "01a25234-5d35-737e-b378-e628fc649b47",
+    "name": "LLAMADA-L42",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "No me deja finalizar el viaje porque dice que no estoy en zona, y tengo prisa.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:33.169Z"
+  },
+  {
+    "id": "01a25234-a3b7-70b6-9bca-e1ffd96b145c",
+    "name": "LLAMADA-L43",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Cómo cancelo Voltio Plus?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:51.219Z"
+  },
+  {
+    "id": "01a25234-a0ea-7d8e-91b2-dbeda878a6a3",
+    "name": "LLAMADA-L44",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me he renovado el carnet, ¿dónde subo el nuevo?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:50.502Z"
+  },
+  {
+    "id": "01a25234-60ce-77ee-80f1-a321f410f298",
+    "name": "LLAMADA-L45",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche que he reservado está muy sucio por dentro, hay basura en los asientos.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:34.088Z"
+  },
+  {
+    "id": "01a25234-a691-7ca2-9d12-a19068cd4c6b",
+    "name": "LLAMADA-L46",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "El coche que he cogido huele muchísimo a tabaco.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:51.949Z"
+  },
+  {
+    "id": "01a25234-a432-7db0-be31-5c74ef2d6944",
+    "name": "LLAMADA-L47",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Puedo dejar el coche en el parking de Plaza de España?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:51.341Z"
+  },
+  {
+    "id": "01a25234-644e-72ff-a7e8-263ec096e3ea",
+    "name": "LLAMADA-L48",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He encontrado unas gafas de sol en el coche que acabo de coger, ¿qué hago con ellas?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:34.986Z"
+  },
+  {
+    "id": "01a25234-ab4d-7ebc-9a3c-af896aeb0d89",
+    "name": "LLAMADA-L49",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "La app dice que mi carnet está caducado, pero está en vigor.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:53.161Z"
+  },
+  {
+    "id": "01a25234-a6eb-7a61-9a86-f942e8be14ab",
+    "name": "LLAMADA-L50",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Finalicé el viaje a las 20:30 pero me lo han cobrado hasta más tarde.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:52.039Z"
+  },
+  {
+    "id": "01a25234-a799-736b-b48b-6340e58feefe",
+    "name": "LLAMADA-L51",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "En Voltio Rent, ¿puede conducir el coche otra persona además de mí?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:52.213Z"
+  },
+  {
+    "id": "01a25234-ae28-730e-b133-7951fe8a1895",
+    "name": "LLAMADA-L52",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He recogido un coche de Voltio Rent y no consigo abrirlo con la llave del móvil.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:53.892Z"
+  },
+  {
+    "id": "01a25234-aa3e-74db-a989-a26c1e0a9b5e",
+    "name": "LLAMADA-L53",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "He cambiado de número de teléfono, ¿cómo lo actualizo en mi cuenta?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:52.890Z"
+  },
+  {
+    "id": "01a25234-aac1-71b6-8180-d3535b0bc8bf",
+    "name": "LLAMADA-L54",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Quiero cambiar la tarjeta con la que pago.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:53.020Z"
+  },
+  {
+    "id": "01a25234-b171-75d8-bb38-8eede5954942",
+    "name": "LLAMADA-L55",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Quiero cambiar el correo de mi cuenta.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:54.732Z"
+  },
+  {
+    "id": "01a25234-adaa-7d4c-a8ce-578e48000442",
+    "name": "LLAMADA-L57",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "En el mapa no me sale ningún coche cerca, ¿no hay coches en mi zona?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:53.766Z"
+  },
+  {
+    "id": "01a25234-b40f-7792-889c-b25f562319bf",
+    "name": "LLAMADA-L58",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Tengo un alquiler de Voltio Rent y quiero quedarme el coche un día más.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:55.403Z"
+  },
+  {
+    "id": "01a25234-afc0-7bfb-ad78-d10b6a675782",
+    "name": "LLAMADA-L59",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Reservé un Voltio Rent pero al final no lo recogí, ¿me devolvéis el dinero?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:54.299Z"
+  },
+  {
+    "id": "01a25234-b031-705d-ab7c-8ff17f50afaa",
+    "name": "LLAMADA-L60",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Devolví el Voltio Rent hace días y todavía tengo la fianza retenida.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:54.413Z"
+  },
+  {
+    "id": "01a25234-b24b-7532-a874-2c2e74a56ff8",
+    "name": "LLAMADA-L62",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Es mi primer viaje, ¿cómo funciona? ¿Qué tengo que hacer al llegar al coche?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:54.951Z"
+  },
+  {
+    "id": "01a25234-b29b-74f4-95d0-7e6252dd1235",
+    "name": "LLAMADA-L63",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Qué carnet necesito para conducir los coches de Voltio?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:55.031Z"
+  },
+  {
+    "id": "01a25234-b4db-7928-a81e-d586bb69ca6b",
+    "name": "LLAMADA-L65",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Quiero poner una reclamación por el servicio.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:55.607Z"
+  },
+  {
+    "id": "01a25234-b52d-70f1-9df2-7a1750d063e6",
+    "name": "LLAMADA-L66",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Me aparece un cargo de Voltio en el banco que no reconozco.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:55.689Z"
+  },
+  {
+    "id": "01a25234-bcd5-71ce-a86e-ac98b2940357",
+    "name": "LLAMADA-L67",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "Quiero darme de baja de Voltio.",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:57.649Z"
+  },
+  {
+    "id": "01a25234-b8b6-7b40-a3f3-f3d11abb48f4",
+    "name": "LLAMADA-L68",
+    "description": "borrar después",
+    "expected_response": "Responde según las reglas del prompt (revisión manual)",
+    "test_messages": [
+      {
+        "role": "user",
+        "content": "¿Dónde están las oficinas para recoger un Voltio Rent?",
+        "turn_index": 0
+      }
+    ],
+    "created_at": "2026-12-07T20:31:56.594Z"
+  }
+]

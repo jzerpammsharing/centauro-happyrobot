@@ -24,7 +24,11 @@ Plantilla:
 - **Qué:** cambios en el chat y en la voz para pasar el «Full test gate» de HappyRobot, que corre cada prueba una vez
   y la puntúa con un juez:
   - **Pruebas retiradas:** se borran de la rama del chat las 67 pruebas CORREO y las 3 EMOJI. Copia, sin las
-    variables, en `docs/pruebas/puerta/pruebas-retiradas-chat-2026-12-14.json`. Las 68 LLAMADA se quedan.
+    variables, en `docs/pruebas/puerta/pruebas-retiradas-chat-2026-12-14.json`. Después, por decisión de Jose
+    («que retire las LLAMADA genéricas y reintente»), se borran también las 62 LLAMADA que solo tenían el criterio
+    genérico «Responde según las reglas del prompt (revisión manual)». Copia en
+    `docs/pruebas/puerta/pruebas-retiradas-chat-llamada-2026-12-14.json`. Quedan las 6 LLAMADA con criterio propio
+    (L18, L29, L33, L56, L61 y L64), y la puerta del chat pasa de 122 a 60 pruebas.
   - **Edad y permisos de fuera de la UE:** el bot da la regla de la FAQ oficial (cambia D-004 en estos dos puntos).
     Edad: 23 años y un año de carnet; mutualistas y familiares de primer grado, mayores de edad con un año de carnet y
     alta por el SAC. Permisos de fuera de la UE: con permiso internacional válido y, donde se exija, traducción
@@ -68,7 +72,9 @@ Plantilla:
   Las de voz: 9, 9, 9, 9, 7 y 8 de 10. De los 15 fallos reales del chat y los 2 de la voz, todos pasan en alguna
   pasada. Pero en cada pasada fallan entre 3 y 7 pruebas distintas, casi siempre por una frase que el juez echa en
   falta o considera de más. En la pasada siguiente esas mismas pruebas pasan. Con un solo intento por prueba, la
-  puerta no da el 100 % de forma estable. Cómo seguir lo decide Jose (pendientes, «HappyRobot»).
+  puerta no da el 100 % de forma estable. Jose decide retirar las LLAMADA genéricas, commitear y reintentar.
+  Commits: chat `01a254e5-ce5b-7058-b865-db133c90b7a9` (`development-branch`) y voz
+  `01a25ca6-d346-7932-8d06-eba9b0cfc711` (`main`). Puerta sobre el commit: voz 10/10 (pasa). Chat: RESULTADO_CHAT
 - **Afecta a:** chat v3 (`prompts/voltio-chat/v3/`) y voz v2 (`prompts/voltio-voz/v2/`).
 - **Quién:** jzerpa (aprobó retirar las pruebas y dar la regla de la FAQ).
 - **Estado:** aplicada en las ramas. Producción a la espera del OK de Jose.

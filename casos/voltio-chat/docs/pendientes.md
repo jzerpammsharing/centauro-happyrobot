@@ -38,9 +38,9 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       respuesta por trozos. Preguntar a HappyRobot (para que la primera palabra salga en menos de 1 s).
 - [x] ~~Borrar las CORREO y las EMOJI~~: borradas el 14/12/2026, con copia en
       `docs/pruebas/puerta/pruebas-retiradas-chat-2026-12-14.json` (D-020).
-- [ ] Las 68 `LLAMADA-L…` siguen en la puerta de producción. Siete tienen criterio propio (L18, L29, L33, L56, L61,
-      L64 y, de las MT, MT06 y MT21). Las demás conservan el criterio genérico «Responde según las reglas del prompt»
-      y la descripción «borrar después». Decidir si se escriben sus criterios o se retiran.
+- [x] ~~Las LLAMADA con criterio genérico~~: las 62 retiradas el 14/12/2026, con copia en
+      `docs/pruebas/puerta/pruebas-retiradas-chat-llamada-2026-12-14.json` (D-020). Si se quieren recuperar, hay que
+      escribirles un criterio propio antes de volver a meterlas en la puerta.
 - [ ] La puerta de producción corre cada prueba **una sola vez** y la puntúa un juez. En cada pasada del 14/12
       fallaban 3 o 4 pruebas distintas que en la pasada anterior habían pasado. Con 122 pruebas, ese ruido impide
       tener el 100 % de forma estable. Preguntar a HappyRobot si se pueden dar varios intentos o fijar un umbral.
