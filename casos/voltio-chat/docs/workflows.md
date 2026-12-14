@@ -33,7 +33,8 @@ la punta de la rama (la herramienta solo despliega la punta).
 | `8f6111a` | — | Prompt v1 + `gpt-6-luna-max` | Sustituido (07/12/2026) |
 | `cb99445` | — | `fast-gpt-4.1` (con el prompt v2, se supone: el informe no lo dice) | Sustituido (08/12/2026) |
 | `34bd2a5` | `01a2520e` | Prompt v2 + `fast-gpt-5.4` (el commit que se probó) | Sustituido (08/12/2026) |
-| **`dbd0763`** | `01a254c2-033d` | **Prompt v2 (ronda 3) + `fast-gpt-5.4`** | **Activo en development desde el 08/12/2026** |
+| `dbd0763` | `01a254c2-033d` | Prompt v2 (ronda 3) + `fast-gpt-5.4` | Sustituido |
+| **`fd336fa`** | `01a254ca-a95c-7775-aa05-6ad5bfd336fa` | **Prompt v2 + `fast-gpt-5.4`** (lo que había en development el 14/12/2026; el intento de llevarlo a producción acabó en `checks_failed`) | **Activo en development** |
 
 Los ids de deployment y de commit son los que dan los informes (`comparacion-modelos.md`, §6 y §7); no se han vuelto a
 comprobar en HappyRobot al versionar.
@@ -45,7 +46,8 @@ comprobar en HappyRobot al versionar.
 | v0 | 105.780 | Primer prompt: reglas en 7 secciones + base de conocimiento en `<conocimiento>` | No se guardó entero; el texto original de «Cuándo derivas» está en `conocimiento/cuando-derivas-original-v0.md` | Sustituido el 07/12/2026 |
 | v1 | 108.443 | v0 + segunda ronda de las pruebas multiturno: lista cerrada de rutas (F1), puntos sin regla confirmada (F2), mapa (F3), derivación provisional al SAC sin casos (F4 + F5), objetos perdidos, saludo en español (F6). Commit `01a2518b-316a-7261-aad8-3f33865a54c0` | `prompts/voltio-chat/v1/prompt.md` | Desplegado en development (`8f6111a`); sustituido |
 | **v2** | 108.900 | v1 + ronda 3: P24 (la urgencia primero), P26 (no negar oficinas ni modelos), P11 (no decir que toma nota). P12 aplicada y revertida. sha256 `cf1e9bb0943d5b51…` | `prompts/voltio-chat/v2/prompt.md` (+ configuración del nodo antes de cada cambio de modelo) | **Desplegada en development** (`dbd0763`, con `fast-gpt-5.4`) |
-| v3 (en curso) | — | v2 + regla de emojis + emoji en el saludo inicial | Sin copia todavía | **Sin desplegar**; dos regresiones en revisión (R3-08 y MT25). D-014 |
+| (emojis) | — | v2 + regla de emojis + emoji en el saludo inicial (D-014) | Sin copia | No se llegó a aplicar en la rama; dos regresiones en revisión (R3-08 y MT25). El saludo con 👋 sí está en el nodo |
+| **v3** | ver fichero | v2 + reglas para la puerta de pruebas de producción (D-020): una pregunta por mensaje, sin «sí/no» ni «no puedo confirmarte», no volver a pedir datos, Rent o carsharing, canales inventados, autonomía, seguridad, edad y permisos con la regla de la FAQ; base 5.1, 5.2, 5.3 y 5.7 | `prompts/voltio-chat/v3/prompt.md` | En la rama `development-branch`; producción a la espera del OK de Jose |
 
 `datos/voltio-conocimiento-2026-12-07/prompts/v2-antes-de-emojis.md` (08/12/2026) es idéntico carácter a carácter a la
 v2 salvo la cabecera, así que no se copia aparte.
@@ -67,8 +69,9 @@ v2 salvo la cabecera, así que no se copia aparte.
 |---|---|---|---|
 | `6658675` | `01a25aa7-affc…` | Bloque de voz + prompt v2 del chat, `gpt-4.1` (`prompts/voltio-voz/v0/`) | Sustituido el 09/12/2026 |
 | **`bf3afee`** | `01a25ca1-6949…` | **Prompt de voz v1 (D-018) + `fast-gpt-5.4`** (`prompts/voltio-voz/v1/`) | **Activo en development desde el 09/12/2026** |
+| — | (por commitear) | Prompt de voz v2: mismas reglas que el chat v3, adaptadas a la voz (D-020) (`prompts/voltio-voz/v2/`) | En la rama `main`; producción a la espera del OK de Jose |
 
-Las 10 pruebas «VOZ …» están creadas en la rama `main`, fuera de cualquier commit.
+Las 10 pruebas «VOZ …» están creadas en la rama `main`. El componente «Conocimiento Voltio» sigue en v1: no lleva los cambios de la base de D-020, que el prompt de voz da como reglas que prevalecen.
 
 ## Flujos archivados (D-017)
 

@@ -17,9 +17,9 @@ Fecha: 07/12/2026. Cada punto indica qué dice hoy `conocimiento-voltio.md` y qu
 
 ## Reglas que los agentes aplican de forma distinta (no están en el documento como reglas)
 
-8. **Edad mínima.** La web y las FAQ dicen 23 años y un año de carnet; varios agentes responden 25 años o mutualista.
+8. **Edad mínima.** La web y las FAQ dicen 23 años y un año de carnet; varios agentes responden 25 años o mutualista. Desde el 14/12/2026 el bot da la regla de la FAQ (23 años y un año de carnet; mutualistas, mayores de edad) por decisión de Jose (D-020); sigue pendiente de que Voltio lo confirme.
 9. **Autorización temporal o resguardo de la DGT.** Unos agentes la rechazan y otros la validan.
-10. **Permisos de fuera de la UE.** Criterio distinto según el agente: permiso internacional en libreta, país de expedición, permisos suizo y ucraniano.
+10. **Permisos de fuera de la UE.** Criterio distinto según el agente: permiso internacional en libreta, país de expedición, permisos suizo y ucraniano. Desde el 14/12/2026 el bot da la regla de la FAQ (permiso internacional válido y traducción jurada donde se requiera; UE, EEE y Suiza sin más) por decisión de Jose (D-020); sigue pendiente de que Voltio lo confirme.
 11. **Reembolsos.** A tarjeta o como crédito Voltio sin regla visible, y siempre «de forma excepcional». Falta saber cuándo procede cada uno y el plazo que se puede comunicar.
 12. **Recargos y bonificaciones de zona.** En los casos aparecen 1, 1,50, 2 y 3 €, sin tabla.
 13. **Pausa dentro de una tarifa de 72 horas.** Un agente dice que no tiene coste dentro del tiempo y a la vez que se cobra por minuto.

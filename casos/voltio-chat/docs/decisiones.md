@@ -20,6 +20,59 @@ Plantilla:
 
 ---
 
+## D-020 · 2026-12-14 · Pasar la puerta de pruebas de producción (chat v3 y voz v2)
+- **Qué:** cambios en el chat y en la voz para pasar el «Full test gate» de HappyRobot, que corre cada prueba una vez
+  y la puntúa con un juez:
+  - **Pruebas retiradas:** se borran de la rama del chat las 67 pruebas CORREO y las 3 EMOJI. Copia, sin las
+    variables, en `docs/pruebas/puerta/pruebas-retiradas-chat-2026-12-14.json`. Las 68 LLAMADA se quedan.
+  - **Edad y permisos de fuera de la UE:** el bot da la regla de la FAQ oficial (cambia D-004 en estos dos puntos).
+    Edad: 23 años y un año de carnet; mutualistas y familiares de primer grado, mayores de edad con un año de carnet y
+    alta por el SAC. Permisos de fuera de la UE: con permiso internacional válido y, donde se exija, traducción
+    jurada; los de la UE, el EEE y Suiza valen tal cual. El motivo de un bloqueo lo confirma el equipo. Las dudas 8 y
+    10 siguen abiertas con Voltio.
+  - **Reglas nuevas:**
+    - una pregunta por mensaje, y esa pregunta pide una sola cosa;
+    - no empieza con «Sí» o «No» cuando no puede confirmarlo, y nunca usa «no puedo confirmarte» ni fórmulas
+      parecidas;
+    - no dice «ya puedes» ni «todavía no puedes»: da el horario;
+    - con un cliente enfadado, reconoce el malestar en una frase, no repite el mensaje anterior y mantiene lo
+      esencial (quién lo decide y la vía de contacto);
+    - no vuelve a pedir datos ya dados; al remitir al SAC, los recuerda como algo que ya tiene; si falta uno, como la
+      matrícula, dice que no pasa nada; no pide pruebas que la base no exige;
+    - pregunta una vez si es Voltio Rent o carsharing cuando la respuesta cambia. Contrato, alquiler, oficina,
+      depósito, gasolina o fianza significan Voltio Rent, y lo dice de forma expresa;
+    - combustible de Rent: Lleno/Lleno, con foto del cuadro o ticket si los tiene;
+    - no inventa canales ni trámites (hoja de reclamaciones, formularios, plazos legales). No desaconseja ir a
+      Consumo, y no añade llamadas ni capturas cuando la base ya responde;
+    - en la app, pregunta una sola vez qué ve y no confirma botones que no conoce;
+    - autonomía: no da un total fijo de kilómetros;
+    - no repite importes que diga el cliente;
+    - urgencias: si no puede finalizar, que llame antes de dejar el coche y sin alejarse de él, y no se le dan pasos
+      para reintentar;
+    - «Seguridad primero»: parar en sitio seguro y no usar el móvil mientras conduce. No diagnostica testigos. Ante un
+      accidente, da los pasos.
+  - **Base de conocimiento:** 5.1 (accidente sin heridos: señalizar, fotos y datos del otro conductor o declaración
+    amistosa), 5.2 (la hora gratis de Plus vale dentro de su ciclo mensual), 5.3 (permiso no UE y MiDGT por
+    Documentación con imágenes nítidas) y 5.7 (es Voltio Rent; Lleno/Lleno; foto del cuadro o ticket del repostaje).
+    **No están en las fuentes de Voltio:** el ticket del repostaje y los pasos de señalizar, hacer fotos, tomar datos
+    y la declaración amistosa. Quedan pendientes de validar.
+  - **Criterios reescritos:** LLAMADA-L18, L29, L33, L56, L61 y L64 (antes tenían el criterio genérico «revisión
+    manual»), y MT06 y MT21, que codificaban D-004.
+  - **Voz (D-018):** el prompt de voz recibe las mismas reglas, adaptadas a la voz. Su conocimiento sale del
+    componente «Conocimiento Voltio» v1, que **no se ha cambiado**. Por eso las reglas nuevas que corrigen la base
+    van en el texto del prompt y se dice que prevalecen. Hay que actualizar el componente.
+- **Por qué:** el 14/12/2026 el chat pasó 125 de 192 pruebas y la voz 8 de 10, y los despliegues a producción
+  (`fd336fa` y `bf3afee`) acabaron en `checks_failed`. Las CORREO y EMOJI medían respuestas por correo y emojis, que
+  este chat no da. Informe de fallos: `datos/voltio-chat-widget/docs/2026-12-14-pruebas-para-produccion.md`.
+- **Resultados de la puerta (rama, con cambios sin commitear):** cinco pasadas del chat tras borrar las CORREO y EMOJI: 116, 117, 118, 115 y 117 de 122.
+  Las de voz: 9, 9, 9, 9, 7 y 8 de 10. De los 15 fallos reales del chat y los 2 de la voz, todos pasan en alguna
+  pasada. Pero en cada pasada fallan entre 3 y 7 pruebas distintas, casi siempre por una frase que el juez echa en
+  falta o considera de más. En la pasada siguiente esas mismas pruebas pasan. Con un solo intento por prueba, la
+  puerta no da el 100 % de forma estable. Cómo seguir lo decide Jose (pendientes, «HappyRobot»).
+- **Afecta a:** chat v3 (`prompts/voltio-chat/v3/`) y voz v2 (`prompts/voltio-voz/v2/`).
+- **Quién:** jzerpa (aprobó retirar las pruebas y dar la regla de la FAQ).
+- **Estado:** aplicada en las ramas. Producción a la espera del OK de Jose.
+
 ## D-019 · 2026-12-09 · Widget para la web pública de Voltio (propuesta)
 - **Qué:** un widget propio que la agencia de la web nueva integra con una etiqueta `<script>` (botón flotante, panel
   en Shadow DOM, sin dependencias) y un servidor de tokens para visitantes anónimos (lista de orígenes, límites por
@@ -236,7 +289,8 @@ Plantilla:
   MT21 3/3 y MT06 3/3.
 - **Afecta a:** v1 en adelante.
 - **Quién:** jzerpa (aprobó).
-- **Estado:** aplicada en v1. Se quita punto a punto cuando Voltio responda.
+- **Estado:** aplicada en v1. Se quita punto a punto cuando Voltio responda. Desde el 14/12/2026 la edad y los
+  permisos de fuera de la UE salen de la sección: el bot da la regla de la FAQ (D-020).
 
 ## D-003 · 2026-12-07 · Derivación provisional al teléfono o al correo mientras no haya herramienta de casos
 - **Qué:** «Cuándo derivas» se sustituye: lo urgente (accidente, avería, no abre, no arranca, no puede finalizar…) va
