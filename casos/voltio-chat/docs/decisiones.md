@@ -36,6 +36,12 @@ Plantilla:
   (`prompts/voltio-voz/v3/`). El chat de texto no cambia: su prompt no usa nombre.
 - **Quién:** Jose lo pide («Sí, prepárala»); lo prepara Claude.
 - **Estado:** commit hecho, **sin desplegar**. Producción sigue con `0cfc711` (v2, Vera) y development con `bf3afee`.
+  El 16/12/2026 Jose pide desplegarla («Sí, despliégala»): el despliegue `1e44381` a producción acaba en
+  `checks_failed`. La puerta de la voz sigue en «Passing required» y ahora corre cada prueba tres veces: 5 de 10
+  pasan, 3 quedan como inestables (no bloquean) y 2 fallan con 2 de 3 intentos buenos: MT18 (un intento no dice que
+  desde aquí no puede registrar el caso y habla de que el equipo «confirmará la devolución») y R3-11 (un intento
+  empieza por la factura y no por la urgencia). R3-03, la del nombre, pasa 3 de 3. Ninguno de los fallos viene del
+  cambio de nombre.
   A decidir por Jose antes de desplegar: si se cambia la voz por una masculina, y qué pasa con la app, que usa este
   mismo flujo y enseña a Vera.
 
