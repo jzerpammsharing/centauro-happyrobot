@@ -58,11 +58,13 @@ v2 salvo la cabecera, así que no se copia aparte.
 - **workflow_id:** `01a25aa7-aec0-751d-94e7-4c6e03476ca7`. Creado el 09/12/2026.
 - **Rama de trabajo:** `main`. El target de development (`01a25aa7-aecc-7541-9f94-c545e4f7767e`) despliega commits de
   `main`. Aquí «commit» no es desplegar: `commit_branch` y después `create_deployment`.
-- **Nodos:** trigger de llamada web, agente «Inbound Voice Agent» (nombre «Vera», voz Ana HR, español, 300 s como
+- **Nodos:** trigger de llamada web, agente «Inbound Voice Agent» (nombre «Vera» en lo desplegado y «Volti» en la
+  punta de `main` desde el 16/12/2026, D-021; voz Ana HR, español, 300 s como
   máximo, sin grabación ni ruido de fondo, herramienta de colgar) y su nodo «Prompt».
 - **Conocimiento:** `[[component:Conocimiento Voltio()]]` v1 (componente de prompt `01a254e8-8516-78f7-9729-3081e321ba63`).
-- **Mensaje inicial:** «Hola, soy Vera, de Voltio. ¿En qué te puedo ayudar?».
-- **Entornos:** solo **development**.
+- **Mensaje inicial:** «Hola, soy Vera, de Voltio. ¿En qué te puedo ayudar?» en lo desplegado; «Hola, soy Volti, de
+  Voltio. ¿En qué te puedo ayudar?» en la punta de `main` (D-021, sin desplegar).
+- **Entornos:** production (`0cfc711`) y development (`bf3afee`).
 - **Quién lo usa:** el chat nativo de Android con voz (rama `app-voltio/prototype-support-chat-voice`), la web de
   demostración de Vera y, si se publica, el widget (`servicios/widget/`).
 
@@ -71,7 +73,7 @@ v2 salvo la cabecera, así que no se copia aparte.
 | `6658675` | `01a25aa7-affc…` | Bloque de voz + prompt v2 del chat, `gpt-4.1` (`prompts/voltio-voz/v0/`) | Sustituido el 09/12/2026 |
 | **`0cfc711`** | `01a25ca6-d346-7932-8d06-eba9b0cfc711` | **Prompt de voz v2 + `fast-gpt-5.4`** (D-020). Puerta 10/10 | **Activo en producción desde el 14/12/2026** |
 | **`bf3afee`** | `01a25ca1-6949…` | **Prompt de voz v1 (D-018) + `fast-gpt-5.4`** (`prompts/voltio-voz/v1/`) | **Activo en development desde el 09/12/2026** |
-| — | `01a25ca6-d346-7932-8d06-eba9b0cfc711` | Prompt de voz v2: mismas reglas que el chat v3, adaptadas a la voz (D-020) (`prompts/voltio-voz/v2/`) | En la rama `main`; producción a la espera del OK de Jose |
+| — | `01a275d2-054a-7dc9-ba86-baea01e44381` | **Prompt de voz v3: v2 con el personaje Volti en masculino** (D-021) (`prompts/voltio-voz/v3/`); saludo y nombre del agente «Volti»; voz Ana HR sin cambios | Commit en `main` el 16/12/2026, **sin desplegar**; a la espera del OK de Jose |
 
 Las 10 pruebas «VOZ …» están creadas en la rama `main`. El componente «Conocimiento Voltio» sigue en v1: no lleva los cambios de la base de D-020, que el prompt de voz da como reglas que prevalecen.
 

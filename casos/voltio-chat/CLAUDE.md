@@ -19,7 +19,7 @@ teléfono o a cliente@voltio.com (desde el chat no se abren casos).
 |---|---|---|---|
 | Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». En development sigue `fd336fa` (prompt v2) |
 
-| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» |
+| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» en lo desplegado; en la punta de `main` (commit `01a275d2`, sin desplegar) ya es «Volti», en masculino (D-021) |
 
 Son la única pareja que se usa en iOS, Android y web (D-017). Los flujos «Vera · Chat» y «Vera · Voz» están
 archivados. **Quien recoge el trabajo empieza por `docs/traspaso.md`.**

@@ -20,6 +20,25 @@ Plantilla:
 
 ---
 
+## D-021 · 2026-12-16 · El personaje de voz pasa a llamarse Volti (voz v3)
+- **Qué:** el agente de voz deja de ser «Vera, la asistente» y pasa a ser «Volti, el asistente», en masculino. Cambia:
+  - el párrafo «Quién eres» del prompt (nombre, «un asistente virtual», «hablas de ti en masculino») y un «ve directa»
+    que pasa a «ve directo»;
+  - el mensaje inicial: «Hola, soy Volti, de Voltio. ¿En qué te puedo ayudar?»;
+  - el nombre del agente en el nodo «Inbound Voice Agent»;
+  - el criterio de la prueba «VOZ R3-03 · Pregunta si es una persona», que ahora exige Volti y el masculino.
+  No cambia ninguna regla de contenido ni la voz (sigue «Ana HR», que es femenina).
+- **Por qué:** el widget de la web muestra desde el 15/12/2026 el personaje del rayo con el nombre Volti («El nombre
+  correcto es Volti», Jose), y la voz seguía presentándose como Vera. Pruebas sobre la rama con el cambio: 9 de 10 a la
+  primera; MT01 falla una vez y pasa 3 de 3 al repetirla (el mismo fallo ya salía con la v2 el 14/12: el juez pide que
+  diga que la devolución la decide el equipo). R3-03 contesta «Soy Volti, el asistente virtual de Voltio».
+- **Afecta a:** «Voltio · Voz (prototipo, personaje animado)», commit `01a275d2-054a-7dc9-ba86-baea01e44381` de `main`
+  (`prompts/voltio-voz/v3/`). El chat de texto no cambia: su prompt no usa nombre.
+- **Quién:** Jose lo pide («Sí, prepárala»); lo prepara Claude.
+- **Estado:** commit hecho, **sin desplegar**. Producción sigue con `0cfc711` (v2, Vera) y development con `bf3afee`.
+  A decidir por Jose antes de desplegar: si se cambia la voz por una masculina, y qué pasa con la app, que usa este
+  mismo flujo y enseña a Vera.
+
 ## D-020 · 2026-12-14 · Pasar la puerta de pruebas de producción (chat v3 y voz v2)
 - **Qué:** cambios en el chat y en la voz para pasar el «Full test gate» de HappyRobot, que corre cada prueba una vez
   y la puntúa con un juez:

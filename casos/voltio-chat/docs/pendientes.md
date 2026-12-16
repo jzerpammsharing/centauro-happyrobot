@@ -77,6 +77,10 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       `servicios/landing/public/app.js`).
 
 ## Voz (D-017, D-018)
+- [ ] **Desplegar la voz v3 (Volti, D-021):** commit `01a275d2` en `main`, sin desplegar. Antes, decidir si la voz
+      pasa a una masculina (hoy «Ana HR») y qué se hace con la app, que usa este flujo y enseña a Vera.
+- [ ] El prompt de voz dice que atiende «dentro de la app» y que el cliente ya la tiene instalada; desde el widget de
+      la web eso no es cierto. Sin cambiar.
 - [ ] **Medir la latencia de voz** con `fast-gpt-5.4` con una llamada real desde la app. Con `gpt-4.1` se vieron unos
       22 s entre pregunta y respuesta en un run de Vera · Voz.
 - [ ] MT18 en voz (0/3): no aprovecha los datos que el cliente ya dio y sugiere adjuntar una captura; el chat hace
