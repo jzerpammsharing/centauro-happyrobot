@@ -17,7 +17,7 @@ teléfono o a cliente@voltio.com (desde el chat no se abren casos).
 
 | Workflow | workflow_id | Rama | Estado |
 |---|---|---|---|
-| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». Desde el 17/12/2026, producción lleva `ee207dc` (prompt v4 + nodo «Clasificar derivación», D-024) y development `ae96f1f` (prompt v4, D-022 y D-023) |
+| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». Desde el 17/12/2026, producción lleva `dffe53d` (rama `derivaciones-envio`: prompt v4 + nodos «Clasificar derivación» y «Enviar derivación al panel», D-024 y D-025) y development `ae96f1f` (prompt v4, D-022 y D-023) |
 
 | Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» en lo desplegado; en la punta de `main` (commit `01a275d2`, sin desplegar) ya es «Volti», en masculino (D-021) |
 

@@ -20,6 +20,29 @@ Plantilla:
 
 ---
 
+## D-025 · 2026-12-17 · El flujo envía la clasificación al panel; el servidor del widget no lee runs (chat v6)
+- **Qué:** nodo POST **«Enviar derivación al panel»** detrás de «Clasificar derivación». Llama a la ruta
+  `/v1/derivacion` del servidor del widget con el id del run, el entorno y los cuatro campos, y un secreto compartido
+  (cabecera Bearer). El servidor los suma por día y los guarda con las métricas. Si el servidor no responde, el nodo
+  lo ignora. El prompt del agente no cambia.
+- **Por qué:** la primera idea (D-024) era que el servidor leyera los runs por el API. Para eso la clave de HappyRobot
+  que está en Railway necesitaba permiso para ver runs, y con ese permiso se leen las conversaciones enteras. Jose
+  preguntó si eso tenía peligro si entraban en Railway; lo tenía, y se cambió el sentido: el flujo manda solo el
+  resultado.
+- **Secreto:** `DERIVACIONES_SECRETO` en Railway (lo generó y guardó un script, sin mostrarlo) y el mismo valor en el
+  nodo, pegado por Jose. No está en ningún repo ni conversación.
+- **Pruebas:** en local, la ruta (contada, repetida, otro entorno, valor inválido, secreto malo, reinicio). En
+  producción, una conversación de prueba del 17/12 (run `d7d291e3-f71f-4923-9cb9-c32963f9de50`): los dos nodos se
+  ejecutaron y el servidor la contó. Un run real anterior del mismo despliegue (`0aaa42ba-…`) también se contó.
+- **Sin probar:** un motivo que lleve comillas dobles, que podría romper el cuerpo de la llamada; en ese caso esa
+  conversación no se contaría (la conversación con el cliente no se ve afectada).
+- **Cómo se desplegó:** rama `derivaciones-envio` (desde `development-branch`), commit `01a28479-…dffe53d`,
+  desplegada en producción indicando la rama. `development-branch` no lleva el nodo de envío. Widget: PR 6.
+- **Afecta a:** chat, producción. La voz no se mide.
+- **Quién:** jzerpa («Sí, prepáralo»; «Sí, despliégalo»).
+- **Estado:** aplicada el 17/12/2026. Lo clasificado entre D-024 y este despliegue (una sola conversación, de prueba)
+  no se cargó.
+
 ## D-024 · 2026-12-17 · El flujo del chat clasifica cada derivación a una persona (chat v5)
 - **Qué:** nodo AI Extract **«Clasificar derivación»** después del agente. Cuando la conversación se cierra, lee la
   transcripción y deja cuatro salidas en `response`: `derivada` (si / no / sin_mensajes), `grupo`
