@@ -20,6 +20,25 @@ Plantilla:
 
 ---
 
+## D-022 · 2026-12-17 · Las zonas se consultan en la app y también en el mapa de la web (chat v4 y voz v4)
+- **Qué:** la regla «Zonas y parkings» de los dos prompts deja de remitir solo al mapa de la app. Ahora da siempre las
+  dos vías: el mapa de la pantalla inicial de la app y el mapa de la web (`www.voltio.com/voltio-carsharing/zona-voltio`),
+  donde se escribe una dirección y se ve si está dentro de la Zona Voltio. El bot sigue sin confirmar ni negar él una
+  dirección. Los parkings autorizados siguen siendo cosa del mapa de la app. Si el mapa de la app ya falló tras
+  actualizar, da solo el de la web y, si ahí tampoco, el SAC. En voz no deletrea la dirección: «la web de Voltio, en el
+  apartado Zona Voltio». En el chat cambia además la línea de la base «El servicio opera en la zona que muestra el mapa».
+- **Por qué:** la web de Voltio tiene ya un mapa con buscador de direcciones (Jose, 17/12/2026: «debemos cambiar el
+  prompt para que pueda recomendar al usuario consultar en app y web»). En la revisión de las conversaciones del widget
+  del 16 y 17/12 quien pregunta desde la web puede no tener la app. El buscador de direcciones no se ha comprobado
+  desde aquí: la página se carga con JavaScript y solo se ha visto su texto.
+- **Pruebas** (rama, sin commit): chat MT16, R3-16, Piloto 5, R3-10, R3-07, MT03 y MT02 pasan; voz R3-16 pasa 2 de 2.
+  Se cambian los criterios de MT16, R3-16 y Piloto 5 del chat y de R3-16 de la voz para admitir (o exigir) el mapa de la
+  web. No se ha pasado el juego completo.
+- **Afecta a:** «Voltio Chat (prototipo)», rama `development-branch` (`prompts/voltio-chat/v4/`), y «Voltio · Voz», rama
+  `main` (`prompts/voltio-voz/v4/`). El componente «Conocimiento Voltio» de la voz no se toca.
+- **Quién:** Jose lo pide; lo prepara Claude.
+- **Estado:** en las ramas de HappyRobot, **sin commit y sin desplegar**.
+
 ## D-021 · 2026-12-16 · El personaje de voz pasa a llamarse Volti (voz v3)
 - **Qué:** el agente de voz deja de ser «Vera, la asistente» y pasa a ser «Volti, el asistente», en masculino. Cambia:
   - el párrafo «Quién eres» del prompt (nombre, «un asistente virtual», «hablas de ti en masculino») y un «ve directa»

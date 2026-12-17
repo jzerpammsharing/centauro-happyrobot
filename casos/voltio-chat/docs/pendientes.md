@@ -77,6 +77,8 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       `servicios/landing/public/app.js`).
 
 ## Voz (D-017, D-018)
+- [ ] **Chat v4 y voz v4 (D-022, mapa de zonas de la web):** en las ramas, sin commit ni despliegue. Falta pasar el
+      juego completo de pruebas y el OK de Jose para desplegar.
 - [ ] **Desplegar la voz v3 (Volti, D-021):** commit `01a275d2` en `main`, sin desplegar. Antes, decidir si la voz
       pasa a una masculina (hoy «Ana HR») y qué se hace con la app, que usa este flujo y enseña a Vera.
 - [ ] El prompt de voz dice que atiende «dentro de la app» y que el cliente ya la tiene instalada; desde el widget de
