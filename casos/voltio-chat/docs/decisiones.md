@@ -20,6 +20,25 @@ Plantilla:
 
 ---
 
+## D-023 · 2026-12-17 · El chat también se llama Volti; la voz afina la respuesta a quien pide un caso
+- **Qué:**
+  - **Chat (v4):** «Eres Volti, el asistente virtual…»; si le preguntan quién es o cómo se llama, dice Volti; habla en
+    masculino y no repite el nombre en cada mensaje. Mensaje inicial: «Hola 👋, soy Volti, el asistente de Voltio. ¿En
+    qué te puedo ayudar?». La prueba R3-03 deja de prohibir un nombre propio: admite Volti y ningún otro.
+  - **Voz (v4):** cuando piden un caso, un número de caso o un plazo, la respuesta empieza diciendo que desde ahí no
+    puede registrarlo ni dar número; cuatro frases como mucho; no dice que el equipo «confirmará» la devolución.
+- **Por qué:** en las conversaciones del widget del 16 y 17/12 dos personas saludan con «Hola Volti» y a «¿cómo te
+  llamas?» el chat contesta «Soy el asistente virtual de Voltio». En la voz, MT18 bloqueó el despliegue del 16/12
+  (D-021). Jose: «arregla lo de Volti».
+- **Pruebas** (puerta completa sobre las ramas, 17/12/2026): chat 48 de 60, 7 inestables y 5 fallan (166 de 180
+  intentos; producción, 163); R3-03 pasa 3 de 3. Voz 5 de 10, 4 inestables y falla MT01 (2 de 3); MT18 ya no bloquea
+  (2 de 3, inestable). En tres pasadas de la puerta de voz ha fallado cada vez una prueba distinta (MT18 y R3-11; MT18;
+  MT01), siempre con 2 de 3 intentos buenos: con «Passing required» y tres intentos no hay forma fiable de pasarla.
+- **Afecta a:** las mismas ramas que D-022 (`prompts/voltio-chat/v4/`, `prompts/voltio-voz/v4/`).
+- **Quién:** Jose lo pide; lo prepara Claude.
+- **Estado:** en las ramas de HappyRobot, **sin commit y sin desplegar**. La voz necesita la puerta en «Warn only», que
+  solo se cambia desde la web de HappyRobot.
+
 ## D-022 · 2026-12-17 · Las zonas se consultan en la app y también en el mapa de la web (chat v4 y voz v4)
 - **Qué:** la regla «Zonas y parkings» de los dos prompts deja de remitir solo al mapa de la app. Ahora da siempre las
   dos vías: el mapa de la pantalla inicial de la app y el mapa de la web (`www.voltio.com/voltio-carsharing/zona-voltio`),
