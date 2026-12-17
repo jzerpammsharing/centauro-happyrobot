@@ -36,8 +36,11 @@ Plantilla:
   MT01), siempre con 2 de 3 intentos buenos: con «Passing required» y tres intentos no hay forma fiable de pasarla.
 - **Afecta a:** las mismas ramas que D-022 (`prompts/voltio-chat/v4/`, `prompts/voltio-voz/v4/`).
 - **Quién:** Jose lo pide; lo prepara Claude.
-- **Estado:** en las ramas de HappyRobot, **sin commit y sin desplegar**. La voz necesita la puerta en «Warn only», que
-  solo se cambia desde la web de HappyRobot.
+- **Estado:** **chat en producción desde el 17/12/2026** (Jose: «Sí, despliega el chat»): commit `01a275d6-48ca-7b48-8358-7a49dae96f1f` de
+  `development-branch`, deployment `ae96f1f`, con los cambios de D-022 y D-023. Comprobado en la web pública (página
+  Zona Voltio): a una pregunta de zona da el mapa de la app y el de la web, y a «¿cómo te llamas?» contesta «Soy Volti,
+  el asistente virtual de Voltio». La página tiene buscador («Busca tu zona, calle, CP, etc.»). **Voz: sin commit y
+  sin desplegar**; necesita la puerta en «Warn only», que solo se cambia desde la web de HappyRobot.
 
 ## D-022 · 2026-12-17 · Las zonas se consultan en la app y también en el mapa de la web (chat v4 y voz v4)
 - **Qué:** la regla «Zonas y parkings» de los dos prompts deja de remitir solo al mapa de la app. Ahora da siempre las
@@ -65,7 +68,8 @@ Plantilla:
 - **Afecta a:** «Voltio Chat (prototipo)», rama `development-branch` (`prompts/voltio-chat/v4/`), y «Voltio · Voz», rama
   `main` (`prompts/voltio-voz/v4/`). El componente «Conocimiento Voltio» de la voz no se toca.
 - **Quién:** Jose lo pide; lo prepara Claude.
-- **Estado:** en las ramas de HappyRobot, **sin commit y sin desplegar**.
+- **Estado:** chat en producción desde el 17/12/2026 (deployment `ae96f1f`, ver D-023); voz en la rama, sin commit ni
+  despliegue.
 
 ## D-021 · 2026-12-16 · El personaje de voz pasa a llamarse Volti (voz v3)
 - **Qué:** el agente de voz deja de ser «Vera, la asistente» y pasa a ser «Volti, el asistente», en masculino. Cambia:

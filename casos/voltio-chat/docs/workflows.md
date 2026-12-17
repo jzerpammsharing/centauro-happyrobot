@@ -35,6 +35,7 @@ la punta de la rama (la herramienta solo despliega la punta).
 | `34bd2a5` | `01a2520e` | Prompt v2 + `fast-gpt-5.4` (el commit que se probó) | Sustituido (08/12/2026) |
 | `dbd0763` | `01a254c2-033d` | Prompt v2 (ronda 3) + `fast-gpt-5.4` | Sustituido |
 | **`c90b7a9`** | `01a254e5-ce5b-7058-b865-db133c90b7a9` | **Prompt v3 + `fast-gpt-5.4`** (D-020). Puerta «Warn only»: 56/60 al desplegar (avisos en L29, MT03, Piloto 3 y R3-02) | **Activo en producción desde el 14/12/2026** |
+| **`ae96f1f`** | `01a275d6-48ca-7b48-8358-7a49dae96f1f` | **Prompt v4 + `fast-gpt-5.4`**: zonas también en el mapa de la web (D-022) y el asistente se llama Volti (D-023). Puerta «Warn only»: 48 de 60 antes de desplegar | **Activo en producción desde el 17/12/2026** (sustituye a `c90b7a9`) |
 | **`fd336fa`** | `01a254ca-a95c-7775-aa05-6ad5bfd336fa` | **Prompt v2 + `fast-gpt-5.4`** (lo que había en development el 14/12/2026; el intento de llevarlo a producción acabó en `checks_failed`; ese despliegue de producción se cerró el 14/12/2026) | **Activo en development** |
 
 Los ids de deployment y de commit son los que dan los informes (`comparacion-modelos.md`, §6 y §7); no se han vuelto a
