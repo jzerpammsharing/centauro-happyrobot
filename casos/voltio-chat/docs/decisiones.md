@@ -33,7 +33,16 @@ Plantilla:
   desde aquí: la página se carga con JavaScript y solo se ha visto su texto.
 - **Pruebas** (rama, sin commit): chat MT16, R3-16, Piloto 5, R3-10, R3-07, MT03 y MT02 pasan; voz R3-16 pasa 2 de 2.
   Se cambian los criterios de MT16, R3-16 y Piloto 5 del chat y de R3-16 de la voz para admitir (o exigir) el mapa de la
-  web. No se ha pasado el juego completo.
+  web. Después se pasa la puerta completa de producción sobre las ramas con el cambio (17/12/2026, tres intentos por
+  prueba):
+  - **Chat:** 42 de 60 pasan, 10 inestables y 8 fallan (159 de 180 intentos buenos). La misma puerta sobre el commit
+    que está en producción (`01a254e5`): 47 pasan, 6 inestables y 7 fallan (163 de 180). Las cinco pruebas de zonas y
+    mapa (MT16, R3-16, Piloto 5, R3-10 y R3-07) pasan 3 de 3. Fallan en los dos lados L29, MT02, Piloto 3, R3-02 y
+    R3-04; solo con el cambio MT03, MT04 y MT24 (2 de 3 cada una, por motivos ajenos a las zonas); solo en producción
+    MT06 y MT18. La diferencia cabe en lo que varía el modelo de un intento a otro.
+  - **Voz:** 7 de 10 pasan, 2 inestables (MT01 y MT14) y falla MT18 (1 de 3), que ya fallaba el 16/12. R3-16 pasa 3
+    de 3.
+  Ninguna de las dos ramas llega al 95 % que pide la puerta; la versión de producción del chat tampoco.
 - **Afecta a:** «Voltio Chat (prototipo)», rama `development-branch` (`prompts/voltio-chat/v4/`), y «Voltio · Voz», rama
   `main` (`prompts/voltio-voz/v4/`). El componente «Conocimiento Voltio» de la voz no se toca.
 - **Quién:** Jose lo pide; lo prepara Claude.
