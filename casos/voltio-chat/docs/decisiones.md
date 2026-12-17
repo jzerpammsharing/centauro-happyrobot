@@ -20,6 +20,32 @@ Plantilla:
 
 ---
 
+## D-024 · 2026-12-17 · El flujo del chat clasifica cada derivación a una persona (chat v5)
+- **Qué:** nodo AI Extract **«Clasificar derivación»** después del agente. Cuando la conversación se cierra, lee la
+  transcripción y deja cuatro salidas en `response`: `derivada` (si / no / sin_mensajes), `grupo`
+  (`falta_informacion`: se arregla con conocimiento o instrucciones; `siempre_humano`: urgencias y gestiones sobre una
+  cuenta, un viaje o un cobro; `sin_clasificar`: lo que no encaja con claridad), `tema` (lista cerrada de 14) y
+  `motivo` (frase genérica de 80 caracteres, sin datos del cliente). El prompt del agente no cambia.
+- **Por qué:** Jose quiere medir en el panel del widget «las veces que chat escala a un agente humano, diferenciando
+  en cosas que no tenia información y se podrían mejorar vs las cosas que siempre necesitara humano». Que clasifique
+  el flujo, y no el servidor del widget, deja el dato guardado en cada run (no se pierde al redesplegar el widget) y
+  evita que el servidor lea el texto de las conversaciones.
+- **Pruebas:** el nodo, con tres conversaciones de ejemplo en la rama `derivaciones-clasificacion` (franquicia →
+  falta información; no abre el coche → siempre humano; zonas resuelta → no derivada). En producción, una
+  conversación de prueba del 17/12 (run `6ef2f16d-2005-499e-b5c5-4848095268f9`): el nodo se ejecutó sin error; el
+  conector no deja leer el valor que dio.
+- **Cómo se desplegó:** el nodo se añadió directamente en `development-branch` (commit `01a28382-…ee207dc`) con el OK
+  de Jose, porque el pull request 1 de HappyRobot (rama `derivaciones-clasificacion`) pedía una aprobación. Ese pull
+  request queda abierto y ya no hace falta.
+- **Incidente al desplegar:** el primer despliegue se lanzó sin indicar la rama y publicó en producción el commit
+  inicial de `production-branch` (`aed1135`) durante unos 45 segundos (de 13:25:54 a 13:26:37, hora de Madrid), hasta
+  que se publicó `ee207dc`. No entró ninguna conversación en ese intervalo. Regla: en este flujo, `create_deployment`
+  a producción lleva siempre el `branch_id` de `development-branch`.
+- **Afecta a:** chat v5. Coste: una llamada más a un modelo por conversación cerrada.
+- **Quién:** jzerpa («Despliega en producción»).
+- **Estado:** en producción. Pendiente: fusionar el PR 2 del widget para verlo en el panel y dar a la clave del
+  servicio permiso para ver runs.
+
 ## D-023 · 2026-12-17 · El chat también se llama Volti; la voz afina la respuesta a quien pide un caso
 - **Qué:**
   - **Chat (v4):** «Eres Volti, el asistente virtual…»; si le preguntan quién es o cómo se llama, dice Volti; habla en
