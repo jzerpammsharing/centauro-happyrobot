@@ -17,9 +17,9 @@ teléfono o a cliente@voltio.com (desde el chat no se abren casos).
 
 | Workflow | workflow_id | Rama | Estado |
 |---|---|---|---|
-| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **Solo en development, nada en producción.** Deployment `dbd0763`: prompt v2 (ronda 3) + `fast-gpt-5.4` (D-010). En curso y sin desplegar: regla de emojis y emoji en el saludo (D-014) |
+| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». En development sigue `fd336fa` (prompt v2) |
 
-| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **Solo en development.** Deployment `bf3afee` (09/12/2026): prompt de voz v1 + `fast-gpt-5.4` (D-018). Personaje «Vera» |
+| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» |
 
 Son la única pareja que se usa en iOS, Android y web (D-017). Los flujos «Vera · Chat» y «Vera · Voz» están
 archivados. **Quien recoge el trabajo empieza por `docs/traspaso.md`.**
@@ -65,8 +65,8 @@ veces esas rutas: son del crudo de `datos/`.
   `prompts/voltio-chat/<versión>/prompt.md`; al cambiar la base, editar las dos y comprobarlo con un diff. La sección
   de reglas («Puntos sin regla confirmada») prevalece sobre la base.
 - **Las 21 dudas** de `conocimiento/pendiente-de-validar.md` no se dan por resueltas hasta que Voltio conteste.
-- **Pruebas:** 54 pruebas de prompt en la rama (MT01–MT27, P1–P6, Extra, R3-01–R3-19), cada una ×3, con revisión a
-  mano además del juez (D-009). Antes de cambiar prompt o modelo, se pasan todas. Una frase nueva puede romper otra
+- **Pruebas:** 54 pruebas de prompt en la rama (MT01–MT27, P1–P6, Extra, R3-01–R3-19) y 6 LLAMADA con criterio propio (60 en total), que corre la puerta de producción (un intento cada una; D-020). En
+  las pasadas a mano, cada una ×3 y con revisión humana además del juez (D-009). Antes de cambiar prompt o modelo, se pasan todas. Una frase nueva puede romper otra
   prueba (P12, D-008).
 - **Modelo:** el nodo solo tiene `model` y `prompt`. El modelo se cambia con `suggest_model` (no con
   `update_node_config`), se commitea y se despliega la punta de la rama.

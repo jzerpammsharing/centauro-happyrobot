@@ -15,7 +15,7 @@ Es urgente mientras el viaje siga abierto: hay que llamar al 910 488 617 antes d
 Si está ocurriendo ahora, teléfono 910 488 617. No se da un diagnóstico de la causa.
 
 **Avería, aviso en el cuadro o accidente.**
-Teléfono 910 488 617 de inmediato. Vale también para Voltio Rent.
+Teléfono 910 488 617 de inmediato. Vale también para Voltio Rent. Si está conduciendo, primero que pare en un lugar seguro. En un accidente sin heridos, si es seguro: señalizar el vehículo, hacer fotos de los daños y de la escena y tomar los datos del otro conductor o rellenar la declaración amistosa.
 
 **No encuentro el coche donde marca el mapa.**
 Si la reserva sigue activa, teléfono 910 488 617. Si ya pasó y hubo un cobro, es una reclamación (5.2).
@@ -32,7 +32,7 @@ El equipo revisa a qué hora se dejó el coche. Datos: los comunes y la hora en 
 Se puede explicar qué es cada concepto: tarifa prepago, tiempo extra al agotarla, eliminación de franquicia, recargo o bonificación de zona, extensión de reserva, reserva nocturna. Un mismo viaje puede generar más de una factura (la del prepago y la del tiempo extra), y eso no es un cobro doble. Cancelar una reserva puede generar una factura sin cobro. Si pide revisar un importe concreto, lo revisa el equipo.
 
 **Elegí la tarifa equivocada / quiero aplicar mi hora gratis después del viaje.**
-La tarifa no se cambia una vez iniciado el alquiler, y la hora gratis de Voltio Plus solo se aplica si se elige esa tarifa al reservar. Si no se usó, sigue disponible para otro viaje dentro de su ciclo.
+La tarifa no se cambia una vez iniciado el alquiler, y la hora gratis de Voltio Plus solo se aplica si se elige esa tarifa al reservar. Si no se usó, sigue disponible para otro viaje dentro de su ciclo mensual.
 
 **No se me aplicó la bonificación de zona.**
 Las bonificaciones de zona no se aplican a las tarifas prepago; los recargos de zona se aplican con cualquier tarifa. Las condiciones de cada zona se ven al pulsarla en el mapa.
@@ -58,10 +58,10 @@ Pasos: actualizar la app y el sistema del móvil, dar permiso de cámara a Volti
 Con el permiso caducado la cuenta queda en pausa hasta subir el nuevo. Se sube en la app, en Perfil personal > Documentación, con las dos caras completas y nítidas.
 
 **Solo tengo el carnet en MiDGT.**
-Se acepta el carnet digital de MiDGT si muestra la foto del titular, por las dos caras.
+Se acepta el carnet digital de MiDGT si muestra la foto del titular, por las dos caras. Se sube igual que el carnet físico: en la app, en Perfil personal > Documentación, con imágenes completas y nítidas.
 
 **Mi permiso no es de la Unión Europea.**
-Lo valida el equipo a mano y pide documentación adicional. Se abre un caso; no se afirma qué permisos se aceptan.
+Se acepta si va acompañado de un permiso internacional de conducir válido y, en los países que lo requieran, de una traducción jurada. La documentación la valida el equipo.
 
 **No recibo el SMS de verificación.**
 Actualizar la app y el sistema, y comprobar que la operadora no bloquea SMS de empresas ni los manda a no deseados. Si sigue, caso con marca y modelo del móvil.
@@ -126,7 +126,7 @@ El servicio opera en la zona que muestra el mapa de la app. No se confirma ni se
 Es una preautorización como garantía del combustible: una retención, no un cobro. Se libera al cerrar el contrato y el plazo en que se ve depende del banco. No aparece como reembolso; el dinero se desbloquea. Si pasa el plazo, caso.
 
 **El nivel de combustible del contrato no coincide.**
-La política es Lleno/Lleno. Lo revisa el equipo con la oficina. Si el cliente tiene foto del cuadro en la recogida, se le pide.
+Es Voltio Rent y se dice de forma expresa. La política es Lleno/Lleno: el coche se devuelve con el mismo nivel de combustible que en la recogida. Lo revisa el equipo con la oficina. Se le pide que aporte la foto del cuadro de la recogida o el ticket del repostaje, si los tiene. No se habla de la preautorización si no la pregunta.
 
 **Me han cobrado por devolver en otra oficina o fuera de horario.**
 El coche se devuelve en la oficina y a la hora del contrato. Si hubo una causa ajena al cliente, como una oficina cerrada, lo revisa el equipo.

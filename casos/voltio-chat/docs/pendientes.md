@@ -18,9 +18,12 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       clientes reales; `docs/informes/app/integracion-app.md`, pregunta 13).
 
 ## Prompt
+- [ ] Validar con Voltio lo que D-020 añadió a la base sin fuente: ticket del repostaje en Rent; señalizar, fotos,
+      datos del otro conductor y declaración amistosa en un accidente. Y confirmar la regla de la FAQ de edad y de
+      permisos de fuera de la UE, que el bot ya da (dudas 8 y 10).
 - [ ] **Regla de emojis y emoji en el saludo (D-014):** estado sin cerrar por escrito. El 09/12 el árbol de la rama
       tenía el saludo con 👋 y ninguna regla de emojis en el prompt, que no había cambiado desde la ronda 3. Antes: sin desplegar; revisar las regresiones R3-08 y MT25 antes de
-      decidir. Al cerrarla, copiar la v3 en `prompts/voltio-chat/v3/` y actualizar `workflows.md`.
+      decidir. Al cerrarla, copiar el prompt en la versión siguiente (la v3 ya es la de D-020) y actualizar `workflows.md`.
 - [ ] Pruebas que `fast-gpt-5.4` no pasa siempre: R3-15 (confirma un paso de pantalla no documentado: «pulsa el
       lápiz»), R3-14, R3-09, R3-17, MT06 y MT14 (`docs/pruebas/comparacion-modelos.md`, §7).
 - [ ] Base: arreglar la numeración del «Orden de autoridad» (salta del 3 al 5) y quitar las líneas que dicen «se abre
@@ -33,8 +36,22 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 ## HappyRobot
 - [ ] **Streaming:** la respuesta llega en un solo `response-chunk`; la documentación no dice cómo activar la
       respuesta por trozos. Preguntar a HappyRobot (para que la primera palabra salga en menos de 1 s).
-- [ ] **Borrar las pruebas de medición** de la rama, marcadas «borrar después»: `CORREO-C01` a `CORREO-C67` y
-      `LLAMADA-L01` a `LLAMADA-L68`. Decidir también qué hacer con `EMOJI-01` a `EMOJI-03` al cerrar D-014.
+- [x] ~~Borrar las CORREO y las EMOJI~~: borradas el 14/12/2026, con copia en
+      `docs/pruebas/puerta/pruebas-retiradas-chat-2026-12-14.json` (D-020).
+- [x] ~~Las LLAMADA con criterio genérico~~: las 62 retiradas el 14/12/2026, con copia en
+      `docs/pruebas/puerta/pruebas-retiradas-chat-llamada-2026-12-14.json` (D-020). Si se quieren recuperar, hay que
+      escribirles un criterio propio antes de volver a meterlas en la puerta.
+- [x] ~~Puerta en «Warn only» y despliegue a producción~~: hecho el 14/12/2026 (D-020). Chat `c90b7a9`, voz `0cfc711`.
+      Revisar a mano los avisos de la puerta en cada despliegue. En la voz, la puerta seguía en «Passing required» al
+      desplegar (pasó 10/10): confirmar si también se quiere en «Warn only».
+- [ ] R3-02 falla en las tres pasadas y MT06 en dos sobre el commit del chat: MT06 menciona edad o antigüedad sin que se
+      pregunte; R3-02 no dice que el teléfono es 24 horas y vuelve a ofrecer ayuda por el chat. Corregir en la siguiente
+      versión del prompt (chat y voz).
+- [ ] La puerta de producción corre cada prueba **una sola vez** y la puntúa un juez. En cada pasada del 14/12
+      fallaban 3 o 4 pruebas distintas que en la pasada anterior habían pasado. Con 122 pruebas, ese ruido impide
+      tener el 100 % de forma estable. Preguntar a HappyRobot si se pueden dar varios intentos o fijar un umbral.
+- [ ] Actualizar el componente «Conocimiento Voltio» (v1) con los cambios de la base de D-020 (5.1, 5.2, 5.3, 5.7).
+      Hoy el prompt de voz los da como reglas que prevalecen sobre el componente.
 - [ ] Medir créditos por conversación en Analytics con tráfico real de development (no se pudo con las pruebas de
       prompt: no son runs del workflow).
 
