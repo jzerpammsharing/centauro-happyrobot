@@ -205,6 +205,55 @@ Consulta de solo lectura: `Origin = 'Web'`, agrupado por `Type` y `Subtype__c`. 
   vale unos 15.000 € y con todo el volumen se acabaría en unos 3 meses. Para compararlo con
   HappyRobot falta el coste por conversación de chat en HappyRobot.
 
+## 8. Cómo lo ha montado Sixt (observado el 07/12/2026)
+
+Análisis en vivo del chat de atención de Sixt (`www.sixt.de/help-center/chat/`), por red y por el
+código del widget, más una conversación de prueba con escalado a persona. Solo observación externa
+desde el navegador; nada del lado servidor de Sixt se puede ver.
+
+### 8.1 Qué es
+
+- **Asistente propio «CARA» (Customer AI Rental Assistant).** Es un **agente RAG con herramientas**,
+  no un bot de reglas: ante una pregunta llama a una tool (`terms_and_conditions_tool`) para recuperar
+  de su base de conocimiento y luego genera la respuesta en **streaming token a token**, en Markdown y
+  **con enlaces a las fuentes** (artículos de su help center). Respondió en español a una pregunta hecha
+  sobre la web alemana (multilingüe de verdad).
+- **Carcasa 100 % propia.** El chat es un widget React propio (micro-frontend `chat-widget` con Module
+  Federation), no el widget de Salesforce. El backend es propio: `web-api.orange.sixt.com`,
+  endpoint `/v1/agentic-cx-backend/conversation/{id}/message`, respuesta por **SSE**
+  (`Content-Type: text/event-stream`). Protocolo de eventos propio: `TOOL_START`/`TOOL_END`,
+  `MESSAGE_DELTA`, `NEW_MESSAGE`.
+- En la petición mandan **contexto del cliente** (zona horaria, idioma de la web, si está logueado,
+  un `profileId` anónimo).
+
+### 8.2 El escalado a persona (prueba con handover)
+
+Al insistir en hablar con una persona, el bot pidió **nº de reserva** y luego **correo electrónico**
+(se usó uno de prueba), llamó a su tool **`handover_to_agent`**, emitió `HANDOVER_INIT`
+(«Le estoy conectando con un miembro del equipo») y abrió un **segundo stream SSE**
+`…/conversation/{id}/handover/stream`, donde conectó un **agente humano real**
+(evento `CONNECTED` con `agentName`). El escalado es a chat en vivo con persona (no solo ticket).
+
+### 8.3 Lo importante: ¿hay Salesforce?
+
+- **Desde el navegador NO se contacta ningún host de Salesforce en ningún momento**, tampoco durante
+  el handover. Único host de datos en toda la prueba: `web-api.orange.sixt.com`. Sin WebSocket ni
+  EventSource a Salesforce.
+- En el bundle del widget sí aparecen términos de Salesforce Messaging for In-App & Web / Enhanced
+  Chat (`esWithAuth`, `messaging_push`, terminología de handover). **Es plausible, pero no demostrable
+  desde el cliente, que el `agentic-cx-backend` sea una pasarela que por detrás use Salesforce
+  (Omni-Channel / Partner Messaging) para la pata del agente humano.** No se puede confirmar.
+
+### 8.4 Qué significa para Centauro
+
+El modelo de Sixt **no es BYOB** (la carcasa no es la de Salesforce): es nuestra **Opción D** del
+apartado 7.2, **validada en vivo**. Ventaja para Centauro: al no cargar nada de Salesforce en el
+cliente, **no depende de la licencia «Partner Messaging Bot»** (el bloqueo de la Opción A). Si
+Salesforce entra, entraría **solo server-side para la pata del agente**, con algo tipo Partner
+Messaging/BYOC, que Centauro **ya tiene** (62 licencias *Partner Messaging User*, apartado 7.4).
+Coste a cambio: se pierde el SDK nativo iOS/Android de Salesforce en la app (habría que ir por WebView
+o el SDK de HappyRobot, apartado 4). Sigue haciendo falta montar y mantener la pasarela de escalado.
+
 **Fuentes:**
 - [BYOB: Get Started](https://developer.salesforce.com/docs/service/messaging-byob/guide/get-started.html)
 - [BYOB Setup Entities](https://developer.salesforce.com/docs/service/messaging-byob/references)
