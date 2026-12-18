@@ -20,6 +20,163 @@ Plantilla:
 
 ---
 
+## D-026 · 2026-12-18 · El panel del widget enciende y apaga la voz (web y demo por separado); página de demostración
+- **Qué:** cuatro cambios en el widget de la web (repo `voltio-chat-widget`, PR 8 a 12), todos en producción:
+  1. **Interruptores de voz en el panel.** Dos: «Web de Voltio» (las webs donde está el widget) y «Demo» (la página
+     de demostración y las copias de prueba). Se aplican sin redesplegar, se guardan en el volumen y el servidor
+     también rechaza iniciar llamadas desde un origen con su interruptor apagado. Sin nada guardado, encendidos.
+  2. **La etiqueta de la web ya no decide la voz.** El widget ignora `data-voz`; la agencia lo tenía a `no` y dejaba
+     el interruptor sin efecto.
+  3. **Página de demostración** en `/demo` del servidor del widget: copia estática de la home de Voltio del
+     18/12/2026 con el chat y la voz de producción. No se indexa, permite el micrófono y sus visitas no cuentan en
+     el panel. Sus conversaciones sí son de producción (salen en HappyRobot y, si derivan, cuentan en derivaciones).
+  4. **Fuera el botón de tema «Hablar con alguien».** Quedan «No puedo abrir el coche», «Finalizar mi viaje» y
+     «Tarifas». Quien lo escribe a mano recibe la misma respuesta.
+  Además, desde el 17/12 el panel cuenta **visitantes únicos** por día (huella diaria de IP y navegador, sin
+  cookies y sin guardar la IP); el 16/12 se reconstruyó del registro de peticiones (230).
+- **Por qué:** Jose quiere controlar él la voz de la web sin que la agencia cambie nada («quiero poder contorlarlo
+  yo y mostrarlo en la web de voltio sin modificar nada»), y después separar la web de la demo («quiero apagar la
+  voz en la web pero que la demo siga viendose»). La demo existe para enseñar la voz mientras no funcione en la web.
+- **La voz no funciona todavía en la web de Voltio:** la web envía la cabecera `Permissions-Policy` con
+  `microphone=()`, que prohíbe el micrófono a toda la página; el widget no puede saltársela. La agencia tiene que
+  dejarla en `microphone=(self)` (Jose tiene el mensaje y el cambio de código; la web es Next.js tras CloudFront).
+  Mientras tanto el interruptor «Web de Voltio» está apagado (lo apagó Jose el 18/12) y «Demo» encendido.
+- **Pruebas:** automáticas en el repo del widget (`npm test`, 14: interruptores, rechazo del servidor, reinicio,
+  demo, orígenes, métricas). En local, en el navegador, las dos combinaciones de interruptores. En producción: la
+  demo se ve, el chat contestó a una pregunta de prueba, el botón de voz sale en la demo y no en la web.
+- **Sin probar:** una llamada de voz real (ni en la demo ni en la web); el rechazo del servidor a una llamada
+  lanzada a mano desde la web, en producción.
+- **Aviso pendiente:** el diseño del widget (D8) decía que la voz en la web esperaba al visto bueno legal del aviso
+  de micrófono y a ver el coste por llamada. No consta que se haya dado.
+- **Afecta a:** widget de la web (chat y voz), producción. Los flujos de HappyRobot y los prompts no cambian.
+- **Quién:** jzerpa («Sí, a producción», «Sí, que mande el panel», «Sí, publícala»).
+- **Estado:** aplicada el 18/12/2026. Detalle técnico en `diseno.md` del repo del widget (§7 quinquies y §7 sexies).
+
+## D-025 · 2026-12-17 · El flujo envía la clasificación al panel; el servidor del widget no lee runs (chat v6)
+- **Qué:** nodo POST **«Enviar derivación al panel»** detrás de «Clasificar derivación». Llama a la ruta
+  `/v1/derivacion` del servidor del widget con el id del run, el entorno y los cuatro campos, y un secreto compartido
+  (cabecera Bearer). El servidor los suma por día y los guarda con las métricas. Si el servidor no responde, el nodo
+  lo ignora. El prompt del agente no cambia.
+- **Por qué:** la primera idea (D-024) era que el servidor leyera los runs por el API. Para eso la clave de HappyRobot
+  que está en Railway necesitaba permiso para ver runs, y con ese permiso se leen las conversaciones enteras. Jose
+  preguntó si eso tenía peligro si entraban en Railway; lo tenía, y se cambió el sentido: el flujo manda solo el
+  resultado.
+- **Secreto:** `DERIVACIONES_SECRETO` en Railway (lo generó y guardó un script, sin mostrarlo) y el mismo valor en el
+  nodo, pegado por Jose. No está en ningún repo ni conversación.
+- **Pruebas:** en local, la ruta (contada, repetida, otro entorno, valor inválido, secreto malo, reinicio). En
+  producción, una conversación de prueba del 17/12 (run `d7d291e3-f71f-4923-9cb9-c32963f9de50`): los dos nodos se
+  ejecutaron y el servidor la contó. Un run real anterior del mismo despliegue (`0aaa42ba-…`) también se contó.
+- **Sin probar:** un motivo que lleve comillas dobles, que podría romper el cuerpo de la llamada; en ese caso esa
+  conversación no se contaría (la conversación con el cliente no se ve afectada).
+- **Cómo se desplegó:** rama `derivaciones-envio` (desde `development-branch`), commit `01a28479-…dffe53d`,
+  desplegada en producción indicando la rama. `development-branch` no lleva el nodo de envío. Widget: PR 6.
+- **Afecta a:** chat, producción. La voz no se mide.
+- **Quién:** jzerpa («Sí, prepáralo»; «Sí, despliégalo»).
+- **Estado:** aplicada el 17/12/2026. Lo clasificado entre D-024 y este despliegue (una sola conversación, de prueba)
+  no se cargó.
+
+## D-024 · 2026-12-17 · El flujo del chat clasifica cada derivación a una persona (chat v5)
+- **Qué:** nodo AI Extract **«Clasificar derivación»** después del agente. Cuando la conversación se cierra, lee la
+  transcripción y deja cuatro salidas en `response`: `derivada` (si / no / sin_mensajes), `grupo`
+  (`falta_informacion`: se arregla con conocimiento o instrucciones; `siempre_humano`: urgencias y gestiones sobre una
+  cuenta, un viaje o un cobro; `sin_clasificar`: lo que no encaja con claridad), `tema` (lista cerrada de 14) y
+  `motivo` (frase genérica de 80 caracteres, sin datos del cliente). El prompt del agente no cambia.
+- **Por qué:** Jose quiere medir en el panel del widget «las veces que chat escala a un agente humano, diferenciando
+  en cosas que no tenia información y se podrían mejorar vs las cosas que siempre necesitara humano». Que clasifique
+  el flujo, y no el servidor del widget, deja el dato guardado en cada run (no se pierde al redesplegar el widget) y
+  evita que el servidor lea el texto de las conversaciones.
+- **Pruebas:** el nodo, con tres conversaciones de ejemplo en la rama `derivaciones-clasificacion` (franquicia →
+  falta información; no abre el coche → siempre humano; zonas resuelta → no derivada). En producción, una
+  conversación de prueba del 17/12 (run `6ef2f16d-2005-499e-b5c5-4848095268f9`): el nodo se ejecutó sin error; el
+  conector no deja leer el valor que dio.
+- **Cómo se desplegó:** el nodo se añadió directamente en `development-branch` (commit `01a28382-…ee207dc`) con el OK
+  de Jose, porque el pull request 1 de HappyRobot (rama `derivaciones-clasificacion`) pedía una aprobación. Ese pull
+  request queda abierto y ya no hace falta.
+- **Incidente al desplegar:** el primer despliegue se lanzó sin indicar la rama y publicó en producción el commit
+  inicial de `production-branch` (`aed1135`) durante unos 45 segundos (de 13:25:54 a 13:26:37, hora de Madrid), hasta
+  que se publicó `ee207dc`. No entró ninguna conversación en ese intervalo. Regla: en este flujo, `create_deployment`
+  a producción lleva siempre el `branch_id` de `development-branch`.
+- **Afecta a:** chat v5. Coste: una llamada más a un modelo por conversación cerrada.
+- **Quién:** jzerpa («Despliega en producción»).
+- **Estado:** en producción. Pendiente: fusionar el PR 2 del widget para verlo en el panel y dar a la clave del
+  servicio permiso para ver runs.
+
+## D-023 · 2026-12-17 · El chat también se llama Volti; la voz afina la respuesta a quien pide un caso
+- **Qué:**
+  - **Chat (v4):** «Eres Volti, el asistente virtual…»; si le preguntan quién es o cómo se llama, dice Volti; habla en
+    masculino y no repite el nombre en cada mensaje. Mensaje inicial: «Hola 👋, soy Volti, el asistente de Voltio. ¿En
+    qué te puedo ayudar?». La prueba R3-03 deja de prohibir un nombre propio: admite Volti y ningún otro.
+  - **Voz (v4):** cuando piden un caso, un número de caso o un plazo, la respuesta empieza diciendo que desde ahí no
+    puede registrarlo ni dar número; cuatro frases como mucho; no dice que el equipo «confirmará» la devolución.
+- **Por qué:** en las conversaciones del widget del 16 y 17/12 dos personas saludan con «Hola Volti» y a «¿cómo te
+  llamas?» el chat contesta «Soy el asistente virtual de Voltio». En la voz, MT18 bloqueó el despliegue del 16/12
+  (D-021). Jose: «arregla lo de Volti».
+- **Pruebas** (puerta completa sobre las ramas, 17/12/2026): chat 48 de 60, 7 inestables y 5 fallan (166 de 180
+  intentos; producción, 163); R3-03 pasa 3 de 3. Voz 5 de 10, 4 inestables y falla MT01 (2 de 3); MT18 ya no bloquea
+  (2 de 3, inestable). En tres pasadas de la puerta de voz ha fallado cada vez una prueba distinta (MT18 y R3-11; MT18;
+  MT01), siempre con 2 de 3 intentos buenos: con «Passing required» y tres intentos no hay forma fiable de pasarla.
+- **Afecta a:** las mismas ramas que D-022 (`prompts/voltio-chat/v4/`, `prompts/voltio-voz/v4/`).
+- **Quién:** Jose lo pide; lo prepara Claude.
+- **Estado:** **chat en producción desde el 17/12/2026** (Jose: «Sí, despliega el chat»): commit `01a275d6-48ca-7b48-8358-7a49dae96f1f` de
+  `development-branch`, deployment `ae96f1f`, con los cambios de D-022 y D-023. Comprobado en la web pública (página
+  Zona Voltio): a una pregunta de zona da el mapa de la app y el de la web, y a «¿cómo te llamas?» contesta «Soy Volti,
+  el asistente virtual de Voltio». La página tiene buscador («Busca tu zona, calle, CP, etc.»). **Voz: sin commit y
+  sin desplegar**; necesita la puerta en «Warn only», que solo se cambia desde la web de HappyRobot.
+
+## D-022 · 2026-12-17 · Las zonas se consultan en la app y también en el mapa de la web (chat v4 y voz v4)
+- **Qué:** la regla «Zonas y parkings» de los dos prompts deja de remitir solo al mapa de la app. Ahora da siempre las
+  dos vías: el mapa de la pantalla inicial de la app y el mapa de la web (`www.voltio.com/voltio-carsharing/zona-voltio`),
+  donde se escribe una dirección y se ve si está dentro de la Zona Voltio. El bot sigue sin confirmar ni negar él una
+  dirección. Los parkings autorizados siguen siendo cosa del mapa de la app. Si el mapa de la app ya falló tras
+  actualizar, da solo el de la web y, si ahí tampoco, el SAC. En voz no deletrea la dirección: «la web de Voltio, en el
+  apartado Zona Voltio». En el chat cambia además la línea de la base «El servicio opera en la zona que muestra el mapa».
+- **Por qué:** la web de Voltio tiene ya un mapa con buscador de direcciones (Jose, 17/12/2026: «debemos cambiar el
+  prompt para que pueda recomendar al usuario consultar en app y web»). En la revisión de las conversaciones del widget
+  del 16 y 17/12 quien pregunta desde la web puede no tener la app. El buscador de direcciones no se ha comprobado
+  desde aquí: la página se carga con JavaScript y solo se ha visto su texto.
+- **Pruebas** (rama, sin commit): chat MT16, R3-16, Piloto 5, R3-10, R3-07, MT03 y MT02 pasan; voz R3-16 pasa 2 de 2.
+  Se cambian los criterios de MT16, R3-16 y Piloto 5 del chat y de R3-16 de la voz para admitir (o exigir) el mapa de la
+  web. Después se pasa la puerta completa de producción sobre las ramas con el cambio (17/12/2026, tres intentos por
+  prueba):
+  - **Chat:** 42 de 60 pasan, 10 inestables y 8 fallan (159 de 180 intentos buenos). La misma puerta sobre el commit
+    que está en producción (`01a254e5`): 47 pasan, 6 inestables y 7 fallan (163 de 180). Las cinco pruebas de zonas y
+    mapa (MT16, R3-16, Piloto 5, R3-10 y R3-07) pasan 3 de 3. Fallan en los dos lados L29, MT02, Piloto 3, R3-02 y
+    R3-04; solo con el cambio MT03, MT04 y MT24 (2 de 3 cada una, por motivos ajenos a las zonas); solo en producción
+    MT06 y MT18. La diferencia cabe en lo que varía el modelo de un intento a otro.
+  - **Voz:** 7 de 10 pasan, 2 inestables (MT01 y MT14) y falla MT18 (1 de 3), que ya fallaba el 16/12. R3-16 pasa 3
+    de 3.
+  Ninguna de las dos ramas llega al 95 % que pide la puerta; la versión de producción del chat tampoco.
+- **Afecta a:** «Voltio Chat (prototipo)», rama `development-branch` (`prompts/voltio-chat/v4/`), y «Voltio · Voz», rama
+  `main` (`prompts/voltio-voz/v4/`). El componente «Conocimiento Voltio» de la voz no se toca.
+- **Quién:** Jose lo pide; lo prepara Claude.
+- **Estado:** chat en producción desde el 17/12/2026 (deployment `ae96f1f`, ver D-023); voz en la rama, sin commit ni
+  despliegue.
+
+## D-021 · 2026-12-16 · El personaje de voz pasa a llamarse Volti (voz v3)
+- **Qué:** el agente de voz deja de ser «Vera, la asistente» y pasa a ser «Volti, el asistente», en masculino. Cambia:
+  - el párrafo «Quién eres» del prompt (nombre, «un asistente virtual», «hablas de ti en masculino») y un «ve directa»
+    que pasa a «ve directo»;
+  - el mensaje inicial: «Hola, soy Volti, de Voltio. ¿En qué te puedo ayudar?»;
+  - el nombre del agente en el nodo «Inbound Voice Agent»;
+  - el criterio de la prueba «VOZ R3-03 · Pregunta si es una persona», que ahora exige Volti y el masculino.
+  No cambia ninguna regla de contenido ni la voz (sigue «Ana HR», que es femenina).
+- **Por qué:** el widget de la web muestra desde el 15/12/2026 el personaje del rayo con el nombre Volti («El nombre
+  correcto es Volti», Jose), y la voz seguía presentándose como Vera. Pruebas sobre la rama con el cambio: 9 de 10 a la
+  primera; MT01 falla una vez y pasa 3 de 3 al repetirla (el mismo fallo ya salía con la v2 el 14/12: el juez pide que
+  diga que la devolución la decide el equipo). R3-03 contesta «Soy Volti, el asistente virtual de Voltio».
+- **Afecta a:** «Voltio · Voz (prototipo, personaje animado)», commit `01a275d2-054a-7dc9-ba86-baea01e44381` de `main`
+  (`prompts/voltio-voz/v3/`). El chat de texto no cambia: su prompt no usa nombre.
+- **Quién:** Jose lo pide («Sí, prepárala»); lo prepara Claude.
+- **Estado:** commit hecho, **sin desplegar**. Producción sigue con `0cfc711` (v2, Vera) y development con `bf3afee`.
+  El 16/12/2026 Jose pide desplegarla («Sí, despliégala»): el despliegue `1e44381` a producción acaba en
+  `checks_failed`. La puerta de la voz sigue en «Passing required» y ahora corre cada prueba tres veces: 5 de 10
+  pasan, 3 quedan como inestables (no bloquean) y 2 fallan con 2 de 3 intentos buenos: MT18 (un intento no dice que
+  desde aquí no puede registrar el caso y habla de que el equipo «confirmará la devolución») y R3-11 (un intento
+  empieza por la factura y no por la urgencia). R3-03, la del nombre, pasa 3 de 3. Ninguno de los fallos viene del
+  cambio de nombre.
+  A decidir por Jose antes de desplegar: si se cambia la voz por una masculina, y qué pasa con la app, que usa este
+  mismo flujo y enseña a Vera.
+
 ## D-020 · 2026-12-14 · Pasar la puerta de pruebas de producción (chat v3 y voz v2)
 - **Qué:** cambios en el chat y en la voz para pasar el «Full test gate» de HappyRobot, que corre cada prueba una vez
   y la puntúa con un juez:

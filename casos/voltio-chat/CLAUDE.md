@@ -17,9 +17,9 @@ teléfono o a cliente@voltio.com (desde el chat no se abren casos).
 
 | Workflow | workflow_id | Rama | Estado |
 |---|---|---|---|
-| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». En development sigue `fd336fa` (prompt v2) |
+| Voltio Chat (prototipo) | `01a2518b-2ff7-743e-820a-04bc051f7094` | `development-branch` (`01a2518b-2fff-7a96-abd6-48354afb4442`) | **En producción desde el 14/12/2026:** deployment `c90b7a9` (commit `01a254e5`), prompt v3 + `fast-gpt-5.4` (D-020), con la puerta en «Warn only». Desde el 17/12/2026, producción lleva `dffe53d` (rama `derivaciones-envio`: prompt v4 + nodos «Clasificar derivación» y «Enviar derivación al panel», D-024 y D-025) y development `ae96f1f` (prompt v4, D-022 y D-023) |
 
-| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» |
+| Voltio · Voz (prototipo, personaje animado) | `01a25aa7-aec0-751d-94e7-4c6e03476ca7` | `main` | **En producción desde el 14/12/2026:** deployment `0cfc711` (commit `01a25ca6`), prompt de voz v2 + `fast-gpt-5.4` (D-020). En development sigue `bf3afee` (prompt de voz v1). Personaje «Vera» en lo desplegado; en la punta de `main` (commit `01a275d2`, sin desplegar) ya es «Volti», en masculino (D-021) |
 
 Son la única pareja que se usa en iOS, Android y web (D-017). Los flujos «Vera · Chat» y «Vera · Voz» están
 archivados. **Quien recoge el trabajo empieza por `docs/traspaso.md`.**
@@ -45,7 +45,7 @@ versiones del prompt: `docs/workflows.md`.
 | `docs/informes/voz/` | Comparación de Vera con Voltio, diferencias del prompt de voz con el de chat y pruebas de voz |
 | `docs/spec-app/` | Especificación del chat nativo para los equipos de iOS y Android (v1.3) y su prueba de plan |
 | `docs/traspaso.md` | Mapa para quien continúe: qué hay, dónde está y qué sigue |
-| `servicios/widget/` | Widget de una etiqueta para la web pública y su servidor de tokens (D-019; sin desplegar) |
+| `servicios/widget/` | Primera versión del widget de la web (D-019). **El widget que está en producción vive en otro repo, `voltio-chat-widget`** (rama `produccion` = producción, `main` = pruebas): chat, voz, panel de seguimiento con sus interruptores de voz y página de demostración en `/demo` (D-024 a D-026) |
 | `servicios/landing/` | Landing de pruebas internas (Node, Railway), con contraseña, contra el entorno development |
 | `servicios/puente/` | Puente provisional que emite tokens de chat para la app de Voltio (Node, Railway) |
 

@@ -77,6 +77,15 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
       `servicios/landing/public/app.js`).
 
 ## Voz (D-017, D-018)
+- [x] ~~Chat v4 (D-022 y D-023)~~: en producción el 17/12/2026 (`ae96f1f`).
+- [ ] **Voz v4 (D-022 y D-023):** en la rama `main`, sin commit ni despliegue. Bloqueada por la puerta de la voz en
+      «Passing required».
+- [ ] El chat escribe la dirección de la web como texto; el widget no la convierte en enlace.
+- [ ] El prompt de chat sigue diciendo que atiende «dentro de la app» y que el cliente ya la tiene instalada.
+- [ ] **Desplegar la voz v3 (Volti, D-021):** commit `01a275d2` en `main`, sin desplegar. Antes, decidir si la voz
+      pasa a una masculina (hoy «Ana HR») y qué se hace con la app, que usa este flujo y enseña a Vera.
+- [ ] El prompt de voz dice que atiende «dentro de la app» y que el cliente ya la tiene instalada; desde el widget de
+      la web eso no es cierto. Sin cambiar.
 - [ ] **Medir la latencia de voz** con `fast-gpt-5.4` con una llamada real desde la app. Con `gpt-4.1` se vieron unos
       22 s entre pregunta y respuesta en un run de Vera · Voz.
 - [ ] MT18 en voz (0/3): no aprovecha los datos que el cliente ya dio y sugiere adjuntar una captura; el chat hace
@@ -91,6 +100,13 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 - [ ] La web de demostración de Vera (`personaje2d/hr`) no está en ningún repositorio.
 
 ## Web pública (D-019)
+- [ ] **Voz en la web de Voltio (D-026):** la agencia tiene que cambiar la cabecera `Permissions-Policy` de la web a
+      `microphone=(self)`, primero en web-dev. Después, encender «Web de Voltio» en el panel y probar una llamada.
+- [ ] Probar una llamada de voz real en la página de demostración (`/demo` del servidor del widget).
+- [ ] Confirmar el visto bueno legal del aviso de micrófono y el coste por llamada antes de encender la voz en la
+      web (D8 del diseño del widget).
+- [ ] La demostración es una foto de la home del 18/12/2026: rehacerla si la web cambia.
+- [ ] El entorno de pruebas del widget no tiene volumen: allí los interruptores vuelven a su valor al reiniciar.
 - [ ] Prueba del widget contra development: poner la clave de HappyRobot en el `.env` local de `servicios/widget/`.
 - [ ] Decidir D1–D10 de `servicios/widget/diseno.md` (widget propio u oficial, canal web en el prompt, alojamiento,
       clave propia, límites, textos legales, voz en la web).
