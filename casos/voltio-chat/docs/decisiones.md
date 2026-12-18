@@ -20,6 +20,38 @@ Plantilla:
 
 ---
 
+## D-026 · 2026-12-18 · El panel del widget enciende y apaga la voz (web y demo por separado); página de demostración
+- **Qué:** cuatro cambios en el widget de la web (repo `voltio-chat-widget`, PR 8 a 12), todos en producción:
+  1. **Interruptores de voz en el panel.** Dos: «Web de Voltio» (las webs donde está el widget) y «Demo» (la página
+     de demostración y las copias de prueba). Se aplican sin redesplegar, se guardan en el volumen y el servidor
+     también rechaza iniciar llamadas desde un origen con su interruptor apagado. Sin nada guardado, encendidos.
+  2. **La etiqueta de la web ya no decide la voz.** El widget ignora `data-voz`; la agencia lo tenía a `no` y dejaba
+     el interruptor sin efecto.
+  3. **Página de demostración** en `/demo` del servidor del widget: copia estática de la home de Voltio del
+     18/12/2026 con el chat y la voz de producción. No se indexa, permite el micrófono y sus visitas no cuentan en
+     el panel. Sus conversaciones sí son de producción (salen en HappyRobot y, si derivan, cuentan en derivaciones).
+  4. **Fuera el botón de tema «Hablar con alguien».** Quedan «No puedo abrir el coche», «Finalizar mi viaje» y
+     «Tarifas». Quien lo escribe a mano recibe la misma respuesta.
+  Además, desde el 17/12 el panel cuenta **visitantes únicos** por día (huella diaria de IP y navegador, sin
+  cookies y sin guardar la IP); el 16/12 se reconstruyó del registro de peticiones (230).
+- **Por qué:** Jose quiere controlar él la voz de la web sin que la agencia cambie nada («quiero poder contorlarlo
+  yo y mostrarlo en la web de voltio sin modificar nada»), y después separar la web de la demo («quiero apagar la
+  voz en la web pero que la demo siga viendose»). La demo existe para enseñar la voz mientras no funcione en la web.
+- **La voz no funciona todavía en la web de Voltio:** la web envía la cabecera `Permissions-Policy` con
+  `microphone=()`, que prohíbe el micrófono a toda la página; el widget no puede saltársela. La agencia tiene que
+  dejarla en `microphone=(self)` (Jose tiene el mensaje y el cambio de código; la web es Next.js tras CloudFront).
+  Mientras tanto el interruptor «Web de Voltio» está apagado (lo apagó Jose el 18/12) y «Demo» encendido.
+- **Pruebas:** automáticas en el repo del widget (`npm test`, 14: interruptores, rechazo del servidor, reinicio,
+  demo, orígenes, métricas). En local, en el navegador, las dos combinaciones de interruptores. En producción: la
+  demo se ve, el chat contestó a una pregunta de prueba, el botón de voz sale en la demo y no en la web.
+- **Sin probar:** una llamada de voz real (ni en la demo ni en la web); el rechazo del servidor a una llamada
+  lanzada a mano desde la web, en producción.
+- **Aviso pendiente:** el diseño del widget (D8) decía que la voz en la web esperaba al visto bueno legal del aviso
+  de micrófono y a ver el coste por llamada. No consta que se haya dado.
+- **Afecta a:** widget de la web (chat y voz), producción. Los flujos de HappyRobot y los prompts no cambian.
+- **Quién:** jzerpa («Sí, a producción», «Sí, que mande el panel», «Sí, publícala»).
+- **Estado:** aplicada el 18/12/2026. Detalle técnico en `diseno.md` del repo del widget (§7 quinquies y §7 sexies).
+
 ## D-025 · 2026-12-17 · El flujo envía la clasificación al panel; el servidor del widget no lee runs (chat v6)
 - **Qué:** nodo POST **«Enviar derivación al panel»** detrás de «Clasificar derivación». Llama a la ruta
   `/v1/derivacion` del servidor del widget con el id del run, el entorno y los cuatro campos, y un secreto compartido

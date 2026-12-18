@@ -95,7 +95,7 @@ Las 10 pruebas «VOZ …» están creadas en la rama `main`. El componente «Con
 | Puente de la app (`support-chat-bridge`) | `servicios/puente/` | Railway, mismo proyecto, servicio `support-chat-bridge` | Backend de Voltio de desarrollo (valida el token de la app) y development del workflow | Desplegado; responde 403 a todo mientras `ALLOWED_CUSTOMER_IDS` esté vacío. Se apaga cuando el backend de Voltio publique `POST /api/v1/support-chat/token` |
 
 | Web de demostración de Vera | **Fuera de este repo**: carpeta `personaje2d/hr` en el equipo de Jose, que no es un repositorio git | Railway, mismo proyecto, servicio `vera` | Development de «Voltio Chat» y «Voltio · Voz» desde el 09/12/2026 | Publicada, sin contraseña |
-| Widget para la web (D-019) | `servicios/widget/` | Sin desplegar | — | Probado en local con HappyRobot simulado |
+| Widget para la web (D-019) | Repo `voltio-chat-widget` (la copia de `servicios/widget/` es la primera versión) | Railway: producción desde la rama `produccion`, pruebas desde `main` | Producción de «Voltio Chat» y «Voltio · Voz» | En producción en la web de Voltio desde el 16/12/2026. Panel en `/panel` (métricas, derivaciones, visitantes únicos e interruptores de voz) y demostración en `/demo` (D-026). Voz de la web apagada desde el 18/12 hasta que la web permita el micrófono |
 
 Desde el 09/12/2026 el puente también tiene `POST /api/v1/support-chat/voice-token` (503 `voice_not_configured` si
 falta `HAPPYROBOT_VOICE_WORKFLOW_ID`). El 09/12 el `/healthz` del puente desplegado no anunciaba voz: puede que el

@@ -100,6 +100,13 @@ Estado a 09/12/2026. Lo que está resuelto se marca con [x] y fecha.
 - [ ] La web de demostración de Vera (`personaje2d/hr`) no está en ningún repositorio.
 
 ## Web pública (D-019)
+- [ ] **Voz en la web de Voltio (D-026):** la agencia tiene que cambiar la cabecera `Permissions-Policy` de la web a
+      `microphone=(self)`, primero en web-dev. Después, encender «Web de Voltio» en el panel y probar una llamada.
+- [ ] Probar una llamada de voz real en la página de demostración (`/demo` del servidor del widget).
+- [ ] Confirmar el visto bueno legal del aviso de micrófono y el coste por llamada antes de encender la voz en la
+      web (D8 del diseño del widget).
+- [ ] La demostración es una foto de la home del 18/12/2026: rehacerla si la web cambia.
+- [ ] El entorno de pruebas del widget no tiene volumen: allí los interruptores vuelven a su valor al reiniciar.
 - [ ] Prueba del widget contra development: poner la clave de HappyRobot en el `.env` local de `servicios/widget/`.
 - [ ] Decidir D1–D10 de `servicios/widget/diseno.md` (widget propio u oficial, canal web en el prompt, alojamiento,
       clave propia, límites, textos legales, voz en la web).

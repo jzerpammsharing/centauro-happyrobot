@@ -45,7 +45,7 @@ versiones del prompt: `docs/workflows.md`.
 | `docs/informes/voz/` | Comparación de Vera con Voltio, diferencias del prompt de voz con el de chat y pruebas de voz |
 | `docs/spec-app/` | Especificación del chat nativo para los equipos de iOS y Android (v1.3) y su prueba de plan |
 | `docs/traspaso.md` | Mapa para quien continúe: qué hay, dónde está y qué sigue |
-| `servicios/widget/` | Widget de una etiqueta para la web pública y su servidor de tokens (D-019; sin desplegar) |
+| `servicios/widget/` | Primera versión del widget de la web (D-019). **El widget que está en producción vive en otro repo, `voltio-chat-widget`** (rama `produccion` = producción, `main` = pruebas): chat, voz, panel de seguimiento con sus interruptores de voz y página de demostración en `/demo` (D-024 a D-026) |
 | `servicios/landing/` | Landing de pruebas internas (Node, Railway), con contraseña, contra el entorno development |
 | `servicios/puente/` | Puente provisional que emite tokens de chat para la app de Voltio (Node, Railway) |
 
